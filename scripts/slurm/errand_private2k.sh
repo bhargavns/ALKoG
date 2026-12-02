@@ -37,9 +37,9 @@ stamp "job $SLURM_JOB_ID on $(hostname), CPUs: $(nproc), updates: $UPDATES, MPS:
 nvidia-smi
 
 cd "$REPO" || exit 1
-module purge
 module load anaconda
 conda activate morphorag
+command -v python >/dev/null || { stamp "python not found after conda activate; stopping"; exit 1; }
 git log -1 --oneline
 mkdir -p "$WORK" "$DEST" || exit 1
 

@@ -8,3 +8,6 @@ __pycache__/
 *.pt
 runs/
 logs_errand/
+
+# Private notes
+INSPIRATION.md
