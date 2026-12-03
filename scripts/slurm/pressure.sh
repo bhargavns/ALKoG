@@ -30,7 +30,6 @@
 #SBATCH --output=/projects/%u/ALKoG/logs_errand/pressure-%j.out
 #SBATCH --error=/projects/%u/ALKoG/logs_errand/pressure-%j.err
 
-set -u
 UPDATES=${UPDATES:-3000}
 GEN=${GEN:-250}
 TAG=${TAG:-main}
@@ -43,9 +42,16 @@ stamp "job $SLURM_JOB_ID on $(hostname), CPUs: $(nproc), updates: $UPDATES, new 
 nvidia-smi
 
 cd "$REPO" || exit 1
-module load anaconda
+# Strict mode (set -u) starts only after the environment is set up: Lmod's and conda's own shell code
+# read unset variables.  If the module cache on the node is stale, retry without it.
+module load anaconda || module --ignore_cache load anaconda
 conda activate morphorag
-command -v python >/dev/null || { stamp "python not found after conda activate; stopping"; exit 1; }
+if [ "${CONDA_DEFAULT_ENV:-}" != morphorag ]; then
+  stamp "conda environment morphorag not active; stopping"
+  echo "MODULEPATH=${MODULEPATH:-unset}"; module -t avail 2>&1 | grep -i conda
+  exit 1
+fi
+set -u
 git log -1 --oneline
 mkdir -p "$WORK" "$DEST" || exit 1
 
