@@ -156,6 +156,12 @@ This pilot lets the keeper use 4 symbols and at most 3 per message: 84 possible 
 `tight_s` keeps one keeper; `tightgen_s` adds generations as in `gen_s`.  Same pass rule as below,
 comparing `tightgen_s` and `tight_s` with `speak_s`.
 
+**Pressure pilot** (`scripts/slurm/pressure.sh`, 2 seeds each, all with the tight channel):
+`tightil_s` (a new keeper every 250 updates, learning from 16 requests), `tightflat_s` (Zipf 0.5: the
+top 5 kinds are 24% of requests instead of 50%, the rarest 1.0% instead of 0.4%), `tightall_s` (both).
+Exploratory: no matched controls at Zipf 0.5, so its frequency measures are not comparable with the
+other runs; structure and usefulness are.
+
 Fixed before the runs: generations help structure if `gen_s` beats both `speak_s` and `nobottleneck_s`
 on topsim and on max(posdis, bosdis) in at least 2 of 3 seed pairings, with right picks no more than
 0.05 below `speak_s`.  Pass lines 1-4 below are reported for every condition as before.
