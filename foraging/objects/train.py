@@ -178,7 +178,7 @@ def imitate(old, cfg, steps, lr, device, generator, bottleneck):
     Returns the new keeper, the share of the fixed set it reproduces exactly, and the share of 2,048 fresh
     requests on which it says exactly what the old keeper says.
     """
-    new = Keeper().to(device); opt = torch.optim.Adam(new.parameters(), lr=lr)
+    new = Keeper(vocab=old.vocab, max_len=old.max_len).to(device); opt = torch.optim.Adam(new.parameters(), lr=lr)
     fixed = requests(cfg, bottleneck, device, generator) if bottleneck else None
     with torch.no_grad(): fixed_tok = speak(old, fixed, greedy=True)[0] if bottleneck else None
     for _ in range(steps):
@@ -194,15 +194,16 @@ def imitate(old, cfg, steps, lr, device, generator, bottleneck):
 
 
 def run(output, silent=False, seed=0, updates=3000, B=2048, lr=3e-4, epochs=3, chunks=2, ent_act=0.01, ent_talk=0.01,
-        symbol_cost=0.02, zipf=1.0, p_parts=(0.0, 0.0, 1.0), freq_mode='kinds', oracle=False, curriculum=True, stage_max=0.06, cost_ramp=0.2, generation=0, generation_start=1 / 3, bottleneck=32, imitation_steps=300, device='cuda', log=25):
+        symbol_cost=0.02, zipf=1.0, p_parts=(0.0, 0.0, 1.0), freq_mode='kinds', oracle=False, curriculum=True, stage_max=0.06, cost_ramp=0.2, generation=0, generation_start=1 / 3, bottleneck=32, imitation_steps=300, vocab=16, max_len=8, device='cuda', log=25):
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(seed); gen = torch.Generator(device=device).manual_seed(1000 + seed)
-    K = Keeper().to(device); Fos = [Forager().to(device) for _ in range(M)]
+    K = Keeper(vocab=vocab, max_len=max_len).to(device); Fos = [Forager().to(device) for _ in range(M)]
     optK = torch.optim.Adam(K.parameters(), lr=lr); optF = [torch.optim.Adam(f.parameters(), lr=lr) for f in Fos]
     cfg = dict(silent=silent, symbol_cost=symbol_cost, zipf=zipf, oracle=oracle, p_parts=list(p_parts), freq_mode=freq_mode)
     conf = dict(cfg, seed=seed, updates=updates, B=B, lr=lr, epochs=epochs, chunks=chunks, ent_act=ent_act,
                 ent_talk=ent_talk, foragers=M, curriculum=curriculum, stage_max=stage_max, cost_ramp=cost_ramp,
-                generation=generation, generation_start=generation_start, bottleneck=bottleneck, imitation_steps=imitation_steps)
+                generation=generation, generation_start=generation_start, bottleneck=bottleneck, imitation_steps=imitation_steps,
+                vocab=vocab, max_len=max_len)
     (output / 'config.json').write_text(json.dumps(conf, indent=1))
     gates = Gates(symbol_cost, int(stage_max * updates), int(cost_ramp * updates), curriculum)
     sl = blocks(B); curve, events = [], []; start = time.perf_counter(); gain = None
@@ -284,6 +285,8 @@ if __name__ == '__main__':
     p.add_argument('--generation-start', type=float, default=1 / 3, help='share of training before the first new keeper')
     p.add_argument('--bottleneck', type=int, default=32, help='requests a new keeper learns from (0 = fresh ones, no bottleneck)')
     p.add_argument('--imitation-steps', type=int, default=300)
+    p.add_argument('--vocab', type=int, default=16, help="symbols the keeper may use (at most 16)")
+    p.add_argument('--max-len', type=int, default=8, help='longest utterance (at most 8)')
     p.add_argument('--oracle', action='store_true', help='diagnostic: the foragers hear a fixed perfect description')
     p.add_argument('--log', type=int, default=25)
     p.add_argument('--device', default='cuda'); p.add_argument('--threads', type=int, default=2)
@@ -292,4 +295,4 @@ if __name__ == '__main__':
     if a.device.startswith('cuda'): torch.cuda.set_per_process_memory_fraction(a.mem_fraction)
     run(a.output, a.silent, a.seed, a.updates, a.B, a.lr, symbol_cost=a.symbol_cost, zipf=a.zipf, p_parts=tuple(float(x) for x in a.parts.split(',')), freq_mode=a.frequency, oracle=a.oracle,
         curriculum=not a.no_curriculum, generation=a.generation,
-        generation_start=a.generation_start, bottleneck=a.bottleneck, imitation_steps=a.imitation_steps, stage_max=a.stage_max, cost_ramp=a.cost_ramp, device=a.device, log=a.log)
+        generation_start=a.generation_start, bottleneck=a.bottleneck, imitation_steps=a.imitation_steps, vocab=a.vocab, max_len=a.max_len, stage_max=a.stage_max, cost_ramp=a.cost_ramp, device=a.device, log=a.log)

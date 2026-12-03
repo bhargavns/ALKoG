@@ -117,3 +117,18 @@ def test_new_keeper_imitates_old():
     new, learned, same = imitate(old, cfg, 200, 3e-3, 'cpu', g, bottleneck=16)
     assert learned > 0.8 and 0 <= same <= 1
     assert requests(cfg, 8, 'cpu', g).shape == (8, 15)
+
+
+def test_small_channel():
+    from foraging.objects.train import speak
+    from foraging.objects.agents import STOP
+    torch.manual_seed(0)
+    x = torch.rand(256, 15)
+    tok = speak(Keeper(vocab=4, max_len=3), x)[0]
+    said = tok[:, :3]
+    assert ((said < 4) | (said == STOP)).all() and (tok[:, 3:] == STOP).all()
+    from foraging.watchtower.agents import Mouth          # the full channel is the watchtower decoder exactly
+    K = Keeper(); m = Mouth(128); m.load_state_dict(K.mouth.state_dict())
+    torch.manual_seed(2); full = K.mouth(K.see(x))[0]
+    torch.manual_seed(2); plain = m(K.see(x))[0]
+    assert torch.equal(full, plain)

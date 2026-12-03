@@ -18,7 +18,8 @@ DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 
 def load(run):
     cp = torch.load(Path(run) / 'checkpoint.pt', map_location=DEV, weights_only=False)
-    K = Keeper().to(DEV); K.load_state_dict(cp['keeper']); K.eval()
+    conf = cp['config']
+    K = Keeper(vocab=conf.get('vocab', 16), max_len=conf.get('max_len', 8)).to(DEV); K.load_state_dict(cp['keeper']); K.eval()
     Fos = []
     for sd in cp['foragers']:
         f = Forager().to(DEV); f.load_state_dict(sd); f.eval(); Fos.append(f)

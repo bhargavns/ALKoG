@@ -150,6 +150,12 @@ otherwise), replacing the conditions below for this batch:
 | `gen_s` | new keeper every 500 updates from update 1,000, bottleneck 32 | generations with a bottleneck |
 | `nobottleneck_s` | new keeper at the same times, imitating on fresh requests | is it the bottleneck, or only the handovers? |
 
+**Tight channel** (`--vocab`, `--max-len`; `scripts/slurm/channel.sh`).  With 16 symbols and up to 8
+per message there is room for an arbitrary label per kind, so nothing forces symbols to be reused.
+This pilot lets the keeper use 4 symbols and at most 3 per message: 84 possible messages for 64 kinds.
+`tight_s` keeps one keeper; `tightgen_s` adds generations as in `gen_s`.  Same pass rule as below,
+comparing `tightgen_s` and `tight_s` with `speak_s`.
+
 Fixed before the runs: generations help structure if `gen_s` beats both `speak_s` and `nobottleneck_s`
 on topsim and on max(posdis, bosdis) in at least 2 of 3 seed pairings, with right picks no more than
 0.05 below `speak_s`.  Pass lines 1-4 below are reported for every condition as before.
