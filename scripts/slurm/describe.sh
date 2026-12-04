@@ -6,11 +6,18 @@
 # Question: do part words form when they are the only thing needed (nursery), and does a head of common
 # kinds stop them (nurseryhead)?  Blocking the message is the control; there is no silent run.
 #
+# BATCH=patient instead runs patient_{0,1,2}: the nursery with no head, where a stage ends only when it is
+# mastered (no time limit), for 6,000 updates.  Locally (seed 0, 3,000 updates) right picks stayed at chance
+# for 2,000 updates, then every stage was mastered within 750; is that breakthrough reliable, and does the
+# code settle into part words given time at 8 objects?
+#   sbatch --export=ALL,BATCH=patient,TAG=patient describe.sh
+#
 # Submit from ~/slurm_scripts on a Blanca LOGIN node (the code itself lives in /projects/$USER/ALKoG):
 #   module load slurm/blanca
 #   (cd /projects/$USER/ALKoG && git checkout errand_setup && git pull && mkdir -p logs_errand)
 #   cd ~/slurm_scripts && cp /projects/$USER/ALKoG/scripts/slurm/describe.sh .
 #   short test first:  sbatch --time=00:30:00 --export=ALL,UPDATES=30,TAG=test describe.sh
+#   (patient: sbatch --time=00:30:00 --export=ALL,BATCH=patient,UPDATES=30,TAG=test describe.sh)
 #   sbatch describe.sh
 #
 # Training output goes to /scratch/alpine; logs, curves, final checkpoints and the summary are copied back
@@ -29,14 +36,15 @@
 #SBATCH --output=/projects/%u/ALKoG/logs_errand/describe-%j.out
 #SBATCH --error=/projects/%u/ALKoG/logs_errand/describe-%j.err
 
-UPDATES=${UPDATES:-3000}
+BATCH=${BATCH:-nursery}
+if [ "$BATCH" = patient ]; then UPDATES=${UPDATES:-6000}; else UPDATES=${UPDATES:-3000}; fi
 TAG=${TAG:-main}
 REPO=/projects/$USER/ALKoG
 WORK=/scratch/alpine/$USER/describe_$TAG
 DEST=$REPO/results/describe_$TAG
 
 stamp() { echo "[$(date '+%F %T')] $*"; }
-stamp "job $SLURM_JOB_ID on $(hostname), CPUs: $(nproc), updates: $UPDATES"
+stamp "job $SLURM_JOB_ID on $(hostname), CPUs: $(nproc), batch: $BATCH, updates: $UPDATES"
 nvidia-smi
 
 cd "$REPO" || exit 1
@@ -55,6 +63,7 @@ mkdir -p "$WORK" "$DEST" || exit 1
 
 # Flags within a run are joined by "+" (commas appear inside --p-need).
 RUNS="nursery:--p-need=1,0,0,0+--head-share=0  nurseryhead:--p-need=1,0,0,0"
+[ "$BATCH" = patient ] && RUNS="patient:--p-need=1,0,0,0+--head-share=0+--stage-max=1.0"
 
 export OMP_NUM_THREADS=1
 pids=(); names=()
