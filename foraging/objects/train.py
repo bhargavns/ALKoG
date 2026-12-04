@@ -104,7 +104,8 @@ def play(w, K, Fos, cfg, sample=True, controls=()):
     sl = blocks(B)
     tv = w.target_features()
     if cfg['silent'] or cfg.get('oracle'):
-        tok = oracle_tokens(w.target, w.spec) if cfg.get('oracle') else silence(B, dev)
+        tok = (w.oracle_tokens() if hasattr(w, 'oracle_tokens') else oracle_tokens(w.target, w.spec)) if cfg.get('oracle') \
+            else silence(B, dev)
         lpK, lenK = torch.zeros(B, device=dev), (tok != silence(1, dev)).sum(1).float()
         vK = K.value(K.see(tv)).squeeze(1)
     else:
