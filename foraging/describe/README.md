@@ -77,6 +77,15 @@ which of its parts are needed.
 * **Structure:** topographic similarity, positional and bag-of-symbols disentanglement over messages for
   the 8 head and 300 tail kinds on maps where all four parts are needed.
 
+Added after the pilot, reported beside the pass lines (they do not change them):
+
+* **Probe.**  For each part, a linear read-out of the part's value from the message (symbol counts, symbol
+  at each position, length), trained on half the tail kinds and tested on the other half and on held-out
+  kinds; one-part maps and all-parts maps.  Chance 0.2.
+* **Count code.**  For each symbol, how well an additive model over the target's part values predicts how
+  many times the symbol appears (R2 on fresh tail kinds and on held-out kinds).  This finds a graded code,
+  where each part value pushes a count up or down, which carries over to new kinds without words.
+
 The measures were checked on a scripted keeper with a perfect part-by-part language
 (`tests/test_describe.py`): 20 of 20 part words, both words on every two-part map, consistent order,
 topographic similarity above 0.8.

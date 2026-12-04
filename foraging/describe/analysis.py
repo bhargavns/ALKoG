@@ -72,6 +72,7 @@ def returns(K, Fos, conf, controls=(), held_out='exclude', seed=0):
 def messages(K, conf, target, need, seed=0):
     """Greedy messages for targets [n] with needed parts [n, 4] on otherwise ordinary full maps."""
     w = world(conf, len(target), seed).reset(target=target.to(DEV), need=need.to(DEV))
+    if conf.get('oracle'): return strip(w.oracle_tokens())                                 # the scripted keeper
     return strip(speak(K, w.target_features(), greedy=True)[0])
 
 
@@ -222,6 +223,88 @@ def language(K, Fos, conf):
     return res
 
 
+# ---------------------------------------------------------------------------------------------- probe
+def message_features(ms):
+    """Symbol counts, the symbol at each position (STOP once the message has ended) and the length: enough for a
+    linear read-out to find a code in single symbols, in positions or in how often a symbol repeats."""
+    X = torch.zeros(len(ms), VOCAB + MAX_LEN * (VOCAB + 1) + 1)
+    for r, m in enumerate(ms):
+        for s in m: X[r, s] += 1
+        for j in range(MAX_LEN): X[r, VOCAB + j * (VOCAB + 1) + (m[j] if j < len(m) else STOP)] = 1
+        X[r, -1] = len(m)
+    return X
+
+
+def linear_probe(Xtr, ytr, Xte_list, steps=600, decay=1e-3, seed=0):
+    """Multinomial logistic regression; accuracy on each test set."""
+    g = torch.Generator().manual_seed(seed)
+    mu, sd = Xtr.mean(0), Xtr.std(0) + 1e-3
+    W = (torch.randn(Xtr.shape[1], NV, generator=g) * 0.01).requires_grad_(); b = torch.zeros(NV, requires_grad=True)
+    opt = torch.optim.Adam([W, b], lr=0.05, weight_decay=decay)
+    Z = (Xtr - mu) / sd
+    for _ in range(steps):
+        loss = torch.nn.functional.cross_entropy(Z @ W + b, ytr); opt.zero_grad(); loss.backward(); opt.step()
+    with torch.no_grad():
+        return [float(((((X - mu) / sd) @ W + b).argmax(1) == y).float().mean()) for X, y in Xte_list]
+
+
+def probe(K, conf, n_train=600, n_test=300, per_held=5, seed=0):
+    """Can each part's value be read from the message, and does the reading carry over to kinds never seen?
+
+    For each part, maps where only that part is needed (setting 'one') and maps where all four are needed
+    ('all').  The probe is trained on messages for half the tail kinds and tested on the other half (seen in
+    training by the agents, not by the probe) and on the held-out kinds (never seen by the agents).  Chance
+    is 0.2; 'majority' is the best constant guess on the held-out set."""
+    rng = np.random.default_rng(seed)
+    tail = rng.permutation(TAIL_KINDS.numpy()); a, b = tail[:len(tail) // 2], tail[len(tail) // 2:]
+    out = {}
+    for setting in ('one', 'all'):
+        res = {}
+        for i in range(NP):
+            def msgs(kinds, s):
+                kinds = torch.as_tensor(kinds)
+                need = torch.zeros(len(kinds), NP, dtype=torch.bool)
+                if setting == 'one': need[:, i] = True
+                else: need[:] = True
+                return message_features(messages(K, conf, kinds, need, seed=s)), parts(kinds)[:, i]
+            Xtr, ytr = msgs(rng.choice(a, n_train), seed + 1 + i)
+            Xs, ys = msgs(rng.choice(b, n_test), seed + 11 + i)
+            Xh, yh = msgs(np.repeat(HELD_KINDS.numpy(), per_held), seed + 21 + i)
+            seen, held = linear_probe(Xtr, ytr, [(Xs, ys), (Xh, yh)], seed=seed)
+            res[PART_NAMES[i]] = dict(seen=round(seen, 3), held_out=round(held, 3),
+                                      majority=round(float(torch.bincount(yh, minlength=NV).max()) / len(yh), 3))
+        res['mean_seen'] = round(float(np.mean([res[n]['seen'] for n in PART_NAMES])), 3)
+        res['mean_held_out'] = round(float(np.mean([res[n]['held_out'] for n in PART_NAMES])), 3)
+        out[setting] = res
+    return out
+
+
+def count_code(K, conf, n_train=3000, n_test=1200, seed=0):
+    """Is how often a symbol appears a sum of contributions, one per part value of the target?  For each symbol
+    used at least 0.2 times a message on average: R2 of an additive model fitted on tail kinds, on fresh tail
+    kinds and on held-out kinds (one-part maps, the needed part at random).  A graded code can carry over to
+    new kinds without any one symbol or position standing for a value."""
+    rng = np.random.default_rng(seed)
+    def data(pool, n, s):
+        kinds = torch.as_tensor(rng.choice(pool, n)); i = torch.as_tensor(rng.integers(0, NP, n))
+        need = torch.zeros(n, NP, dtype=torch.bool); need[torch.arange(n), i] = True
+        ms = messages(K, conf, kinds, need, seed=s)
+        X = torch.cat((torch.nn.functional.one_hot(parts(kinds), NV).flatten(1).float(), torch.ones(n, 1)), 1)
+        C = torch.tensor([[m.count(v) for v in range(VOCAB)] for m in ms]).float()
+        return X, C
+    tail = TAIL_KINDS.numpy()
+    (X, C), (Xs, Cs), (Xh, Ch) = data(tail, n_train, seed + 1), data(tail, n_test, seed + 2), data(HELD_KINDS.numpy(), n_test, seed + 3)
+    out = {}
+    for v in range(VOCAB):
+        if float(C[:, v].mean()) < 0.2: continue
+        w = torch.linalg.lstsq(X, C[:, v:v + 1]).solution
+        r2 = lambda X, y: 1 - float(((X @ w)[:, 0] - y).pow(2).mean() / max(float(y.var()), 1e-9))
+        out[str(v)] = dict(mean=round(float(C[:, v].mean()), 2), r2_seen=round(r2(Xs, Cs[:, v]), 3), r2_held_out=round(r2(Xh, Ch[:, v]), 3),
+                           effects={f'{PART_NAMES[i]} {PARTS[i][k]}': round(float(w[i * NV + k]), 2) for i in range(NP) for k in range(NV)})
+    best = max(out.values(), key=lambda x: x['r2_held_out'], default=None)
+    return dict(symbols=out, best_r2_held_out=None if best is None else best['r2_held_out'])
+
+
 # ---------------------------------------------------------------------------------------------- verdict
 def analyse(run, silent_run=None):
     run = Path(run); K, Fos, conf = load(run)
@@ -234,6 +317,7 @@ def analyse(run, silent_run=None):
         sK, sF, sconf = load(silent_run)
         res['returns']['silent_control'] = returns(sK, sF, dict(sconf, mode=conf['mode']))
     if not conf['silent'] and not conf.get('oracle'): res['language'] = language(K, Fos, conf)
+    if not conf['silent']: res['probe'] = dict(probe(K, conf), counts=count_code(K, conf))   # added measures, not pass lines
     (run / 'analysis.json').write_text(json.dumps(res, indent=1, default=float))
     return res
 
@@ -263,6 +347,10 @@ def line(nm, r):
               f"changes {L['changes_with_need']:.2f} holds {L['holds_needed_word']:.2f} | head len {L['head_length']:.0f} "
               f"stable {L['head_stability']:.2f} tail len {L['tail_length']:.0f} | topsim {L['topsim']:.2f} posdis "
               f"{L['posdis']:.2f} bosdis {L['bosdis']:.2f} | synthesis covered {sy['covered']:.2f} right {sy['right']}")
+    pr = r.get('probe')
+    if pr: s += (f" | probe one-part seen {pr['one']['mean_seen']:.2f} held {pr['one']['mean_held_out']:.2f}, "
+                 f"all-parts seen {pr['all']['mean_seen']:.2f} held {pr['all']['mean_held_out']:.2f} (chance 0.20), "
+                 f"count code R2 held {pr['counts']['best_r2_held_out']}")
     return s + ' | ' + ' '.join(f"{k}={'PASS' if x else 'fail'}" for k, x in v.items())
 
 
@@ -279,7 +367,14 @@ def summarise(root):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('--summarise'); p.add_argument('--run'); p.add_argument('--silent-run')
+    p.add_argument('--probe', nargs='+', help='only the probe, for these runs (adds it to their analysis.json)')
     a = p.parse_args()
+    if a.probe:
+        for run in a.probe:
+            K, Fos, conf = load(run); pr = dict(probe(K, conf), counts=count_code(K, conf)); f = Path(run) / 'analysis.json'
+            if f.exists(): d = json.loads(f.read_text()); d['probe'] = pr; f.write_text(json.dumps(d, indent=1, default=float))
+            print(Path(run).name, json.dumps(pr), flush=True)
+        raise SystemExit
     if a.summarise: summarise(a.summarise)
     else:
         r = analyse(a.run, a.silent_run); print(line(Path(a.run).name, r))
