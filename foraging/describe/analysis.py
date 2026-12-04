@@ -25,7 +25,8 @@ TAIL_KINDS = TRAIN_KINDS[~IS_HEAD[TRAIN_KINDS]]
 
 def load(run):
     cp = torch.load(Path(run) / 'checkpoint.pt', map_location=DEV, weights_only=False)
-    K = Keeper().to(DEV); K.load_state_dict(cp['keeper']); K.eval()
+    conf = cp['config']
+    K = Keeper(vocab=conf.get('vocab', 16), max_len=conf.get('max_len', 8)).to(DEV); K.load_state_dict(cp['keeper']); K.eval()
     Fos = []
     for sd in cp['foragers']:
         f = Forager().to(DEV); f.load_state_dict(sd); f.eval(); Fos.append(f)
@@ -34,7 +35,7 @@ def load(run):
 
 def world(conf, n, seed):
     return World(n, conf['mode'], device=DEV, generator=torch.Generator(device=DEV).manual_seed(seed), blind=conf['blind'],
-                 p_need=conf.get('p_need', P_NEED), head_share=conf.get('head_share', 0.5))
+                 p_need=conf.get('p_need', P_NEED), head_share=conf.get('head_share', 0.5), category=conf.get('category', False))
 
 
 def strip(tokens):

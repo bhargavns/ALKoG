@@ -120,6 +120,21 @@ Follow-ups:
   20 value words solve everything; with no head, a label for a common kind cannot stand in for them.
   Cluster batch: `scripts/slurm/describe.sh`.
 
+## Toward words: pressures against the graded code
+
+The patient nursery's keeper invented one signed dial (`docs/graded_code.md` on branch
+`finding-graded-code`): a symbol repeated a number of times close to a sum of contributions from the
+target's parts.  Two pressures meant to make a dial insufficient:
+
+* **Short messages** (`--max-len 3`, all 16 symbols): a repeated symbol has only a few levels, so meaning
+  must move into which symbols are said.
+* **Category requests** (`--category`): a request names only the needed parts ("the white one", "the white
+  cup"); the right pick is the one object that fits.  The keeper knows only the request, not the target's
+  other parts and not the map; otherwise it could find the fitting object and describe that object with a
+  dial.  A sum over parts cannot tell "white" from "cup" when their contributions are alike, and the
+  forager must apply the sign to every object it sees, so each requested value needs a sign of its own.
+  With `--p-need 1,0,0,0` there are 20 requests (one per value); with more parts needed, combinations.
+
 ## Running
 
     python -m foraging.describe.train --output results/describe/describe_0 --seed 0

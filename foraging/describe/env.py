@@ -83,9 +83,16 @@ class World:
     """B episodes.  held_out: 'exclude' (training) or 'only' (every target is a held-out kind; the other objects
     are training kinds).  Objects other than the target are always training kinds."""
 
-    def __init__(self, B, mode='open', T=T_MAX, device='cpu', generator=None, p_need=P_NEED, blind=False, head_share=0.5):
-        self.B, self.T, self.device, self.g, self.blind = B, T, device, generator, blind
+    def __init__(self, B, mode='open', T=T_MAX, device='cpu', generator=None, p_need=P_NEED, blind=False, head_share=0.5,
+                 category=False, confuse=0.0, confusion=None):
+        # category: the request names only the needed parts ("the white one", "the white cup"), and the keeper
+        # knows only the request: not the target's other parts, not the map.
+        self.B, self.T, self.device, self.g, self.blind, self.category = B, T, device, generator, blind or category, category
         self.freq = frequencies(mode, head_share).to(device)
+        # confuse: share of maps whose look-alikes and other objects are built to test values the keeper currently
+        # lumps together.  confusion [20, 20] (bool): which part values share a message (see confusion_from).
+        self.confuse = confuse
+        self.confusion = (torch.zeros(FEAT, FEAT, dtype=torch.bool) if confusion is None else confusion.bool()).to(device)
         self.p_need = torch.tensor(p_need, dtype=torch.float, device=device)
         o = VIEW // 2
         base = torch.zeros(NCH, SIZE + 2 * o, SIZE + 2 * o, device=device)
@@ -142,6 +149,7 @@ class World:
             D = torch.where(same[:, None], self._change(D, part), D)
             objs.append(torch.where((j < k)[:, None], L, D))
         P = torch.stack(objs, 1)                                                          # [B, n_obj, 4]
+        if self.confuse > 0 and self.confusion.any(): P = self._confuse(P, T, order, k)
         self.kinds = self._kind(P)                                                        # [B, n_obj], slot 0 is right
         cells = self.cells[(self.cells - SIZE // 2).abs().max(1).values <= radius]
         self.obj_pos = cells[self._rand(B, len(cells)).argsort(1)[:, :n_obj]]
@@ -149,6 +157,42 @@ class World:
         self.done = torch.zeros(B, dtype=torch.bool, device=dev); self.t = 0
         self.stats = {k: torch.zeros(B, device=dev) for k in STAT_KEYS}
         return self
+
+    def _pick_value(self, rows, on):
+        """For rows [n, m] (bool), a random True column per row; `on` [n] says whether any was possible."""
+        has = rows.any(1)
+        col = (self._rand(*rows.shape) + rows.float()).argmax(1)
+        return col, on & has
+
+    def _confuse(self, P, T, order, k):
+        """On a `confuse` share of maps, rebuild objects around the values the keeper lumps with the target's:
+        each look-alike takes, in its changed part, a value that shares the target value's message (when one
+        exists), and each other object takes such a value in the needed part or in a part that is not needed.
+        The map's rules still hold: only the target fits the request.  Kinds that would be held out are left
+        as they were."""
+        B, n = P.shape[:2]; idx = torch.arange(B, device=self.device)
+        on = self._rand(B) < self.confuse
+        Pc = P.clone()
+        rnd_need = (self._rand(B, NP) * self.need).argmax(1)                                   # a needed part
+        for j in range(1, n):
+            look = (j - 1) < k                                                            # a look-alike slot
+            i = torch.where(look, order[:, min(j - 1, NP - 1)], rnd_need)                # its changed / needed part
+            t = T[idx, i]
+            row = self.confusion[i * NV + t]                                              # [B, 20] lumped with t
+            # look-alike: in its changed part, a value lumped with the target's
+            v, ok = self._pick_value(row.view(B, NP, NV)[idx, i], on & look)
+            Q = Pc[:, j].clone(); Q[idx, i] = torch.where(ok, v, Q[idx, i])
+            Pc[:, j] = torch.where((ok & ~self.is_held[self._kind(Q)])[:, None], Q, Pc[:, j])
+            # other objects: a lumped value in that needed part, or in a part that is not needed
+            allowed = (~self.need).repeat_interleave(NV, 1)
+            allowed[idx[:, None], (i * NV)[:, None] + torch.arange(NV, device=self.device)] = True
+            allowed[idx, i * NV + t] = False
+            col, ok = self._pick_value(row & allowed, on & ~look)
+            q, v = col // NV, col % NV
+            Q = Pc[:, j].clone(); Q[idx, q] = torch.where(ok, v, Q[idx, q])
+            fits = ((Q == T) | ~self.need).all(1)
+            Pc[:, j] = torch.where((ok & ~fits & ~self.is_held[self._kind(Q)])[:, None], Q, Pc[:, j])
+        return Pc
 
     # ------------------------------------------------------------------ percepts
     def render(self):
@@ -176,6 +220,9 @@ class World:
         others = part_features(self.kinds[:, 1:])                                        # [B, n - 1, 20]
         present = torch.ones(B, n - 1, device=self.device)
         if self.blind: others = others * 0; present = present * 0
+        if self.category:                                                                # only the requested parts
+            req = part_features(self.target).view(B, NP, NV) * self.need[..., None]
+            return torch.cat((req.flatten(1), torch.zeros(B, (N_OBJ - 1) * FEAT + N_OBJ - 1, device=self.device)), -1)
         pad = N_OBJ - n
         others = torch.cat((others, torch.zeros(B, pad, FEAT, device=self.device)), 1)
         present = torch.cat((present, torch.zeros(B, pad, device=self.device)), 1)
@@ -220,3 +267,16 @@ class World:
 
 
 KEEPER_VEC = FEAT + (N_OBJ - 1) * FEAT + (N_OBJ - 1)
+
+
+def request_vectors(device='cpu'):
+    """[20, KEEPER_VEC]: what a category keeper hears for each one-value request (shape block ... pattern dotted)."""
+    v = torch.zeros(FEAT, KEEPER_VEC, device=device); v[torch.arange(FEAT), torch.arange(FEAT)] = 1
+    return v
+
+
+def confusion_from(messages):
+    """[20, 20] bool: part values (one-value requests, in order) whose messages are the same, other than themselves."""
+    m = list(messages)
+    C = torch.tensor([[a == b for b in m] for a in m])
+    return C & ~torch.eye(len(m), dtype=torch.bool)

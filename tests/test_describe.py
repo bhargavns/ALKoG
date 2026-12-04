@@ -1,3 +1,4 @@
+import json
 """Rule checks for the describe world (foraging/describe/README.md)."""
 import torch
 from foraging.describe.env import (World, frequencies, parts, kind, NK, NP, NV, IS_HELD, IS_HEAD, HEAD_KINDS, HELD_KINDS,
@@ -119,6 +120,19 @@ def test_tail_gate_and_oracle_train_one_update(tmp_path):
         assert (out / 'checkpoint.pt').exists()
 
 
+def test_resume_starts_from_saved_weights(tmp_path):
+    import json
+    from foraging.describe.train import run
+    first = run(tmp_path / 'a', category=True, updates=2, B=64, device='cpu', log=1)
+    saved = torch.load(first / 'checkpoint.pt')['keeper']
+    from foraging.describe.agents import Keeper
+    K = Keeper(); K.load_state_dict(saved)
+    second = run(tmp_path / 'b', category=True, resume=first / 'checkpoint.pt', updates=0, B=64, device='cpu', log=1)
+    after = torch.load(second / 'checkpoint.pt')['keeper']
+    assert all(torch.equal(saved[k], after[k]) for k in saved)          # no updates: the weights are the saved ones
+    assert json.loads((second / 'config.json').read_text())['resumed_from']['updates_before'] == 2
+
+
 def test_nursery_world_one_part_no_head():
     w = World(512, generator=torch.Generator().manual_seed(4), p_need=(1, 0, 0, 0), head_share=0.0).reset(n_obj=8, radius=6)
     assert (w.need.sum(1) == 1).all() and not IS_HEAD[w.target].any()
@@ -153,3 +167,152 @@ def test_count_code_finds_additive_counts():
     conf = dict(mode='open', blind=False, silent=False, symbol_cost=0.0)
     assert A.count_code(PartByPart(), conf, n_train=400, n_test=200)['best_r2_held_out'] > 0.95   # count of 4 + v = parts with value v
     assert A.count_code(Holistic(), conf, n_train=400, n_test=200)['best_r2_held_out'] < 0.2
+
+
+def test_category_request_shows_only_the_needed_parts():
+    w = World(256, generator=torch.Generator().manual_seed(6), category=True).reset(n_obj=8, radius=6)
+    x = w.target_features(); req = x[:, :FEAT].view(-1, NP, NV)
+    assert torch.equal(req.sum(-1).bool(), w.need)                                    # one value for each needed part, nothing else
+    assert torch.equal(req.argmax(-1)[w.need], parts(w.target)[w.need])
+    assert float(x[:, FEAT:].abs().sum()) == 0                                          # no map
+    P, T = parts(w.kinds), parts(w.target)
+    match = ((P == T[:, None]) | ~w.need[:, None]).all(-1)                              # objects that fit the request
+    assert (match.sum(1) == 1).all() and match[:, 0].all()                              # exactly one: the target
+
+
+def test_confusion_maps_test_lumped_values_and_keep_the_rules():
+    from foraging.describe.env import confusion_from, parts, NV, IS_HELD
+    # a keeper that says the same for colour red (10) and colour white (14), and for shape ring (3)
+    ms = [(i,) for i in range(20)]; ms[14] = ms[10]; ms[3] = ms[10]
+    C = confusion_from(ms)
+    assert C[10, 14] and C[14, 3] and not C[10, 10] and C.sum() == 6
+    need = torch.zeros(2000, 4, dtype=torch.bool); need[:, 2] = True
+    red = torch.tensor([k for k in range(625) if int(parts(torch.tensor(k))[2]) == 0 and not IS_HELD[k]])
+    target = red[torch.randint(len(red), (2000,), generator=torch.Generator().manual_seed(1))]
+    w = World(2000, generator=torch.Generator().manual_seed(2), category=True, confuse=1.0, confusion=C)
+    w.reset(n_obj=8, radius=6, target=target, need=need)
+    P = parts(w.kinds)
+    assert (P[:, 1, 2] == 4).float().mean() > 0.75                      # white, unless that kind is held out
+    assert (P[:, 2:, 0] == 3).float().mean() > 0.3                       # other objects are often rings
+    fits = (P[:, :, 2] == 0)                                             # red: only the target
+    assert fits[:, 0].all() and not fits[:, 1:].any()
+    assert not IS_HELD[w.kinds].any()
+
+
+def test_confuse_trains_one_update(tmp_path):
+    from foraging.describe.train import run
+    out = run(tmp_path / 'c', category=True, confuse=0.5, updates=2, B=64, device='cpu', log=1)
+    assert 'distinct' in json.loads((out / 'curve.json').read_text())[0]
+
+
+# ------------------------------------------------------------------------------------------- prototype world
+def test_prototype_tables():
+    from foraging.describe.prototype import PROTO, OWNER, HELD_DEP, HELD_KINDS, ALL_DEPARTURES
+    for q in range(1, 4): assert sorted(PROTO[:, q].tolist()) == list(range(5))        # each value is one shape's
+    assert len(HELD_KINDS) == 15 and len(ALL_DEPARTURES) == 60
+    for q in range(1, 4):
+        assert (HELD_DEP[:, q].sum(0) == 1).all() and (HELD_DEP[:, q].sum(1) == 1).all()   # one per value, one per shape
+        for v in range(5): assert not HELD_DEP[OWNER[q, v], q, v]
+
+
+def test_prototype_maps():
+    from foraging.describe.prototype import ProtoWorld, PROTO, HELD_KINDS
+    w = ProtoWorld(4000, dev=0.0, generator=torch.Generator().manual_seed(3)).reset(n_obj=8, radius=6)
+    P = parts(w.kinds)
+    assert (P == PROTO[P[..., 0]]).all()                                               # absorb phase: prototypes only
+    assert ((w.kinds[:, 1:] == w.target[:, None]).sum(1) == 0).all()                    # the target's kind is unique
+    w = ProtoWorld(4000, dev=0.3, contrast=1.0, generator=torch.Generator().manual_seed(4)).reset(n_obj=8, radius=6)
+    P = parts(w.kinds)
+    assert ((w.kinds[:, 1:] == w.target[:, None]).sum(1) == 0).all()
+    assert (P[:, 1, 0] == P[:, 0, 0]).all() and ((P[:, 1] != P[:, 0]).sum(1) == 1).all()   # contrast: one part apart
+    typical = (P[:, 0] == PROTO[P[:, 0, 0]]).all(1)
+    assert 0.6 < typical.float().mean() < 0.8
+    assert not torch.isin(w.kinds, HELD_KINDS).any()
+    w = ProtoWorld(500, dev=0.3, generator=torch.Generator().manual_seed(5)).reset('only', n_obj=8, radius=6)
+    assert torch.isin(w.target, HELD_KINDS).all()
+
+
+class Marked(torch.nn.Module):
+    """A scripted keeper: the shape (0-4), then, only for a departure, the part (5-7) and the value (8-12)."""
+    def __init__(self, always=False): super().__init__(); self.always = always
+    def see(self, x): return x
+    def mouth(self, h, forced=None, greedy=False):
+        from foraging.describe.prototype import PROTO
+        from foraging.watchtower.agents import STOP
+        p = h[:, :FEAT].view(-1, NP, NV).argmax(-1); tok = torch.full((len(h), 8), STOP)
+        tok[:, 0] = p[:, 0]; j = torch.ones(len(h), dtype=torch.long)
+        for q in range(1, NP):
+            say = (p[:, q] != PROTO[p[:, 0], q]) | self.always
+            for sym in (4 + q, 8 + p[:, q]):
+                tok[torch.arange(len(h)), j] = torch.where(say, torch.as_tensor(sym).expand(len(h)), tok[torch.arange(len(h)), j])
+                j = j + say.long()
+        z = torch.zeros(len(h)); return tok, z, z, (tok != STOP).sum(1).float()
+    def value(self, h): return torch.zeros(len(h), 1)
+
+
+def test_markedness_measures_on_scripted_keepers():
+    from foraging.describe import analysis as A, markedness as M
+    A.DEV = 'cpu'
+    good = M.lexicon(Marked())
+    assert good['n_nouns'] == 5 and good['n_value_words'] == 15 and good['departure_differs'] == 1.0
+    assert good['markedness']['word_said_when_departing'] == 1.0 and good['markedness']['word_said_when_typical'] == 0.0
+    assert good['held_out_both_words'] == 1.0
+    wordy = M.lexicon(Marked(always=True))
+    assert wordy['markedness']['word_said_when_typical'] == 1.0
+
+
+def test_prototype_trains_one_update(tmp_path):
+    from foraging.describe.train import run
+    for p in ('absorb', 'mixed'):
+        out = run(tmp_path / p, proto=p, updates=2, B=64, device='cpu', log=1)
+        assert (out / 'checkpoint.pt').exists()
+
+
+def test_prototype_foils():
+    """With odd=1, a departing target has a shape foil (another shape, same departure) in slot 2 and a part
+    foil (same shape, another part departing) in slot 3; typical targets get none; no held-out kinds."""
+    from foraging.describe.prototype import ProtoWorld, PROTO, HELD_KINDS
+    w = ProtoWorld(4000, dev=0.3, contrast=1.0, odd=1.0, generator=torch.Generator().manual_seed(6)).reset(n_obj=8, radius=6)
+    P = parts(w.kinds); T = P[:, 0]
+    dep = ~(T == PROTO[T[:, 0]]).all(1)
+    assert not torch.isin(w.kinds, HELD_KINDS).any()
+    assert ((w.kinds[:, 1:] == w.target[:, None]).sum(1) == 0).all()
+    S, Q = P[dep, 2], P[dep, 3]; Td = T[dep]
+    q = (Td != PROTO[Td[:, 0]]).long().argmax(1); r = torch.arange(len(Td))
+    assert (S[:, 0] != Td[:, 0]).all()                                                   # shape foil: another shape ...
+    assert (S[r, q] == Td[r, q]).all()                                                   # ... with the target's departing value
+    assert ((S != PROTO[S[:, 0]]).sum(1) == 1).all()                                     # ... and departing only there
+    assert (Q[:, 0] == Td[:, 0]).all()                                                   # part foil: same shape ...
+    qf = (Q != PROTO[Q[:, 0]]).long().argmax(1)
+    assert ((Q != PROTO[Q[:, 0]]).sum(1) == 1).all() and (qf != q).all()                 # ... departing in another part
+    w0 = ProtoWorld(4000, dev=0.0, odd=1.0, generator=torch.Generator().manual_seed(7)).reset(n_obj=8, radius=6)
+    P0 = parts(w0.kinds); assert (P0 == PROTO[P0[..., 0]]).all()                         # absorb phase: still prototypes only
+
+
+class Strange(torch.nn.Module):
+    """A scripted keeper with a name per typical kind (0-4) and one word (15) for every departure."""
+    def see(self, x): return x
+    def mouth(self, h, forced=None, greedy=False):
+        from foraging.describe.prototype import PROTO
+        from foraging.watchtower.agents import STOP
+        p = h[:, :FEAT].view(-1, NP, NV).argmax(-1); tok = torch.full((len(h), 8), STOP)
+        typ = (p == PROTO[p[:, 0]]).all(1)
+        tok[:, 0] = torch.where(typ, p[:, 0], torch.full_like(p[:, 0], 15))
+        z = torch.zeros(len(h)); return tok, z, z, (tok != STOP).sum(1).float()
+    def value(self, h): return torch.zeros(len(h), 1)
+
+
+def test_departure_marker_found_on_strange_keeper():
+    from foraging.describe import analysis as A, markedness as M
+    A.DEV = 'cpu'
+    L = M.lexicon(Strange())
+    assert L['departure_marker']['word'] == '15' and L['departure_marker']['present'] == 1.0 and L['departure_marker']['others'] == 0.0
+    assert L['distinct_departures'] == 1 and L['n_value_words'] == 0
+    good = M.lexicon(Marked())
+    assert good['distinct_departures'] == 60
+
+
+def test_foils_train_one_update(tmp_path):
+    from foraging.describe.train import run
+    out = run(tmp_path / 'odd', proto='mixed', odd=0.7, updates=2, B=64, device='cpu', log=1)
+    assert json.loads((out / 'config.json').read_text())['odd'] == 0.7
