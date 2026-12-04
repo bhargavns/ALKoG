@@ -1,0 +1,44 @@
+[
+ {
+  "update": 71,
+  "event": "world grows",
+  "objects": 3,
+  "radius": 3,
+  "reason": "mastered"
+ },
+ {
+  "update": 144,
+  "event": "world grows",
+  "objects": 4,
+  "radius": 3,
+  "reason": "mastered"
+ },
+ {
+  "update": 164,
+  "event": "world grows",
+  "objects": 5,
+  "radius": 4,
+  "reason": "mastered"
+ },
+ {
+  "update": 219,
+  "event": "world grows",
+  "objects": 6,
+  "radius": 5,
+  "reason": "mastered"
+ },
+ {
+  "update": 283,
+  "event": "world grows",
+  "objects": 7,
+  "radius": 5,
+  "reason": "mastered"
+ },
+ {
+  "update": 293,
+  "event": "world grows",
+  "objects": 8,
+  "radius": 6,
+  "reason": "mastered"
+ }
+]

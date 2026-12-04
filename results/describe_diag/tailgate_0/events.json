@@ -1,0 +1,49 @@
+[
+ {
+  "update": 164,
+  "event": "world grows",
+  "objects": 3,
+  "radius": 3,
+  "reason": "mastered"
+ },
+ {
+  "update": 464,
+  "event": "world grows",
+  "objects": 4,
+  "radius": 3,
+  "reason": "time limit"
+ },
+ {
+  "update": 764,
+  "event": "world grows",
+  "objects": 5,
+  "radius": 4,
+  "reason": "time limit"
+ },
+ {
+  "update": 1064,
+  "event": "world grows",
+  "objects": 6,
+  "radius": 5,
+  "reason": "time limit"
+ },
+ {
+  "update": 1364,
+  "event": "world grows",
+  "objects": 7,
+  "radius": 5,
+  "reason": "time limit"
+ },
+ {
+  "update": 1664,
+  "event": "world grows",
+  "objects": 8,
+  "radius": 6,
+  "reason": "time limit"
+ },
+ {
+  "update": 1675,
+  "event": "speaking starts to cost",
+  "message_gain": 0.102
+ }
+]

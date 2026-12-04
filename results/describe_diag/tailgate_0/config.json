@@ -1,0 +1,19 @@
+{
+ "silent": false,
+ "blind": false,
+ "mode": "open",
+ "symbol_cost": 0.02,
+ "oracle": false,
+ "seed": 0,
+ "updates": 3000,
+ "B": 2048,
+ "lr": 0.0003,
+ "epochs": 3,
+ "chunks": 2,
+ "ent_act": 0.01,
+ "ent_talk": 0.01,
+ "foragers": 4,
+ "stage_max": 0.1,
+ "cost_ramp": 0.2,
+ "tail_gate": true
+}

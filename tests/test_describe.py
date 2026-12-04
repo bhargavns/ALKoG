@@ -122,3 +122,34 @@ def test_tail_gate_and_oracle_train_one_update(tmp_path):
 def test_nursery_world_one_part_no_head():
     w = World(512, generator=torch.Generator().manual_seed(4), p_need=(1, 0, 0, 0), head_share=0.0).reset(n_obj=8, radius=6)
     assert (w.need.sum(1) == 1).all() and not IS_HEAD[w.target].any()
+
+
+class Holistic(torch.nn.Module):
+    """A scripted keeper with an arbitrary name per kind: no part can be read from the message."""
+    def __init__(self):
+        super().__init__(); self.names = torch.randint(0, 16, (NK, 8), generator=torch.Generator().manual_seed(5))
+    def see(self, x): return x
+    def mouth(self, h, forced=None, greedy=False):
+        k = (h[:, :FEAT].view(-1, NP, NV).argmax(-1) * torch.tensor([125, 25, 5, 1])).sum(1)
+        z = torch.zeros(len(h)); return self.names[k], z, z, torch.full((len(h),), 8.0)
+    def value(self, h): return torch.zeros(len(h), 1)
+
+
+def test_probe_reads_parts_only_from_a_part_language():
+    from foraging.describe import analysis as A
+    A.DEV = 'cpu'
+    conf = dict(mode='open', blind=False, silent=False, symbol_cost=0.0)
+    good = A.probe(PartByPart(), conf, n_train=300, n_test=100, per_held=2)
+    assert good['one']['mean_held_out'] > 0.95 and good['all']['mean_held_out'] > 0.95
+    bad = A.probe(Holistic(), conf, n_train=300, n_test=100, per_held=2)
+    assert bad['one']['mean_held_out'] < 0.4 and bad['all']['mean_held_out'] < 0.4
+    oracle = A.probe(None, dict(conf, oracle=True), n_train=300, n_test=100, per_held=2)
+    assert oracle['one']['mean_held_out'] > 0.95
+
+
+def test_count_code_finds_additive_counts():
+    from foraging.describe import analysis as A
+    A.DEV = 'cpu'
+    conf = dict(mode='open', blind=False, silent=False, symbol_cost=0.0)
+    assert A.count_code(PartByPart(), conf, n_train=400, n_test=200)['best_r2_held_out'] > 0.95   # count of 4 + v = parts with value v
+    assert A.count_code(Holistic(), conf, n_train=400, n_test=200)['best_r2_held_out'] < 0.2

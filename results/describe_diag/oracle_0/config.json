@@ -1,0 +1,26 @@
+{
+ "silent": false,
+ "blind": false,
+ "mode": "open",
+ "symbol_cost": 0.0,
+ "oracle": true,
+ "p_need": [
+  0.3,
+  0.4,
+  0.2,
+  0.1
+ ],
+ "head_share": 0.5,
+ "seed": 0,
+ "updates": 3000,
+ "B": 2048,
+ "lr": 0.0003,
+ "epochs": 3,
+ "chunks": 2,
+ "ent_act": 0.01,
+ "ent_talk": 0.01,
+ "foragers": 4,
+ "stage_max": 0.06,
+ "cost_ramp": 0.2,
+ "tail_gate": false
+}

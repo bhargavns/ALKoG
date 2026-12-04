@@ -1,0 +1,350 @@
+{
+ "config": {
+  "silent": false,
+  "blind": false,
+  "mode": "open",
+  "symbol_cost": 0.0,
+  "oracle": true,
+  "p_need": [
+   0.3,
+   0.4,
+   0.2,
+   0.1
+  ],
+  "head_share": 0.5,
+  "seed": 0,
+  "updates": 3000,
+  "B": 2048,
+  "lr": 0.0003,
+  "epochs": 3,
+  "chunks": 2,
+  "ent_act": 0.01,
+  "ent_talk": 0.01,
+  "foragers": 4,
+  "stage_max": 0.06,
+  "cost_ramp": 0.2,
+  "tail_gate": false
+ },
+ "returns": {
+  "normal": {
+   "ret": 0.7859717011451721,
+   "right": 0.986328125,
+   "wrong": 0.00927734375,
+   "timeout": 0.00439453125,
+   "ticks": 19.57177734375,
+   "length": 4.16064453125,
+   "right_by_parts_needed": {
+    "1": 0.998,
+    "2": 0.987,
+    "3": 0.973,
+    "4": 0.973
+   },
+   "right_head": 0.9980334639549255,
+   "right_tail": 0.9747818112373352
+  },
+  "blocked": {
+   "ret": -0.381289005279541,
+   "right": 0.12841796875,
+   "wrong": 0.869384765625,
+   "timeout": 0.002197265625,
+   "ticks": 7.50146484375,
+   "length": 4.16064453125,
+   "right_by_parts_needed": {
+    "1": 0.139,
+    "2": 0.121,
+    "3": 0.123,
+    "4": 0.14
+   },
+   "right_head": 0.14208456873893738,
+   "right_tail": 0.1149369552731514
+  },
+  "shuffled": {
+   "ret": -0.5366894006729126,
+   "right": 0.06201171875,
+   "wrong": 0.424560546875,
+   "timeout": 0.513427734375,
+   "ticks": 38.64208984375,
+   "length": 4.16064453125,
+   "right_by_parts_needed": {
+    "1": 0.082,
+    "2": 0.063,
+    "3": 0.037,
+    "4": 0.042
+   },
+   "right_head": 0.08554572612047195,
+   "right_tail": 0.0387972854077816
+  },
+  "held_out": {
+   "ret": 0.7606152296066284,
+   "right": 0.969970703125,
+   "wrong": 0.0166015625,
+   "timeout": 0.013427734375,
+   "ticks": 20.10546875,
+   "length": 4.185546875,
+   "right_by_parts_needed": {
+    "1": 0.991,
+    "2": 0.969,
+    "3": 0.951,
+    "4": 0.95
+   }
+  },
+  "held_out_blocked": {
+   "ret": -0.3877562880516052,
+   "right": 0.12353515625,
+   "wrong": 0.87451171875,
+   "timeout": 0.001953125,
+   "ticks": 7.403564453125,
+   "length": 4.185546875,
+   "right_by_parts_needed": {
+    "1": 0.118,
+    "2": 0.118,
+    "3": 0.135,
+    "4": 0.144
+   }
+  }
+ },
+ "probe": {
+  "one": {
+   "shape": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.267
+   },
+   "top": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.25
+   },
+   "colour": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.333
+   },
+   "pattern": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.217
+   },
+   "mean_seen": 1.0,
+   "mean_held_out": 1.0
+  },
+  "all": {
+   "shape": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.267
+   },
+   "top": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.25
+   },
+   "colour": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.333
+   },
+   "pattern": {
+    "seen": 1.0,
+    "held_out": 1.0,
+    "majority": 0.217
+   },
+   "mean_seen": 1.0,
+   "mean_held_out": 1.0
+  },
+  "counts": {
+   "symbols": {
+    "0": {
+     "mean": 0.26,
+     "r2_seen": -0.004,
+     "r2_held_out": -0.004,
+     "effects": {
+      "shape block": 0.03,
+      "shape ball": 0.03,
+      "shape cone": 0.02,
+      "shape ring": 0.03,
+      "shape cup": 0.04,
+      "top bare": 0.01,
+      "top cap": 0.05,
+      "top spike": 0.03,
+      "top leaf": 0.03,
+      "top horn": 0.02,
+      "colour red": 0.05,
+      "colour blue": 0.03,
+      "colour yellow": 0.01,
+      "colour green": -0.02,
+      "colour white": 0.07,
+      "pattern plain": 0.01,
+      "pattern striped": 0.03,
+      "pattern spotted": 0.04,
+      "pattern checked": 0.05,
+      "pattern dotted": 0.02
+     }
+    },
+    "1": {
+     "mean": 0.26,
+     "r2_seen": -0.003,
+     "r2_held_out": -0.003,
+     "effects": {
+      "shape block": 0.02,
+      "shape ball": 0.02,
+      "shape cone": 0.04,
+      "shape ring": 0.03,
+      "shape cup": 0.03,
+      "top bare": 0.03,
+      "top cap": 0.04,
+      "top spike": 0.03,
+      "top leaf": 0.02,
+      "top horn": 0.02,
+      "colour red": 0.02,
+      "colour blue": 0.04,
+      "colour yellow": 0.05,
+      "colour green": 0.02,
+      "colour white": 0.01,
+      "pattern plain": 0.03,
+      "pattern striped": 0.02,
+      "pattern spotted": 0.03,
+      "pattern checked": 0.03,
+      "pattern dotted": 0.02
+     }
+    },
+    "2": {
+     "mean": 0.24,
+     "r2_seen": -0.008,
+     "r2_held_out": -0.008,
+     "effects": {
+      "shape block": 0.02,
+      "shape ball": 0.05,
+      "shape cone": 0.04,
+      "shape ring": 0.01,
+      "shape cup": 0.01,
+      "top bare": 0.02,
+      "top cap": 0.02,
+      "top spike": 0.02,
+      "top leaf": 0.02,
+      "top horn": 0.05,
+      "colour red": 0.03,
+      "colour blue": 0.02,
+      "colour yellow": 0.02,
+      "colour green": 0.03,
+      "colour white": 0.02,
+      "pattern plain": 0.04,
+      "pattern striped": 0.01,
+      "pattern spotted": 0.02,
+      "pattern checked": 0.01,
+      "pattern dotted": 0.05
+     }
+    },
+    "3": {
+     "mean": 0.24,
+     "r2_seen": -0.004,
+     "r2_held_out": -0.008,
+     "effects": {
+      "shape block": 0.03,
+      "shape ball": 0.01,
+      "shape cone": 0.01,
+      "shape ring": 0.05,
+      "shape cup": 0.03,
+      "top bare": 0.05,
+      "top cap": 0.01,
+      "top spike": 0.03,
+      "top leaf": 0.03,
+      "top horn": 0.02,
+      "colour red": 0.01,
+      "colour blue": 0.01,
+      "colour yellow": 0.03,
+      "colour green": 0.07,
+      "colour white": 0.01,
+      "pattern plain": 0.03,
+      "pattern striped": 0.05,
+      "pattern spotted": 0.01,
+      "pattern checked": 0.02,
+      "pattern dotted": 0.02
+     }
+    },
+    "4": {
+     "mean": 0.2,
+     "r2_seen": 0.262,
+     "r2_held_out": 0.263,
+     "effects": {
+      "shape block": 0.23,
+      "shape ball": -0.03,
+      "shape cone": -0.03,
+      "shape ring": -0.03,
+      "shape cup": -0.03,
+      "top bare": 0.25,
+      "top cap": -0.04,
+      "top spike": -0.02,
+      "top leaf": -0.04,
+      "top horn": -0.04,
+      "colour red": 0.2,
+      "colour blue": -0.03,
+      "colour yellow": -0.0,
+      "colour green": -0.04,
+      "colour white": -0.02,
+      "pattern plain": 0.21,
+      "pattern striped": -0.05,
+      "pattern spotted": -0.01,
+      "pattern checked": -0.02,
+      "pattern dotted": -0.02
+     }
+    },
+    "5": {
+     "mean": 0.2,
+     "r2_seen": 0.23,
+     "r2_held_out": 0.285,
+     "effects": {
+      "shape block": -0.03,
+      "shape ball": 0.21,
+      "shape cone": -0.02,
+      "shape ring": -0.02,
+      "shape cup": -0.03,
+      "top bare": -0.03,
+      "top cap": 0.23,
+      "top spike": -0.04,
+      "top leaf": -0.03,
+      "top horn": -0.01,
+      "colour red": -0.02,
+      "colour blue": 0.22,
+      "colour yellow": -0.02,
+      "colour green": -0.03,
+      "colour white": -0.03,
+      "pattern plain": -0.02,
+      "pattern striped": 0.23,
+      "pattern spotted": -0.04,
+      "pattern checked": -0.03,
+      "pattern dotted": -0.02
+     }
+    },
+    "8": {
+     "mean": 0.2,
+     "r2_seen": 0.28,
+     "r2_held_out": 0.169,
+     "effects": {
+      "shape block": -0.03,
+      "shape ball": -0.03,
+      "shape cone": -0.04,
+      "shape ring": -0.04,
+      "shape cup": 0.25,
+      "top bare": -0.02,
+      "top cap": -0.03,
+      "top spike": -0.03,
+      "top leaf": -0.02,
+      "top horn": 0.22,
+      "colour red": -0.02,
+      "colour blue": -0.03,
+      "colour yellow": -0.03,
+      "colour green": -0.02,
+      "colour white": 0.22,
+      "pattern plain": -0.04,
+      "pattern striped": -0.03,
+      "pattern spotted": -0.02,
+      "pattern checked": -0.01,
+      "pattern dotted": 0.21
+     }
+    }
+   },
+   "best_r2_held_out": 0.285
+  }
+ }
+}
