@@ -76,7 +76,7 @@ def best_word(inside, outside):
         p_in = np.mean([g in A.ngrams(m) for m in inside]); p_out = np.mean([g in A.ngrams(m) for m in outside]) if outside else 0
         score = p_in - p_out
         if best is None or score > best[0]: best = (score, g, p_in, p_out)
-    if best is None: return dict(word=None, present=0.0, others=0.0, ok=False)
+    if best is None: return dict(word=None, gram=None, present=0.0, others=0.0, ok=False)
     _, g, p_in, p_out = best
     return dict(word=' '.join(map(str, g)), gram=g, present=round(float(p_in), 2), others=round(float(p_out), 2),
                 ok=bool(p_in >= 0.7 and p_out <= 0.3))

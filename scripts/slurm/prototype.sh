@@ -6,6 +6,7 @@
 # when the target departs, each slot holds with probability 0.7
 #   - a shape foil: another shape departing the same way (red cup next to red ball): the shape must be said
 #   - a part foil: the same shape departing in another part (red cup next to horned cup): what departs must be said
+# All runs use the patient curriculum (--stage-max 1.0: a stage ends only when mastered), as the local runs.
 #   odd_absorb_{0,1,2}  usual objects only until 300 updates at 8 objects, then departures ramped in
 #   odd_mixed_{0,1,2}   departures (and foils) from the start
 # Question: does "unusual" split into "unusual + shape + what departs" (a noun plus a value word)?
@@ -63,8 +64,8 @@ git log -1 --oneline
 mkdir -p "$WORK" "$DEST" || exit 1
 
 # Flags within a run are joined by "+".
-RUNS="odd_absorb:--prototype=absorb+--odd=0.7  odd_mixed:--prototype=mixed+--odd=0.7"
-[ "$BATCH" = plain ] && RUNS="absorb:--prototype=absorb  mixed:--prototype=mixed"
+RUNS="odd_absorb:--prototype=absorb+--odd=0.7+--stage-max=1.0  odd_mixed:--prototype=mixed+--odd=0.7+--stage-max=1.0"
+[ "$BATCH" = plain ] && RUNS="absorb:--prototype=absorb+--stage-max=1.0  mixed:--prototype=mixed+--stage-max=1.0"
 
 export OMP_NUM_THREADS=1
 pids=(); names=()
