@@ -22,6 +22,10 @@ Same grid, parts and agents as the describe world (README.md), except where obje
     - part foil: the same shape departing in another part (a red cup next to a horned cup), so what
       departs must be said.
   The usual version of the target's shape still appears as the contrast, so the bare name keeps its use.
+* Costs of failure (set per update by training's nursery-to-school schedule; defaults are the old world):
+  `wrong_cost` for each wrong pick (0.5), `timeout_cost` when the episode ends with nothing picked (0), and
+  `retry`: a wrong pick removes that object and the forager keeps looking (off: a wrong pick ends the
+  episode).  With retry, stats['wrong'] counts wrong picks per episode; right + timeout = 1.
 
 `dev` is set per update by training: 0 at first ("absorb": the prototypes alone), then ramped up; or
 fixed from the start ("mixed").
@@ -76,10 +80,11 @@ def describe_kind(k):
 
 
 class ProtoWorld(World):
-    def __init__(self, B, dev=0.0, contrast=0.5, odd=0.0, **kw):
+    def __init__(self, B, dev=0.0, contrast=0.5, odd=0.0, wrong_cost=0.5, timeout_cost=0.0, retry=False, **kw):
         kw.pop('category', None); kw.pop('confuse', None); kw.pop('confusion', None)
         super().__init__(B, blind=True, **kw)
         self.dev, self.contrast, self.odd = dev, contrast, odd
+        self.wrong_cost, self.timeout_cost, self.retry = wrong_cost, timeout_cost, retry
         self.owner = OWNER.to(self.device)
         d = self.device
         self.proto, self.held_dep = PROTO.to(d), HELD_DEP.to(d)
@@ -146,10 +151,57 @@ class ProtoWorld(World):
         self.obj_pos = cells[self._rand(B, len(cells)).argsort(1)[:, :n_obj]]
         self.pos = torch.tensor(START, device=dev).expand(B, 2).clone()
         self.done = torch.zeros(B, dtype=torch.bool, device=dev); self.t = 0
+        self.gone = torch.zeros(B, n_obj, dtype=torch.bool, device=dev)       # objects removed by a wrong pick (retry)
         self.stats = {k: torch.zeros(B, device=dev) for k in STAT_KEYS}
         return self
+
+    def render(self):
+        """As World.render, without the objects a wrong pick removed."""
+        B, dev, o = self.B, self.device, self.o
+        m = self.base.expand(B, -1, -1, -1).clone()
+        b, i = (~self.gone).nonzero(as_tuple=True)
+        r, c = self.obj_pos[b, i, 0] + o, self.obj_pos[b, i, 1] + o
+        p = parts(self.kinds[b, i])
+        m[b, 2, r, c] = 1
+        for q in range(NP): m[b, 3 + NV * q + p[:, q], r, c] = 1
+        return m
+
+    def step(self, action):
+        from foraging.objects.env import SIZE, R_RIGHT, R_TICK, PICK
+        B, dev = self.B, self.device
+        live = ~self.done
+        r = torch.zeros(B, device=dev)
+        self.pos = (self.pos + self.moves[action] * live[:, None]).clamp(1, SIZE - 2)
+        here = (self.obj_pos == self.pos[:, None]).all(-1) & ~self.gone
+        picked = live & (action == PICK) & here.any(1)
+        right = picked & (here & (self.kinds == self.target[:, None])).any(1)
+        wrong = picked & ~right
+        self.t += 1
+        ends = right | (wrong & ~torch.tensor(self.retry, device=dev))
+        timeout = live & ~ends & (self.t >= self.T)
+        r += R_RIGHT * right.float() - self.wrong_cost * wrong.float() + R_TICK * live.float() - self.timeout_cost * timeout.float()
+        if self.retry: self.gone |= here & wrong[:, None]
+        self.stats['right'] += right.float(); self.stats['wrong'] += wrong.float(); self.stats['ticks'] += live.float()
+        self.stats['timeout'] += timeout.float()
+        self.done = self.done | ends | timeout
+        return r * live.float()
 
     def target_features(self):
         """The keeper knows the target's parts only."""
         B = self.B
         return torch.cat((part_features(self.target), torch.zeros(B, (N_OBJ - 1) * FEAT + N_OBJ - 1, device=self.device)), -1)
+
+    def oracle_tokens(self):
+        """A scripted, ideal description (diagnostic, --oracle): the shape (symbol 0-4); then, only if the
+        target departs, the part that departs (5 top, 6 colour, 7 pattern) and its value (8-12); then STOP.
+        A word per prototype, and a mark plus a value word for the departure."""
+        from foraging.watchtower.agents import STOP, MAX_LEN
+        B, dev = self.B, self.device
+        T = parts(self.target); s = T[:, 0]
+        tok = torch.full((B, MAX_LEN), STOP, dtype=torch.long, device=dev)
+        tok[:, 0] = s
+        departs = ~(T == self.proto[s]).all(1)
+        q = (T != self.proto[s]).long().argmax(1).clamp(min=1)
+        tok[:, 1] = torch.where(departs, 4 + q, tok[:, 1])
+        tok[:, 2] = torch.where(departs, 8 + T[torch.arange(B, device=dev), q], tok[:, 2])
+        return tok

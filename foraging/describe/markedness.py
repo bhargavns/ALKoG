@@ -135,13 +135,19 @@ def lexicon(K):
 
 def analyse(run):
     K, Fos, conf = A.load(run)
-    res = dict(config=conf, returns=returns(K, Fos, conf), language=lexicon(K))
+    res = dict(config=conf, returns=returns(K, Fos, conf))
+    res['language'] = None if conf.get('oracle') else lexicon(K)      # a scripted keeper has no language to measure
     (Path(run) / 'markedness.json').write_text(json.dumps(res, indent=1, default=float))
     return res
 
 
 def line(name, r):
-    R, L = r['returns'], r['language']; M = L['markedness']
+    R, L = r['returns'], r['language']
+    if L is None:
+        return (f"{name:14s} right {R['normal']['right']:.2f} (typical {R['normal']['typical']:.2f}, departing {R['normal']['departing']:.2f}) "
+                f"blk {R['blocked']['right']:.2f} | foils {R['foils']['right']:.2f} vs blk {R['foils_blocked']['right']:.2f} | "
+                f"held-out {R['held_out']['right']:.2f} vs blk {R['held_out_blocked']['right']:.2f} | scripted keeper")
+    M = L['markedness']
     return (f"{name:14s} right {R['normal']['right']:.2f} (typical {R['normal']['typical']:.2f}, departing {R['normal']['departing']:.2f}) "
             f"blk {R['blocked']['right']:.2f} | foils {R['foils']['right']:.2f} vs blk {R['foils_blocked']['right']:.2f} | held-out {R['held_out']['right']:.2f} vs blk {R['held_out_blocked']['right']:.2f} | "
             f"nouns {L['n_nouns']}/5 (distinct typical {L['distinct_typical']}) | departure differs {L['departure_differs']:.2f}, "

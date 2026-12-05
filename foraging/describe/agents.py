@@ -58,3 +58,17 @@ class Forager(nn.Module):
 
     def step(self, h, vec, heard_emb, fresh):
         return self.memory(torch.cat((self.encode(vec, heard_emb), heard_emb, fresh[:, None]), -1), h)
+
+
+class Agent(nn.Module):
+    """Speaks and listens: a keeper and a forager whose symbols share one embedding, so a word is the same
+    vector whether the agent says it or hears it.  In a community the agents take turns as keeper."""
+    def __init__(self, vocab=VOCAB, max_len=MAX_LEN):
+        super().__init__()
+        self.k = Keeper(vocab=vocab, max_len=max_len); self.f = Forager()
+        self.f.ears.embedding = self.k.mouth.embedding                  # [VOCAB + 2] rows: the last is the start symbol
+
+    def forager_state(self):
+        """The forager's weights in the shape a lone Forager has (its ears never see the start symbol)."""
+        sd = self.f.state_dict(); sd['ears.embedding.weight'] = sd['ears.embedding.weight'][:VOCAB + 1].clone()
+        return sd

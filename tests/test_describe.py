@@ -1,3 +1,4 @@
+import pytest
 import json
 """Rule checks for the describe world (foraging/describe/README.md)."""
 import torch
@@ -316,3 +317,80 @@ def test_foils_train_one_update(tmp_path):
     from foraging.describe.train import run
     out = run(tmp_path / 'odd', proto='mixed', odd=0.7, updates=2, B=64, device='cpu', log=1)
     assert json.loads((out / 'config.json').read_text())['odd'] == 0.7
+
+
+def test_prototype_oracle_tokens_and_one_update(tmp_path):
+    from foraging.describe.prototype import ProtoWorld, PROTO
+    from foraging.watchtower.agents import STOP
+    w = ProtoWorld(2000, dev=0.3, odd=0.7, generator=torch.Generator().manual_seed(8)).reset(n_obj=8, radius=6)
+    tok = w.oracle_tokens(); T = parts(w.target)
+    dep = ~(T == PROTO[T[:, 0]]).all(1)
+    assert (tok[:, 0] == T[:, 0]).all()
+    assert (tok[~dep, 1] == STOP).all() and (tok[dep, 1] >= 5).all() and (tok[dep, 1] <= 7).all()
+    q = tok[dep, 1] - 4
+    assert (tok[dep, 2] - 8 == T[dep][torch.arange(int(dep.sum())), q]).all()
+    from foraging.describe.train import run
+    out = run(tmp_path / 'oracle', proto='absorb', odd=0.7, oracle=True, updates=2, B=64, device='cpu', log=1)
+    assert (out / 'checkpoint.pt').exists()
+
+
+def test_retry_world_keeps_looking_after_a_wrong_pick():
+    from foraging.describe.prototype import ProtoWorld
+    from foraging.objects.env import PICK, STAY
+    for retry in (False, True):
+        w = ProtoWorld(4, dev=0.3, wrong_cost=0.1, timeout_cost=0.5, retry=retry,
+                       generator=torch.Generator().manual_seed(9)).reset(n_obj=3, radius=2)
+        w.pos = w.obj_pos[:, 1].clone()                                       # stand on a wrong object
+        r = w.step(torch.full((4,), PICK))
+        assert torch.allclose(r, torch.full((4,), -0.1 - 0.01))
+        assert bool(w.done.all()) is (not retry)
+        if retry:
+            assert w.gone[:, 1].all() and not w.gone[:, [0, 2]].any()
+            assert w.render()[torch.arange(4), 2, w.obj_pos[:, 1, 0] + w.o, w.obj_pos[:, 1, 1] + w.o].sum() == 0
+            r = w.step(torch.full((4,), PICK))                                 # the removed object cannot be picked again
+            assert torch.allclose(r, torch.full((4,), -0.01)) and not w.done.any()
+            w.pos = w.obj_pos[:, 0].clone(); r = w.step(torch.full((4,), PICK))
+            assert torch.allclose(r, torch.full((4,), 1 - 0.01)) and w.done.all()
+            assert (w.stats['right'] == 1).all() and (w.stats['wrong'] == 1).all() and (w.stats['timeout'] == 0).all()
+    w = ProtoWorld(4, timeout_cost=0.5, retry=True, generator=torch.Generator().manual_seed(9)).reset(n_obj=3, radius=2)
+    for _ in range(w.T): r = w.step(torch.full((4,), STAY))
+    assert torch.allclose(r, torch.full((4,), -0.01 - 0.5)) and (w.stats['timeout'] == 1).all()
+
+
+def test_school_schedule_trains(tmp_path):
+    from foraging.describe.train import run
+    sch = dict(nursery_extra=0, length=2, wrong=0.5, timeout=0.5, odd=0.9, explore=3.0)
+    out = run(tmp_path / 'school', proto='mixed', odd=0.3, oracle=True, school=sch, updates=11, B=32, device='cpu', log=1, stage_max=0.0)
+    curve = json.loads((out / 'curve.json').read_text())
+    assert curve[0]['wrong_cost'] == 0.0 and curve[0]['explore'] == 3.0                   # the nursery
+    assert curve[-1]['wrong_cost'] == 0.5 and curve[-1]['odd'] == 0.9 and curve[-1]['explore'] == 1.0
+
+
+@pytest.mark.parametrize('kind,first_cost,first_retry', [('free', 0.0, False), ('retry', 0.5, True)])
+def test_nursery_split(tmp_path, kind, first_cost, first_retry):
+    from foraging.describe.train import run
+    sch = dict(nursery_extra=0, length=2, wrong=0.5, timeout=0.5, odd=0.9, explore=3.0, nursery=kind)
+    out = run(tmp_path / kind, proto='mixed', odd=0.3, oracle=True, school=sch, updates=11, B=32, device='cpu', log=1, stage_max=0.0)
+    curve = json.loads((out / 'curve.json').read_text())
+    assert curve[0]['wrong_cost'] == first_cost and curve[0]['retry'] == first_retry   # the nursery gives only one of the two
+    assert curve[-1]['wrong_cost'] == 0.5 and curve[-1]['retry'] is True                # school is the same for both
+
+
+def test_community_adults_then_turns(tmp_path):
+    from foraging.describe.train import run
+    sch = dict(nursery_extra=0, length=2, wrong=0.5, timeout=0.5, odd=0.9, explore=3.0)
+    out = run(tmp_path / 'com', proto='mixed', odd=0.3, school=sch, community=5, handover=2, updates=12, B=40, device='cpu', log=1, stage_max=0.0)
+    curve = json.loads((out / 'curve.json').read_text())
+    assert curve[0]['adult'] is True and curve[-1]['adult'] is False                     # adults first, then the agents
+    assert {r['speaker'] for r in curve} == set(range(5))                                 # everyone takes a turn as keeper
+    events = [e['event'] for e in json.loads((out / 'events.json').read_text())]
+    assert 'adults leave' in events
+    for i in range(5): assert (out / f'speaker_{i}' / 'checkpoint.pt').exists()
+    K, Fos, conf = __import__('foraging.describe.analysis', fromlist=['load']).load(out / 'speaker_2')  # loads as an ordinary run
+    assert len(Fos) == 4 and conf['speaker'] == 2
+
+
+def test_agent_shares_word_embedding():
+    from foraging.describe.agents import Agent
+    a = Agent()
+    assert a.f.ears.embedding is a.k.mouth.embedding
