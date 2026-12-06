@@ -21,11 +21,15 @@ Same grid, parts and agents as the describe world (README.md), except where obje
       be said;
     - part foil: the same shape departing in another part (a red cup next to a horned cup), so what
       departs must be said.
+  With `value_foil` a third slot holds, with the same probability, a value foil: the same shape departing in
+  the same part with another value (a red cup next to a blue cup), so how it departs must be said.  Without
+  it, only about 7% of maps with a departing target need the value at all.
   The usual version of the target's shape still appears as the contrast, so the bare name keeps its use.
 * Costs of failure (set per update by training's nursery-to-school schedule; defaults are the old world):
   `wrong_cost` for each wrong pick (0.5), `timeout_cost` when the episode ends with nothing picked (0), and
   `retry`: a wrong pick removes that object and the forager keeps looking (off: a wrong pick ends the
-  episode).  With retry, stats['wrong'] counts wrong picks per episode; right + timeout = 1.
+  episode).  With retry, stats['wrong'] counts wrong picks per episode; right + timeout = 1.  `retry` may
+  also be a share: each episode allows retry with that probability (school phases it out).
 
 `dev` is set per update by training: 0 at first ("absorb": the prototypes alone), then ramped up; or
 fixed from the start ("mixed").
@@ -80,10 +84,10 @@ def describe_kind(k):
 
 
 class ProtoWorld(World):
-    def __init__(self, B, dev=0.0, contrast=0.5, odd=0.0, wrong_cost=0.5, timeout_cost=0.0, retry=False, **kw):
+    def __init__(self, B, dev=0.0, contrast=0.5, odd=0.0, wrong_cost=0.5, timeout_cost=0.0, retry=False, value_foil=False, **kw):
         kw.pop('category', None); kw.pop('confuse', None); kw.pop('confusion', None)
         super().__init__(B, blind=True, **kw)
-        self.dev, self.contrast, self.odd = dev, contrast, odd
+        self.dev, self.contrast, self.odd, self.value_foil = dev, contrast, odd, value_foil
         self.wrong_cost, self.timeout_cost, self.retry = wrong_cost, timeout_cost, retry
         self.owner = OWNER.to(self.device)
         d = self.device
@@ -141,6 +145,13 @@ class ProtoWorld(World):
             if j == 2 and self.odd > 0:                            # part foil: same shape, departing in another part
                 F = self._sample(B, 0, shape=s, force_departure=True, avoid_part=q_t)
                 D = torch.where((departs & (self._rand(B) < self.odd))[:, None], F, D)
+            if j == 3 and self.odd > 0 and self.value_foil:       # value foil: same shape, same part, another value
+                r = torch.arange(B, device=dev)
+                ok = torch.ones(B, NV, dtype=torch.bool, device=dev)
+                ok[r, self.proto[s, q_t]] = False; ok[r, v_t] = False
+                ok &= ~self.held_dep[s, q_t]
+                F = self.proto[s].clone(); F[r, q_t] = (self._rand(B, NV) + ok.float()).argmax(1)
+                D = torch.where((departs & (self._rand(B) < self.odd))[:, None], F, D)
             same = (D == T).all(1)                                # never a second copy of the target's kind
             other = (s + 1 + self._randint(N_SHAPE - 1, (B,))) % N_SHAPE
             D = torch.where(same[:, None], self.proto[other], D)
@@ -152,6 +163,7 @@ class ProtoWorld(World):
         self.pos = torch.tensor(START, device=dev).expand(B, 2).clone()
         self.done = torch.zeros(B, dtype=torch.bool, device=dev); self.t = 0
         self.gone = torch.zeros(B, n_obj, dtype=torch.bool, device=dev)       # objects removed by a wrong pick (retry)
+        self.retry_on = self._rand(B) < float(self.retry)                     # episodes that allow retry
         self.stats = {k: torch.zeros(B, device=dev) for k in STAT_KEYS}
         return self
 
@@ -177,10 +189,10 @@ class ProtoWorld(World):
         right = picked & (here & (self.kinds == self.target[:, None])).any(1)
         wrong = picked & ~right
         self.t += 1
-        ends = right | (wrong & ~torch.tensor(self.retry, device=dev))
+        ends = right | (wrong & ~self.retry_on)
         timeout = live & ~ends & (self.t >= self.T)
         r += R_RIGHT * right.float() - self.wrong_cost * wrong.float() + R_TICK * live.float() - self.timeout_cost * timeout.float()
-        if self.retry: self.gone |= here & wrong[:, None]
+        self.gone |= here & (wrong & self.retry_on)[:, None]
         self.stats['right'] += right.float(); self.stats['wrong'] += wrong.float(); self.stats['ticks'] += live.float()
         self.stats['timeout'] += timeout.float()
         self.done = self.done | ends | timeout

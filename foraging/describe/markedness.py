@@ -17,6 +17,8 @@ kinds and 60 departures (15 held out).
 * Held-out departures: does the message hold the shape's word and the value's word?
 * Departure marker: the symbol or pair most present in departures' messages and least in typical ones (a
   word for "unusual" that says neither the shape nor what departs).
+* Value foils: as foils, with a third foil (same shape, same part, another value) as well: the value must be
+  said.  Measured for every run, whether or not it trained with value foils.
 * Foils: right picks for departing targets when both foils are on the map (another shape departing the same
   way, the same shape departing in another part), whatever the run trained on.  "Unusual" alone fails here.
 """
@@ -34,8 +36,9 @@ N = 4096
 TRAIN_DEPARTURES = ALL_DEPARTURES[~torch.isin(ALL_DEPARTURES, HELD_KINDS)]   # [45]
 
 
-def world(conf, n, seed, dev, odd=None):
+def world(conf, n, seed, dev, odd=None, value_foil=None):
     return ProtoWorld(n, dev=dev, contrast=conf['contrast'], odd=conf.get('odd', 0.0) if odd is None else odd, device=A.DEV,
+                      value_foil=conf.get('value_foil', False) if value_foil is None else value_foil,
                       generator=torch.Generator(device=A.DEV).manual_seed(seed))
 
 
@@ -51,11 +54,12 @@ def returns(K, Fos, conf, seed=0):
         out[name] = dict(right=round(float(right.mean()), 3))
         if held == 'exclude':
             out[name].update(typical=round(float(right[typical].mean()), 3), departing=round(float(right[~typical].mean()), 3))
-    for name, controls in (('foils', ()), ('foils_blocked', ('block',))):      # departing targets, both foils present
+    for name, controls, vf in (('foils', (), False), ('foils_blocked', ('block',), False),        # departing targets, both foils
+                               ('value_foils', (), True), ('value_foils_blocked', ('block',), True)):   # ... and the value foil
         torch.manual_seed(seed)
         g = torch.Generator().manual_seed(seed)
         targets = TRAIN_DEPARTURES[torch.randint(len(TRAIN_DEPARTURES), (N,), generator=g)]
-        w = world(conf, N, seed, conf['dev'], odd=1.0).reset('exclude', target=targets)
+        w = world(conf, N, seed, conf['dev'], odd=1.0, value_foil=vf).reset('exclude', target=targets)
         right = play(w, K, Fos, dict(conf, symbol_cost=0.0), controls=controls)['stats']['right']
         out[name] = dict(right=round(float(right.mean()), 3))
     return out
@@ -146,10 +150,12 @@ def line(name, r):
     if L is None:
         return (f"{name:14s} right {R['normal']['right']:.2f} (typical {R['normal']['typical']:.2f}, departing {R['normal']['departing']:.2f}) "
                 f"blk {R['blocked']['right']:.2f} | foils {R['foils']['right']:.2f} vs blk {R['foils_blocked']['right']:.2f} | "
+                f"value foils {R['value_foils']['right']:.2f} vs blk {R['value_foils_blocked']['right']:.2f} | "
                 f"held-out {R['held_out']['right']:.2f} vs blk {R['held_out_blocked']['right']:.2f} | scripted keeper")
     M = L['markedness']
     return (f"{name:14s} right {R['normal']['right']:.2f} (typical {R['normal']['typical']:.2f}, departing {R['normal']['departing']:.2f}) "
-            f"blk {R['blocked']['right']:.2f} | foils {R['foils']['right']:.2f} vs blk {R['foils_blocked']['right']:.2f} | held-out {R['held_out']['right']:.2f} vs blk {R['held_out_blocked']['right']:.2f} | "
+            f"blk {R['blocked']['right']:.2f} | foils {R['foils']['right']:.2f} vs blk {R['foils_blocked']['right']:.2f} | "
+            f"value foils {R['value_foils']['right']:.2f} vs blk {R['value_foils_blocked']['right']:.2f} | held-out {R['held_out']['right']:.2f} vs blk {R['held_out_blocked']['right']:.2f} | "
             f"nouns {L['n_nouns']}/5 (distinct typical {L['distinct_typical']}) | departure differs {L['departure_differs']:.2f}, "
             f"length typical {L['length_typical']:.1f} departing {L['length_departing']:.1f}, distinct departures {L['distinct_departures']}/60, "
             f"marker {L['departure_marker']['word']} ({L['departure_marker']['present']:.2f}/{L['departure_marker']['others']:.2f}) | value words {L['n_value_words']}/15, "

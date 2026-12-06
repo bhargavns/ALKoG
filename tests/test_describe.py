@@ -286,6 +286,13 @@ def test_prototype_foils():
     assert (Q[:, 0] == Td[:, 0]).all()                                                   # part foil: same shape ...
     qf = (Q != PROTO[Q[:, 0]]).long().argmax(1)
     assert ((Q != PROTO[Q[:, 0]]).sum(1) == 1).all() and (qf != q).all()                 # ... departing in another part
+    assert not ((P[dep, 4, 0] == Td[:, 0]) & ((P[dep, 4] != PROTO[Td[:, 0]]).long().argmax(1) == q)).all()  # no value foil by default
+    wv = ProtoWorld(4000, dev=0.3, contrast=1.0, odd=1.0, value_foil=True, generator=torch.Generator().manual_seed(6)).reset(n_obj=8, radius=6)
+    Pv = parts(wv.kinds); Tv = Pv[:, 0]; dv = ~(Tv == PROTO[Tv[:, 0]]).all(1)
+    V, Tvd = Pv[dv, 4], Tv[dv]; qv = (Tvd != PROTO[Tvd[:, 0]]).long().argmax(1); rv = torch.arange(len(Tvd))
+    assert (V[:, 0] == Tvd[:, 0]).all()                                                  # value foil: same shape ...
+    assert ((V != PROTO[V[:, 0]]).sum(1) == 1).all() and ((V != PROTO[V[:, 0]]).long().argmax(1) == qv).all()   # ... same part
+    assert (V[rv, qv] != Tvd[rv, qv]).all() and not torch.isin(wv.kinds, HELD_KINDS).any()                   # ... another value
     w0 = ProtoWorld(4000, dev=0.0, odd=1.0, generator=torch.Generator().manual_seed(7)).reset(n_obj=8, radius=6)
     P0 = parts(w0.kinds); assert (P0 == PROTO[P0[..., 0]]).all()                         # absorb phase: still prototypes only
 
@@ -372,8 +379,8 @@ def test_nursery_split(tmp_path, kind, first_cost, first_retry):
     sch = dict(nursery_extra=0, length=2, wrong=0.5, timeout=0.5, odd=0.9, explore=3.0, nursery=kind)
     out = run(tmp_path / kind, proto='mixed', odd=0.3, oracle=True, school=sch, updates=11, B=32, device='cpu', log=1, stage_max=0.0)
     curve = json.loads((out / 'curve.json').read_text())
-    assert curve[0]['wrong_cost'] == first_cost and curve[0]['retry'] == first_retry   # the nursery gives only one of the two
-    assert curve[-1]['wrong_cost'] == 0.5 and curve[-1]['retry'] is True                # school is the same for both
+    assert curve[0]['wrong_cost'] == first_cost and curve[0]['retry'] == float(first_retry)   # the nursery gives only one of the two
+    assert curve[-1]['wrong_cost'] == 0.5 and curve[-1]['retry'] == 1.0                 # school is the same for both
 
 
 def test_community_adults_then_turns(tmp_path):
@@ -394,3 +401,17 @@ def test_agent_shares_word_embedding():
     from foraging.describe.agents import Agent
     a = Agent()
     assert a.f.ears.embedding is a.k.mouth.embedding
+
+
+def test_school_fades_retry(tmp_path):
+    from foraging.describe.train import run
+    sch = dict(nursery_extra=0, length=2, wrong=0.5, timeout=0.5, odd=0.9, explore=3.0, fade_retry=True)
+    out = run(tmp_path / 'fade', proto='mixed', odd=0.3, oracle=True, school=sch, updates=11, B=32, device='cpu', log=1, stage_max=0.0)
+    curve = json.loads((out / 'curve.json').read_text())
+    assert curve[0]['retry'] == 1.0 and curve[-1]['retry'] == 0.0                         # one wrong pick ends the episode after school
+
+
+def test_retry_share_is_per_episode():
+    from foraging.describe.prototype import ProtoWorld
+    w = ProtoWorld(4000, dev=0.3, retry=0.25, generator=torch.Generator().manual_seed(1)).reset(n_obj=8, radius=6)
+    assert abs(float(w.retry_on.float().mean()) - 0.25) < 0.03

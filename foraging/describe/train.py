@@ -31,7 +31,7 @@ def make_world(cfg, B, device, generator, confusion=None):
     if cfg.get('proto'):
         from .prototype import ProtoWorld
         return ProtoWorld(B, dev=cfg.get('dev_now', cfg['dev']), contrast=cfg['contrast'], odd=cfg.get('odd_now', cfg.get('odd', 0.0)), mode=cfg['mode'], device=device,
-                          wrong_cost=cfg.get('wrong_cost', 0.5), timeout_cost=cfg.get('timeout_cost', 0.0), retry=cfg.get('retry', False),
+                          wrong_cost=cfg.get('wrong_cost', 0.5), timeout_cost=cfg.get('timeout_cost', 0.0), retry=cfg.get('retry', False), value_foil=cfg.get('value_foil', False),
                           generator=generator, p_need=cfg['p_need'], head_share=cfg['head_share'])
     return World(B, cfg['mode'], device=device, generator=generator, blind=cfg['blind'], p_need=cfg['p_need'], category=cfg['category'],
                  head_share=cfg['head_share'], confuse=cfg.get('confuse', 0.0) if confusion is not None else 0.0, confusion=confusion)
@@ -57,7 +57,7 @@ def message_gain(K, Fos, cfg, n_obj, radius, seed, device, n=1024):
     return out[0][0] - out[1][0], out[0][1] - out[1][1]
 
 
-def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False, oracle=False, p_need=P_NEED, head_share=0.5, vocab=16, max_len=8, category=False, confuse=0.0, proto=None, dev=0.3, contrast=0.5, odd=0.0, ramp=1000, ramp_after=300, school=None, community=0, imitate=1.0, handover=200, resume=None, updates=3000, B=2048, lr=3e-4, epochs=3, chunks=2,
+def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False, oracle=False, p_need=P_NEED, head_share=0.5, vocab=16, max_len=8, category=False, confuse=0.0, proto=None, dev=0.3, contrast=0.5, odd=0.0, value_foil=False, ramp=1000, ramp_after=300, school=None, community=0, imitate=1.0, handover=200, resume=None, updates=3000, B=2048, lr=3e-4, epochs=3, chunks=2,
         ent_act=0.01, ent_talk=0.01, symbol_cost=0.02, stage_max=0.06, cost_ramp=0.2, device='cuda', log=25):
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     K = Keeper(vocab=vocab, max_len=max_len).to(device); Fos = [Forager().to(device) for _ in range(M)]
@@ -76,7 +76,7 @@ def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False,
     torch.manual_seed(seed + done); gen = torch.Generator(device=device).manual_seed(1000 + seed + done)
     optK = torch.optim.Adam(K.parameters(), lr=lr); optF = [torch.optim.Adam(f.parameters(), lr=lr) for f in Fos]
     if agents: optA = [torch.optim.Adam(a.parameters(), lr=lr) for a in agents]
-    cfg = dict(silent=silent, blind=blind, mode=mode, symbol_cost=symbol_cost, oracle=oracle, p_need=list(p_need), category=category, confuse=confuse, proto=proto, dev=dev, contrast=contrast, odd=odd, school=school,
+    cfg = dict(silent=silent, blind=blind, mode=mode, symbol_cost=symbol_cost, oracle=oracle, p_need=list(p_need), category=category, confuse=confuse, proto=proto, dev=dev, contrast=contrast, odd=odd, value_foil=value_foil, school=school,
                head_share=head_share)
     conf = dict(cfg, seed=seed, updates=updates, B=B, lr=lr, epochs=epochs, chunks=chunks, ent_act=ent_act,
                 ent_talk=ent_talk, foragers=M, stage_max=stage_max, cost_ramp=cost_ramp, tail_gate=tail_gate,
@@ -101,14 +101,15 @@ def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False,
         values.  After school they stay there.
         school['nursery'] picks what the nursery gives: 'both' (free mistakes and retry), 'free' (free mistakes,
         a wrong pick still ends the episode) or 'retry' (retry, but a wrong pick costs its full school price
-        throughout).  School itself is the same in all three.  Returns also whether retry is on."""
+        throughout).  School itself is the same in all three.  Returns also the share of episodes that allow
+        retry: 1 in school, or, with school['fade_retry'], falling to 0 over school with the rising costs."""
         if not school: return 0.5, 0.0, odd, 1.0, False
         kind = school.get('nursery', 'both')
         if school_at is None or u < school_at:
             return (school['wrong'] if kind == 'retry' else 0.0), 0.0, odd, school['explore'], kind != 'free'
         f = min(1.0, (u - school_at) / max(school['length'], 1))
         wc = school['wrong'] if kind == 'retry' else f * school['wrong']
-        return wc, f * school['timeout'], odd + f * (school['odd'] - odd), 1.0, True
+        return wc, f * school['timeout'], odd + f * (school['odd'] - odd), 1.0, (1.0 - f) if school.get('fade_retry') else 1.0
     if school and not proto: raise ValueError('--school needs --prototype')
     if confuse and not category: raise ValueError('--confuse needs --category (the confusion table is read from one-value requests)')
     for u in range(updates):
@@ -194,7 +195,7 @@ def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False,
                        tail_gain=None if tail_gain is None else round(tail_gain, 3),
                        seconds=round(time.perf_counter() - start, 1), **(lumps or {}),
                        **(dict(dev=round(cfg['dev_now'], 3)) if proto else {}),
-                       **(dict(wrong_cost=round(wc, 3), timeout_cost=round(tc, 3), odd=round(odd_now, 3), explore=ent_mult, retry=retry_now) if school else {}),
+                       **(dict(wrong_cost=round(wc, 3), timeout_cost=round(tc, 3), odd=round(odd_now, 3), explore=ent_mult, retry=round(float(retry_now), 3)) if school else {}),
                        **(dict(speaker=spk, adult=adult) if agents else {}))
             curve.append(row); print(json.dumps(row), flush=True)
             if agents: torch.save(dict(agents=[a.state_dict() for a in agents], config=conf, update=u + 1), output / 'checkpoint_partial.pt')
@@ -243,8 +244,12 @@ if __name__ == '__main__':
     p.add_argument('--school-wrong', type=float, default=0.5, help='school: final cost of a wrong pick')
     p.add_argument('--school-timeout', type=float, default=0.5, help='school: final cost of picking nothing')
     p.add_argument('--school-odd', type=float, default=0.9, help='school: final chance of each foil')
+    p.add_argument('--fade-retry', action='store_true',
+                   help='school: the share of episodes in which a wrong pick lets the forager keep looking falls from 1 to 0')
     p.add_argument('--nursery', choices=['both', 'free', 'retry'], default='both',
                    help='school: what the nursery gives (free mistakes and retry, only free mistakes, or only retry)')
+    p.add_argument('--value-foil', action='store_true',
+                   help='prototype world: a third foil, the same shape departing in the same part with another value')
     p.add_argument('--community', type=int, default=0,
                    help='school: this many agents (5) that both speak and listen, taking turns as keeper; adults (the scripted '
                         'keeper) speak in the nursery and hand over to them as school begins')
@@ -264,7 +269,7 @@ if __name__ == '__main__':
     p.add_argument('--mem-fraction', type=float, default=0.5, help='cap on the share of GPU memory this process may use')
     a = p.parse_args(); torch.set_num_threads(a.threads)
     if a.device.startswith('cuda'): torch.cuda.set_per_process_memory_fraction(a.mem_fraction)
-    run(a.output, a.silent, a.blind, 'closed' if a.closed else 'open', a.seed, a.tail_gate, a.oracle, tuple(float(x) for x in a.p_need.split(',')), a.head_share, a.vocab, a.max_len, a.category, a.confuse, a.prototype, a.dev, a.contrast, a.odd, a.ramp, a.ramp_after,
+    run(a.output, a.silent, a.blind, 'closed' if a.closed else 'open', a.seed, a.tail_gate, a.oracle, tuple(float(x) for x in a.p_need.split(',')), a.head_share, a.vocab, a.max_len, a.category, a.confuse, a.prototype, a.dev, a.contrast, a.odd, a.value_foil, a.ramp, a.ramp_after,
         dict(nursery_extra=a.nursery_extra, length=a.school_len, wrong=a.school_wrong, timeout=a.school_timeout, odd=a.school_odd,
-             explore=a.nursery_explore, nursery=a.nursery) if a.school else None, a.community, a.imitate, a.handover, a.resume, a.updates, a.B, a.lr,
+             explore=a.nursery_explore, nursery=a.nursery, fade_retry=a.fade_retry) if a.school else None, a.community, a.imitate, a.handover, a.resume, a.updates, a.B, a.lr,
         symbol_cost=a.symbol_cost, stage_max=a.stage_max, cost_ramp=a.cost_ramp, device=a.device, log=a.log)
