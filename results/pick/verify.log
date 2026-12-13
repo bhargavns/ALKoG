@@ -1,0 +1,436 @@
+=== results\pick\verify\E1\B_category_s0  (02:22:49)
+u   100 | words: consistency 0.27 value-words 0.00/15 nouns 2.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.46 stable   -   | train1 L/A/B 0.07/0.32/0.09 | held1 L/A/B 0.08/0.26/0.11 | heard value 1.00 part 0.94 noun 0.55 (held1, adults) | category L/A 0.66/0.66 | cat held L/A 0.52/0.52
+u   200 | words: consistency 0.43 value-words 0.00/15 nouns 9.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.19 stable 0.21 | train1 L/A/B 0.13/0.74/0.15 | held1 L/A/B 0.08/0.42/0.10 | heard value 1.00 part 0.97 noun 0.59 (held1, adults) | category L/A 0.97/0.97 | cat held L/A 0.89/0.89
+u   300 | words: consistency 0.68 value-words 0.60/15 nouns 9.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.25 stable 0.24 | train1 L/A/B 0.37/0.98/0.17 | held1 L/A/B 0.10/0.79/0.11 | heard value 1.00 part 0.99 noun 0.85 (held1, adults) | category L/A 0.99/0.99 | cat held L/A 0.93/0.93
+u   400 | words: consistency 0.85 value-words 3.60/15 nouns 10.00 | own-word held1 0.01 | bare typical 1.00 | agree 0.42 stable 0.47 | train1 L/A/B 0.60/1.00/0.16 | held1 L/A/B 0.13/0.86/0.12 | heard value 1.00 part 1.00 noun 0.91 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.95/0.95
+u   500 | words: consistency 0.88 value-words 9.00/15 nouns 10.00 | own-word held1 0.05 | bare typical 1.00 | agree 0.60 stable 0.65 | train1 L/A/B 0.77/1.00/0.16 | held1 L/A/B 0.15/0.88/0.09 | heard value 1.00 part 1.00 noun 0.92 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.96/0.96
+u   600 | words: consistency 0.91 value-words 12.20/15 nouns 10.00 | own-word held1 0.08 | bare typical 1.00 | agree 0.72 stable 0.77 | train1 L/A/B 0.85/1.00/0.16 | held1 L/A/B 0.17/0.90/0.12 | heard value 1.00 part 1.00 noun 0.95 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.96/0.96
+u   700 | words: consistency 0.97 value-words 13.60/15 nouns 10.00 | own-word held1 0.05 | bare typical 1.00 | agree 0.92 stable 0.86 | train1 L/A/B 0.96/1.00/0.17 | held1 L/A/B 0.19/0.93/0.11 | heard value 1.00 part 1.00 noun 0.96 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.98/0.98
+u   800 | words: consistency 0.96 value-words 13.20/15 nouns 10.00 | own-word held1 0.11 | bare typical 1.00 | agree 0.89 stable 0.92 | train1 L/A/B 0.94/1.00/0.16 | held1 L/A/B 0.23/0.91/0.13 | heard value 1.00 part 0.99 noun 0.96 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.95/0.95
+u   900 | words: consistency 0.99 value-words 14.20/15 nouns 10.00 | own-word held1 0.15 | bare typical 1.00 | agree 0.93 stable 0.92 | train1 L/A/B 0.96/1.00/0.16 | held1 L/A/B 0.24/0.91/0.14 | heard value 1.00 part 1.00 noun 0.94 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.97/0.97
+u  1000 | words: consistency 0.86 value-words 10.80/15 nouns 9.80 | own-word held1 0.13 | bare typical 1.00 | agree 0.55 stable 0.73 | train1 L/A/B 0.75/1.00/0.16 | held1 L/A/B 0.20/0.89/0.12 | heard value 1.00 part 0.99 noun 0.94 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.95/0.95
+u  1100 | words: consistency 0.94 value-words 14.00/15 nouns 9.80 | own-word held1 0.16 | bare typical 0.88 | agree 0.73 stable 0.65 | train1 L/A/B 0.91/0.99/0.15 | held1 L/A/B 0.25/0.90/0.12 | heard value 1.00 part 0.97 noun 0.95 (held1, adults) | category L/A 0.99/1.00 | cat held L/A 0.93/0.94
+u  1200 | words: consistency 0.94 value-words 13.80/15 nouns 10.00 | own-word held1 0.17 | bare typical 0.86 | agree 0.73 stable 0.78 | train1 L/A/B 0.92/1.00/0.16 | held1 L/A/B 0.27/0.92/0.12 | heard value 1.00 part 0.97 noun 0.97 (held1, adults) | category L/A 0.98/1.00 | cat held L/A 0.92/0.94
+u  1300 | words: consistency 0.96 value-words 14.20/15 nouns 10.00 | own-word held1 0.20 | bare typical 0.84 | agree 0.78 stable 0.81 | train1 L/A/B 0.95/1.00/0.16 | held1 L/A/B 0.25/0.92/0.13 | heard value 1.00 part 0.98 noun 0.96 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.97/0.97
+u  1400 | words: consistency 0.95 value-words 13.60/15 nouns 9.60 | own-word held1 0.13 | bare typical 0.88 | agree 0.75 stable 0.82 | train1 L/A/B 0.94/1.00/0.18 | held1 L/A/B 0.24/0.94/0.13 | heard value 1.00 part 0.98 noun 0.96 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.94/0.94
+u  1500 | words: consistency 0.93 value-words 12.80/15 nouns 10.00 | own-word held1 0.19 | bare typical 0.88 | agree 0.69 stable 0.77 | train1 L/A/B 0.89/1.00/0.15 | held1 L/A/B 0.33/0.94/0.13 | heard value 1.00 part 0.98 noun 0.97 (held1, adults) | category L/A 1.00/1.00 | cat held L/A 0.98/0.98
+=== results\pick\verify\E1\C_minimal_s0  (02:33:44)
+u   100 | words: consistency 0.19 value-words 0.00/15 nouns 8.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.81 stable   -   | train1 L/A/B 0.03/0.13/0.11 | held1 L/A/B 0.03/0.15/0.07 | heard value 0.55 part 0.48 noun 0.62 (held1, adults)
+u   200 | words: consistency 0.54 value-words 0.00/15 nouns 8.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.19 stable 0.20 | train1 L/A/B 0.37/0.91/0.16 | held1 L/A/B 0.10/0.65/0.10 | heard value 0.95 part 0.80 noun 0.87 (held1, adults)
+u   300 | words: consistency 0.83 value-words 7.20/15 nouns 9.40 | own-word held1 0.03 | bare typical 1.00 | agree 0.47 stable 0.26 | train1 L/A/B 0.74/0.99/0.17 | held1 L/A/B 0.14/0.77/0.14 | heard value 0.99 part 0.88 noun 0.91 (held1, adults)
+u   400 | words: consistency 0.97 value-words 14.60/15 nouns 8.60 | own-word held1 0.03 | bare typical 1.00 | agree 0.77 stable 0.62 | train1 L/A/B 0.91/1.00/0.17 | held1 L/A/B 0.20/0.84/0.13 | heard value 1.00 part 0.90 noun 0.94 (held1, adults)
+u   500 | words: consistency 0.99 value-words 14.80/15 nouns 6.40 | own-word held1 0.01 | bare typical 1.00 | agree 0.76 stable 0.78 | train1 L/A/B 0.90/1.00/0.16 | held1 L/A/B 0.20/0.88/0.12 | heard value 1.00 part 0.93 noun 0.95 (held1, adults)
+u   600 | words: consistency 1.00 value-words 15.00/15 nouns 8.40 | own-word held1 0.09 | bare typical 1.00 | agree 0.83 stable 0.81 | train1 L/A/B 0.93/1.00/0.16 | held1 L/A/B 0.22/0.90/0.12 | heard value 1.00 part 0.94 noun 0.96 (held1, adults)
+u   700 | words: consistency 1.00 value-words 15.00/15 nouns 7.60 | own-word held1 0.05 | bare typical 1.00 | agree 0.76 stable 0.83 | train1 L/A/B 0.90/1.00/0.16 | held1 L/A/B 0.26/0.92/0.12 | heard value 1.00 part 0.95 noun 0.98 (held1, adults)
+u   800 | words: consistency 1.00 value-words 15.00/15 nouns 7.60 | own-word held1 0.09 | bare typical 1.00 | agree 0.79 stable 0.83 | train1 L/A/B 0.92/1.00/0.17 | held1 L/A/B 0.25/0.90/0.10 | heard value 0.99 part 0.95 noun 0.96 (held1, adults)
+u   900 | words: consistency 1.00 value-words 15.00/15 nouns 7.20 | own-word held1 0.09 | bare typical 1.00 | agree 0.76 stable 0.81 | train1 L/A/B 0.89/1.00/0.16 | held1 L/A/B 0.26/0.88/0.11 | heard value 0.99 part 0.94 noun 0.95 (held1, adults)
+u  1000 | words: consistency 0.97 value-words 14.60/15 nouns 7.20 | own-word held1 0.13 | bare typical 1.00 | agree 0.66 stable 0.70 | train1 L/A/B 0.87/1.00/0.16 | held1 L/A/B 0.28/0.84/0.15 | heard value 1.00 part 0.92 noun 0.91 (held1, adults)
+u  1100 | words: consistency 0.99 value-words 15.00/15 nouns 10.00 | own-word held1 0.17 | bare typical 1.00 | agree 0.97 stable 0.75 | train1 L/A/B 1.00/1.00/0.16 | held1 L/A/B 0.36/0.81/0.12 | heard value 0.99 part 0.89 noun 0.91 (held1, adults)
+u  1200 | words: consistency 1.00 value-words 15.00/15 nouns 10.00 | own-word held1 0.17 | bare typical 1.00 | agree 1.00 stable 0.98 | train1 L/A/B 1.00/1.00/0.18 | held1 L/A/B 0.42/0.85/0.17 | heard value 0.99 part 0.90 noun 0.95 (held1, adults)
+u  1300 | words: consistency 1.00 value-words 15.00/15 nouns 10.00 | own-word held1 0.20 | bare typical 1.00 | agree 0.97 stable 0.98 | train1 L/A/B 0.99/0.99/0.15 | held1 L/A/B 0.36/0.82/0.14 | heard value 0.99 part 0.89 noun 0.94 (held1, adults)
+u  1400 | words: consistency 1.00 value-words 15.00/15 nouns 10.00 | own-word held1 0.23 | bare typical 1.00 | agree 0.97 stable 0.97 | train1 L/A/B 1.00/1.00/0.15 | held1 L/A/B 0.45/0.85/0.12 | heard value 0.99 part 0.91 noun 0.95 (held1, adults)
+u  1500 | words: consistency 1.00 value-words 15.00/15 nouns 10.00 | own-word held1 0.21 | bare typical 1.00 | agree 0.99 stable 0.98 | train1 L/A/B 1.00/1.00/0.17 | held1 L/A/B 0.43/0.88/0.15 | heard value 1.00 part 0.92 noun 0.96 (held1, adults)
+
+=== E1 / B_category   seeds [0]
+  train1_learned                     0.89   [0.89, 0.89]
+  train1_adults                      1.00   [1.00, 1.00]
+  train1_blocked                     0.15   [0.15, 0.15]
+  held1_learned                      0.33   [0.33, 0.33]
+  held1_adults                       0.94   [0.94, 0.94]
+  consistency                        0.93   [0.93, 0.93]
+  value_words                       12.80   [12.80, 12.80]
+  own_word_held1                     0.19   [0.19, 0.19]
+  held1_heard_value_adults           1.00   [1.00, 1.00]
+  held1_heard_part_adults            0.98   [0.98, 0.98]
+  held1_heard_noun_adults            0.97   [0.97, 0.97]
+  agreement                          0.69   [0.69, 0.69]
+  typical_bare                       0.88   [0.88, 0.88]
+  category_learned                   1.00   [1.00, 1.00]
+  category_held_learned              0.98   [0.98, 0.98]
+  category_word                      0.85   [0.85, 0.85]
+  minutes                           10.91   [10.91, 10.91]
+  HOLDS W1 words: consistency >= 0.8   0.93   (1 seed)
+  fails W1 words: values with their own word >= 13   12.80   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   1.00   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.71   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.69   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.36   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.94   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.19   (1 seed)
+  fails G5 typical objects get a bare noun >= 0.9   0.88   (1 seed)
+  HOLDS category requests right on unseen carriers (learned) >= 0.6   0.98   (1 seed)
+
+=== E1 / C_minimal   seeds [0]
+  train1_learned                     1.00   [1.00, 1.00]
+  train1_adults                      1.00   [1.00, 1.00]
+  train1_blocked                     0.17   [0.17, 0.17]
+  held1_learned                      0.43   [0.43, 0.43]
+  held1_adults                       0.88   [0.88, 0.88]
+  consistency                        1.00   [1.00, 1.00]
+  value_words                       15.00   [15.00, 15.00]
+  own_word_held1                     0.21   [0.21, 0.21]
+  held1_heard_value_adults           1.00   [1.00, 1.00]
+  held1_heard_part_adults            0.92   [0.92, 0.92]
+  held1_heard_noun_adults            0.96   [0.96, 0.96]
+  agreement                          0.99   [0.99, 0.99]
+  typical_bare                       1.00   [1.00, 1.00]
+  minutes                           10.30   [10.30, 10.30]
+  HOLDS W1 words: consistency >= 0.8   1.00   (1 seed)
+  HOLDS W1 words: values with their own word >= 13   15.00   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   1.00   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.67   (1 seed)
+  HOLDS P2 agreement between agents >= 0.8   0.99   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.43   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.88   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.21   (1 seed)
+  HOLDS G5 typical objects get a bare noun >= 0.9   1.00   (1 seed)
+=== results\pick\verify\E2\coin_s0  (02:44:04)
+u   100 | words: consistency 0.26 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.57 stable   -   | train1 L/A/B 0.05/0.13/0.10 | held1 L/A/B 0.03/0.11/0.08 | heard value 0.45 part 0.38 noun 0.57 (held1, adults) | fresh2 L/A 0.16/0.07 | held2 L/A 0.17/0.08 | len frequent 1.00 vs two-part 1.00
+u   200 | words: consistency 0.41 value-words 0.00/15 nouns 4.60 | own-word held1 0.00 | bare typical 1.00 | agree 0.17 stable 0.16 | train1 L/A/B 0.27/0.87/0.13 | held1 L/A/B 0.11/0.58/0.10 | heard value 0.95 part 0.75 noun 0.86 (held1, adults) | fresh2 L/A 0.16/0.49 | held2 L/A 0.17/0.41 | len frequent 2.72 vs two-part 2.71
+u   300 | words: consistency 0.55 value-words 0.00/15 nouns 9.40 | own-word held1 0.00 | bare typical 1.00 | agree 0.29 stable 0.22 | train1 L/A/B 0.50/0.98/0.15 | held1 L/A/B 0.10/0.82/0.11 | heard value 0.99 part 0.88 noun 0.97 (held1, adults) | fresh2 L/A 0.16/0.71 | held2 L/A 0.16/0.62 | len frequent 3.00 vs two-part 3.01
+u   400 | words: consistency 0.61 value-words 0.40/15 nouns 10.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.45 stable 0.54 | train1 L/A/B 0.67/0.99/0.14 | held1 L/A/B 0.16/0.87/0.14 | heard value 0.99 part 0.90 noun 0.99 (held1, adults) | fresh2 L/A 0.16/0.86 | held2 L/A 0.17/0.76 | len frequent 3.32 vs two-part 3.38
+u   500 | words: consistency 0.66 value-words 1.80/15 nouns 10.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.63 stable 0.71 | train1 L/A/B 0.79/0.99/0.14 | held1 L/A/B 0.20/0.90/0.11 | heard value 0.99 part 0.92 noun 0.99 (held1, adults) | fresh2 L/A 0.17/0.91 | held2 L/A 0.21/0.84 | len frequent 4.28 vs two-part 3.90
+u   600 | words: consistency 0.72 value-words 3.40/15 nouns 10.00 | own-word held1 0.04 | bare typical 1.00 | agree 0.63 stable 0.74 | train1 L/A/B 0.83/1.00/0.14 | held1 L/A/B 0.22/0.92/0.12 | heard value 0.99 part 0.94 noun 1.00 (held1, adults) | fresh2 L/A 0.24/0.92 | held2 L/A 0.26/0.87 | len frequent 5.00 vs two-part 4.47
+u   700 | words: consistency 0.72 value-words 4.40/15 nouns 10.00 | own-word held1 0.04 | bare typical 1.00 | agree 0.70 stable 0.81 | train1 L/A/B 0.86/1.00/0.15 | held1 L/A/B 0.20/0.91/0.11 | heard value 0.99 part 0.93 noun 0.99 (held1, adults) | fresh2 L/A 0.28/0.94 | held2 L/A 0.27/0.89 | len frequent 5.00 vs two-part 4.64
+u   800 | words: consistency 0.77 value-words 4.40/15 nouns 10.00 | own-word held1 0.04 | bare typical 1.00 | agree 0.84 stable 0.85 | train1 L/A/B 0.93/1.00/0.14 | held1 L/A/B 0.20/0.92/0.14 | heard value 0.98 part 0.93 noun 1.00 (held1, adults) | fresh2 L/A 0.27/0.94 | held2 L/A 0.28/0.89 | len frequent 5.00 vs two-part 4.72
+u   900 | words: consistency 0.80 value-words 6.40/15 nouns 10.00 | own-word held1 0.04 | bare typical 1.00 | agree 0.91 stable 0.92 | train1 L/A/B 0.96/1.00/0.15 | held1 L/A/B 0.27/0.92/0.11 | heard value 0.98 part 0.94 noun 1.00 (held1, adults) | fresh2 L/A 0.27/0.95 | held2 L/A 0.27/0.89 | len frequent 5.00 vs two-part 4.82
+u  1000 | words: consistency 0.68 value-words 2.60/15 nouns 9.80 | own-word held1 0.04 | bare typical 1.00 | agree 0.51 stable 0.68 | train1 L/A/B 0.79/1.00/0.14 | held1 L/A/B 0.27/0.92/0.11 | heard value 0.98 part 0.94 noun 1.00 (held1, adults) | fresh2 L/A 0.36/0.94 | held2 L/A 0.33/0.89 | len frequent 5.00 vs two-part 4.48
+u  1100 | words: consistency 0.66 value-words 0.60/15 nouns 9.00 | own-word held1 0.01 | bare typical 0.88 | agree 0.24 stable 0.40 | train1 L/A/B 0.70/0.98/0.16 | held1 L/A/B 0.28/0.75/0.17 | heard value 0.91 part 0.82 noun 1.00 (held1, adults) | fresh2 L/A 0.44/0.94 | held2 L/A 0.43/0.84 | len frequent 4.72 vs two-part 4.22
+u  1200 | words: consistency 0.66 value-words 1.60/15 nouns 8.40 | own-word held1 0.03 | bare typical 0.84 | agree 0.28 stable 0.40 | train1 L/A/B 0.76/0.98/0.14 | held1 L/A/B 0.27/0.79/0.16 | heard value 0.92 part 0.87 noun 1.00 (held1, adults) | fresh2 L/A 0.50/0.91 | held2 L/A 0.49/0.88 | len frequent 4.60 vs two-part 4.40
+u  1300 | words: consistency 0.69 value-words 1.60/15 nouns 9.40 | own-word held1 0.01 | bare typical 0.86 | agree 0.35 stable 0.54 | train1 L/A/B 0.80/0.96/0.14 | held1 L/A/B 0.34/0.78/0.18 | heard value 0.92 part 0.85 noun 1.00 (held1, adults) | fresh2 L/A 0.48/0.85 | held2 L/A 0.50/0.87 | len frequent 4.52 vs two-part 4.38
+u  1400 | words: consistency 0.69 value-words 2.20/15 nouns 9.20 | own-word held1 0.01 | bare typical 0.86 | agree 0.36 stable 0.61 | train1 L/A/B 0.84/0.96/0.15 | held1 L/A/B 0.33/0.77/0.17 | heard value 0.90 part 0.85 noun 1.00 (held1, adults) | held2 L/A 0.55/0.89 | len frequent 4.44 vs two-part 4.42
+u  1500 | words: consistency 0.71 value-words 2.60/15 nouns 9.60 | own-word held1 0.05 | bare typical 0.86 | agree 0.36 stable 0.65 | train1 L/A/B 0.84/0.96/0.15 | held1 L/A/B 0.30/0.77/0.16 | heard value 0.90 part 0.86 noun 1.00 (held1, adults) | held2 L/A 0.56/0.91 | len frequent 4.12 vs two-part 4.40
+
+=== E2 / coin   seeds [0]
+  train1_learned                     0.84   [0.84, 0.84]
+  train1_adults                      0.96   [0.96, 0.96]
+  train1_blocked                     0.15   [0.15, 0.15]
+  held1_learned                      0.30   [0.30, 0.30]
+  held1_adults                       0.77   [0.77, 0.77]
+  consistency                        0.71   [0.71, 0.71]
+  value_words                        2.60   [2.60, 2.60]
+  own_word_held1                     0.05   [0.05, 0.05]
+  held1_heard_value_adults           0.90   [0.90, 0.90]
+  held1_heard_part_adults            0.86   [0.86, 0.86]
+  held1_heard_noun_adults            1.00   [1.00, 1.00]
+  agreement                          0.36   [0.36, 0.36]
+  typical_bare                       0.86   [0.86, 0.86]
+  train2_learned                     0.74   [0.74, 0.74]
+  held2_learned                      0.56   [0.56, 0.56]
+  length_frequent                    4.12   [4.12, 4.12]
+  length_train2                      4.40   [4.40, 4.40]
+  minutes                           10.46   [10.46, 10.46]
+  fails W1 words: consistency >= 0.8   0.71   (1 seed)
+  fails W1 words: values with their own word >= 13   2.60   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.90   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.51   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.36   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.36   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.80   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.05   (1 seed)
+  fails G1 two-part: held-out / trained >= 0.8   0.77   (1 seed)
+  fails G5 typical objects get a bare noun >= 0.9   0.86   (1 seed)
+  fails G6 frequent kinds shorter than other two-part kinds by >= 1   0.28   (1 seed)
+=== results\pick\verify\E4\relation_s0  (02:54:35)
+u   100 | words: consistency 0.21 value-words 0.00/15 nouns 6.40 | own-word held1 0.00 | bare typical 1.00 | agree 0.69 stable   -   | train1 L/A/B 0.08/0.12/0.07 | held1 L/A/B 0.06/0.17/0.08 | heard value 0.55 part 0.53 noun 0.88 (held1, adults) | relation L/A 0.71/0.71 order heard L/A 0.96/0.90
+u   200 | words: consistency 0.24 value-words 0.00/15 nouns 9.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.48 stable 0.60 | train1 L/A/B 0.05/0.30/0.09 | held1 L/A/B 0.05/0.29/0.08 | heard value 0.73 part 0.72 noun 0.96 (held1, adults) | relation L/A 0.81/0.80 order heard L/A 0.98/0.94
+u   300 | words: consistency 0.61 value-words 0.80/15 nouns 10.00 | own-word held1 0.01 | bare typical 1.00 | agree 0.21 stable 0.18 | train1 L/A/B 0.32/0.72/0.12 | held1 L/A/B 0.11/0.59/0.10 | heard value 0.88 part 0.80 noun 0.97 (held1, adults) | relation L/A 0.83/0.90 order heard L/A 0.99/0.98
+u   400 | words: consistency 0.84 value-words 4.60/15 nouns 10.00 | own-word held1 0.13 | bare typical 1.00 | agree 0.36 stable 0.41 | train1 L/A/B 0.60/0.92/0.14 | held1 L/A/B 0.24/0.75/0.12 | heard value 0.96 part 0.86 noun 0.98 (held1, adults) | relation L/A 0.83/0.93 order heard L/A 0.99/0.99
+u   500 | words: consistency 0.93 value-words 11.60/15 nouns 10.00 | own-word held1 0.20 | bare typical 1.00 | agree 0.65 stable 0.61 | train1 L/A/B 0.81/0.95/0.14 | held1 L/A/B 0.27/0.82/0.14 | heard value 0.99 part 0.90 noun 0.99 (held1, adults) | relation L/A 0.87/0.94 order heard L/A 0.99/1.00
+u   600 | words: consistency 0.95 value-words 13.20/15 nouns 10.00 | own-word held1 0.17 | bare typical 1.00 | agree 0.79 stable 0.81 | train1 L/A/B 0.88/0.96/0.13 | held1 L/A/B 0.30/0.86/0.13 | heard value 0.99 part 0.91 noun 1.00 (held1, adults) | relation L/A 0.88/0.95 order heard L/A 0.99/1.00
+u   700 | words: consistency 0.99 value-words 14.80/15 nouns 10.00 | own-word held1 0.12 | bare typical 1.00 | agree 0.97 stable 0.89 | train1 L/A/B 0.96/0.98/0.14 | held1 L/A/B 0.26/0.88/0.13 | heard value 0.99 part 0.92 noun 1.00 (held1, adults) | relation L/A 0.91/0.96 order heard L/A 1.00/1.00
+u   800 | words: consistency 1.00 value-words 15.00/15 nouns 10.00 | own-word held1 0.20 | bare typical 1.00 | agree 1.00 stable 0.98 | train1 L/A/B 0.97/0.98/0.13 | held1 L/A/B 0.33/0.89/0.15 | heard value 0.99 part 0.93 noun 1.00 (held1, adults) | relation L/A 0.91/0.96 order heard L/A 0.99/1.00
+u   900 | words: consistency 1.00 value-words 15.00/15 nouns 10.00 | own-word held1 0.23 | bare typical 1.00 | agree 1.00 stable 1.00 | train1 L/A/B 0.98/0.98/0.14 | held1 L/A/B 0.37/0.91/0.16 | heard value 1.00 part 0.93 noun 1.00 (held1, adults) | relation L/A 0.91/0.97 order heard L/A 1.00/1.00
+u  1000 | words: consistency 0.87 value-words 9.20/15 nouns 10.00 | own-word held1 0.20 | bare typical 1.00 | agree 0.56 stable 0.72 | train1 L/A/B 0.78/0.99/0.14 | held1 L/A/B 0.29/0.90/0.14 | heard value 1.00 part 0.94 noun 1.00 (held1, adults) | relation L/A 0.85/0.97 order heard L/A 0.99/1.00
+u  1100 | words: consistency 0.95 value-words 12.60/15 nouns 10.00 | own-word held1 0.25 | bare typical 1.00 | agree 0.64 stable 0.61 | train1 L/A/B 0.87/0.97/0.18 | held1 L/A/B 0.39/0.86/0.18 | heard value 0.98 part 0.90 noun 0.99 (held1, adults) | relation L/A 0.84/0.93 order heard L/A 0.99/1.00
+u  1200 | words: consistency 0.98 value-words 14.80/15 nouns 10.00 | own-word held1 0.33 | bare typical 1.00 | agree 0.77 stable 0.70 | train1 L/A/B 0.94/0.98/0.18 | held1 L/A/B 0.40/0.87/0.20 | heard value 0.99 part 0.89 noun 0.99 (held1, adults) | relation L/A 0.88/0.94 order heard L/A 0.99/1.00
+u  1300 | words: consistency 0.95 value-words 14.00/15 nouns 10.00 | own-word held1 0.35 | bare typical 1.00 | agree 0.70 stable 0.77 | train1 L/A/B 0.91/0.98/0.18 | held1 L/A/B 0.42/0.89/0.22 | heard value 0.99 part 0.90 noun 1.00 (held1, adults) | relation L/A 0.89/0.95 order heard L/A 1.00/1.00
+u  1400 | words: consistency 0.95 value-words 13.80/15 nouns 10.00 | own-word held1 0.31 | bare typical 1.00 | agree 0.76 stable 0.78 | train1 L/A/B 0.93/0.98/0.20 | held1 L/A/B 0.40/0.87/0.21 | heard value 0.98 part 0.90 noun 0.99 (held1, adults) | relation L/A 0.88/0.94 order heard L/A 0.99/1.00
+u  1500 | words: consistency 0.98 value-words 14.60/15 nouns 10.00 | own-word held1 0.40 | bare typical 1.00 | agree 0.80 stable 0.81 | train1 L/A/B 0.96/1.00/0.19 | held1 L/A/B 0.48/0.88/0.22 | heard value 0.99 part 0.90 noun 0.99 (held1, adults) | relation L/A 0.89/0.94 order heard L/A 1.00/1.00
+=== results\pick\verify\E4\number_s0  (03:05:12)
+u   100 | words: consistency 0.26 value-words 0.00/15 nouns 3.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.51 stable   -   | train1 L/A/B 0.08/0.15/0.14 | held1 L/A/B 0.04/0.17/0.13 | heard value 0.55 part 0.45 noun 0.79 (held1, adults) | plural L/A 0.07/0.19
+u   200 | words: consistency 0.49 value-words 0.00/15 nouns 9.60 | own-word held1 0.00 | bare typical 1.00 | agree 0.15 stable 0.20 | train1 L/A/B 0.19/0.83/0.17 | held1 L/A/B 0.09/0.66/0.13 | heard value 0.98 part 0.82 noun 0.92 (held1, adults) | plural L/A 0.04/0.77
+u   300 | words: consistency 0.71 value-words 0.00/15 nouns 10.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.23 stable 0.23 | train1 L/A/B 0.39/0.98/0.17 | held1 L/A/B 0.11/0.84/0.16 | heard value 0.99 part 0.89 noun 0.96 (held1, adults) | plural L/A 0.24/0.94
+u   400 | words: consistency 0.84 value-words 0.80/15 nouns 10.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.28 stable 0.43 | train1 L/A/B 0.52/1.00/0.17 | held1 L/A/B 0.13/0.89/0.17 | heard value 1.00 part 0.93 noun 0.97 (held1, adults) | plural L/A 0.37/0.98
+u   500 | words: consistency 0.92 value-words 5.80/15 nouns 9.60 | own-word held1 0.05 | bare typical 1.00 | agree 0.50 stable 0.52 | train1 L/A/B 0.72/1.00/0.17 | held1 L/A/B 0.14/0.91/0.18 | heard value 1.00 part 0.94 noun 0.98 (held1, adults) | plural L/A 0.51/0.99
+u   600 | words: consistency 0.93 value-words 10.60/15 nouns 10.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.74 stable 0.72 | train1 L/A/B 0.87/1.00/0.18 | held1 L/A/B 0.14/0.90/0.18 | heard value 1.00 part 0.94 noun 0.98 (held1, adults) | plural L/A 0.63/0.99
+u   700 | words: consistency 0.96 value-words 13.40/15 nouns 10.00 | own-word held1 0.03 | bare typical 1.00 | agree 0.86 stable 0.84 | train1 L/A/B 0.93/1.00/0.16 | held1 L/A/B 0.19/0.97/0.17 | heard value 1.00 part 0.97 noun 0.99 (held1, adults) | plural L/A 0.72/0.98
+u   800 | words: consistency 0.97 value-words 14.40/15 nouns 10.00 | own-word held1 0.07 | bare typical 1.00 | agree 0.91 stable 0.90 | train1 L/A/B 0.96/1.00/0.18 | held1 L/A/B 0.19/0.96/0.19 | heard value 1.00 part 0.97 noun 0.99 (held1, adults) | plural L/A 0.83/1.00
+u   900 | words: consistency 0.99 value-words 14.60/15 nouns 10.00 | own-word held1 0.04 | bare typical 1.00 | agree 0.95 stable 0.94 | train1 L/A/B 0.98/1.00/0.17 | held1 L/A/B 0.22/0.94/0.17 | heard value 0.99 part 0.97 noun 0.98 (held1, adults) | plural L/A 0.92/0.99
+u  1000 | words: consistency 0.87 value-words 8.60/15 nouns 9.60 | own-word held1 0.07 | bare typical 0.98 | agree 0.54 stable 0.71 | train1 L/A/B 0.78/1.00/0.18 | held1 L/A/B 0.17/0.93/0.17 | heard value 1.00 part 0.95 noun 0.99 (held1, adults) | plural L/A 0.66/1.00
+u  1100 | words: consistency 0.83 value-words 7.20/15 nouns 10.00 | own-word held1 0.08 | bare typical 0.86 | agree 0.41 stable 0.52 | train1 L/A/B 0.75/0.98/0.19 | held1 L/A/B 0.29/0.88/0.15 | heard value 0.98 part 0.92 noun 0.98 (held1, adults) | plural L/A 0.66/0.98
+u  1200 | words: consistency 0.92 value-words 12.20/15 nouns 10.00 | own-word held1 0.07 | bare typical 0.90 | agree 0.71 stable 0.60 | train1 L/A/B 0.90/1.00/0.18 | held1 L/A/B 0.28/0.92/0.17 | heard value 0.99 part 0.95 noun 1.00 (held1, adults) | plural L/A 0.73/0.99
+u  1300 | words: consistency 0.90 value-words 12.00/15 nouns 9.80 | own-word held1 0.08 | bare typical 0.92 | agree 0.64 stable 0.73 | train1 L/A/B 0.89/1.00/0.19 | held1 L/A/B 0.22/0.91/0.17 | heard value 0.98 part 0.95 noun 0.99 (held1, adults) | plural L/A 0.73/0.99
+u  1400 | words: consistency 0.95 value-words 14.00/15 nouns 10.00 | own-word held1 0.13 | bare typical 0.94 | agree 0.78 stable 0.74 | train1 L/A/B 0.95/1.00/0.19 | held1 L/A/B 0.30/0.92/0.18 | heard value 0.97 part 0.95 noun 0.99 (held1, adults) | plural L/A 0.77/1.00
+u  1500 | words: consistency 0.95 value-words 14.40/15 nouns 10.00 | own-word held1 0.09 | bare typical 0.92 | agree 0.79 stable 0.82 | train1 L/A/B 0.95/1.00/0.18 | held1 L/A/B 0.28/0.90/0.19 | heard value 0.97 part 0.95 noun 0.99 (held1, adults) | plural L/A 0.81/0.99
+
+=== E4 / number   seeds [0]
+  train1_learned                     0.95   [0.95, 0.95]
+  train1_adults                      1.00   [1.00, 1.00]
+  train1_blocked                     0.18   [0.18, 0.18]
+  held1_learned                      0.28   [0.28, 0.28]
+  held1_adults                       0.90   [0.90, 0.90]
+  consistency                        0.95   [0.95, 0.95]
+  value_words                       14.40   [14.40, 14.40]
+  own_word_held1                     0.09   [0.09, 0.09]
+  held1_heard_value_adults           0.97   [0.97, 0.97]
+  held1_heard_part_adults            0.95   [0.95, 0.95]
+  held1_heard_noun_adults            0.99   [0.99, 0.99]
+  agreement                          0.79   [0.79, 0.79]
+  typical_bare                       0.92   [0.92, 0.92]
+  plural_learned                     0.81   [0.81, 0.81]
+  minutes                           10.31   [10.31, 10.31]
+  HOLDS W1 words: consistency >= 0.8   0.95   (1 seed)
+  HOLDS W1 words: values with their own word >= 13   14.40   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.97   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.57   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.79   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.30   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.90   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.09   (1 seed)
+  HOLDS G5 typical objects get a bare noun >= 0.9   0.92   (1 seed)
+  HOLDS G8 count word heard, agents speaking >= 0.8 (chance 0.5)   0.98   (1 seed)
+
+=== E4 / relation   seeds [0]
+  train1_learned                     0.96   [0.96, 0.96]
+  train1_adults                      1.00   [1.00, 1.00]
+  train1_blocked                     0.19   [0.19, 0.19]
+  held1_learned                      0.48   [0.48, 0.48]
+  held1_adults                       0.88   [0.88, 0.88]
+  consistency                        0.98   [0.98, 0.98]
+  value_words                       14.60   [14.60, 14.60]
+  own_word_held1                     0.40   [0.40, 0.40]
+  held1_heard_value_adults           0.99   [0.99, 0.99]
+  held1_heard_part_adults            0.90   [0.90, 0.90]
+  held1_heard_noun_adults            0.99   [0.99, 0.99]
+  agreement                          0.80   [0.80, 0.80]
+  typical_bare                       1.00   [1.00, 1.00]
+  relation_learned                   0.89   [0.89, 0.89]
+  relation_heard_order_learned       1.00   [1.00, 1.00]
+  minutes                           10.60   [10.60, 10.60]
+  HOLDS W1 words: consistency >= 0.8   0.98   (1 seed)
+  HOLDS W1 words: values with their own word >= 13   14.60   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.99   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.75   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.80   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.50   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.88   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.40   (1 seed)
+  HOLDS G4 word order heard, agents speaking >= 0.8 (chance 0.5)   1.00   (1 seed)
+  HOLDS G4 relation requests right (learned) >= 0.6   0.89   (1 seed)
+  HOLDS G5 typical objects get a bare noun >= 0.9   1.00   (1 seed)
+=== results\pick\verify\E4\new_noun_s0  (03:15:33)
+u   100 | words: consistency 0.21 value-words 0.00/15 nouns 6.60 | own-word held1 0.00 | bare typical 1.00 | agree 0.68 stable   -   | train1 L/A/B 0.04/0.11/0.08 | held1 L/A/B 0.05/0.11/0.06 | heard value 0.46 part 0.56 noun 0.56 (held1, adults) | new noun L/A 0.30/0.10
+u   200 | words: consistency 0.51 value-words 0.00/15 nouns 9.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.17 stable 0.12 | train1 L/A/B 0.30/0.91/0.15 | held1 L/A/B 0.10/0.65/0.11 | heard value 0.94 part 0.78 noun 0.89 (held1, adults) | new noun L/A 0.29/0.53
+u   300 | words: consistency 0.82 value-words 1.40/15 nouns 10.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.30 stable 0.32 | train1 L/A/B 0.55/0.98/0.14 | held1 L/A/B 0.19/0.83/0.12 | heard value 0.98 part 0.87 noun 0.98 (held1, adults) | new noun L/A 0.38/0.61
+u   400 | words: consistency 0.87 value-words 6.00/15 nouns 10.00 | own-word held1 0.05 | bare typical 1.00 | agree 0.49 stable 0.56 | train1 L/A/B 0.70/0.99/0.15 | held1 L/A/B 0.15/0.85/0.14 | heard value 0.99 part 0.89 noun 0.98 (held1, adults) | new noun L/A 0.30/0.60
+u   500 | words: consistency 0.94 value-words 11.60/15 nouns 10.00 | own-word held1 0.09 | bare typical 1.00 | agree 0.76 stable 0.71 | train1 L/A/B 0.88/1.00/0.16 | held1 L/A/B 0.19/0.88/0.13 | heard value 0.99 part 0.91 noun 1.00 (held1, adults) | new noun L/A 0.31/0.63
+u   600 | words: consistency 0.97 value-words 13.20/15 nouns 10.00 | own-word held1 0.07 | bare typical 1.00 | agree 0.83 stable 0.86 | train1 L/A/B 0.93/1.00/0.15 | held1 L/A/B 0.21/0.91/0.12 | heard value 1.00 part 0.93 noun 0.99 (held1, adults) | new noun L/A 0.32/0.61
+u   700 | words: consistency 0.97 value-words 14.60/15 nouns 10.00 | own-word held1 0.05 | bare typical 1.00 | agree 0.94 stable 0.93 | train1 L/A/B 0.98/1.00/0.16 | held1 L/A/B 0.21/0.92/0.14 | heard value 1.00 part 0.93 noun 1.00 (held1, adults) | new noun L/A 0.33/0.62
+u   800 | words: consistency 0.96 value-words 13.20/15 nouns 10.00 | own-word held1 0.05 | bare typical 1.00 | agree 0.88 stable 0.93 | train1 L/A/B 0.95/1.00/0.16 | held1 L/A/B 0.23/0.91/0.14 | heard value 1.00 part 0.93 noun 0.99 (held1, adults) | new noun L/A 0.29/0.64
+u   900 | words: consistency 0.97 value-words 13.80/15 nouns 10.00 | own-word held1 0.03 | bare typical 1.00 | agree 0.91 stable 0.94 | train1 L/A/B 0.96/1.00/0.15 | held1 L/A/B 0.20/0.90/0.14 | heard value 0.99 part 0.94 noun 0.99 (held1, adults) | new noun L/A 0.29/0.64
+u  1000 | words: consistency 0.82 value-words 7.40/15 nouns 9.20 | own-word held1 0.09 | bare typical 0.96 | agree 0.45 stable 0.62 | train1 L/A/B 0.73/1.00/0.17 | held1 L/A/B 0.22/0.88/0.16 | heard value 0.99 part 0.93 noun 0.98 (held1, adults) | new noun L/A 0.31/0.55
+u  1100 | words: consistency 0.76 value-words 6.40/15 nouns 9.00 | own-word held1 0.08 | bare typical 0.88 | agree 0.28 stable 0.41 | train1 L/A/B 0.70/0.99/0.16 | held1 L/A/B 0.22/0.82/0.18 | heard value 0.97 part 0.89 noun 0.98 (held1, adults) | new noun L/A 0.35/0.53
+u  1200 | words: consistency 0.77 value-words 7.00/15 nouns 8.20 | own-word held1 0.03 | bare typical 0.84 | agree 0.28 stable 0.49 | train1 L/A/B 0.73/0.99/0.17 | held1 L/A/B 0.22/0.84/0.19 | heard value 0.96 part 0.88 noun 0.99 (held1, adults) | new noun L/A 0.34/0.56
+u  1300 | words: consistency 0.84 value-words 9.80/15 nouns 9.20 | own-word held1 0.08 | bare typical 0.88 | agree 0.44 stable 0.59 | train1 L/A/B 0.84/0.99/0.16 | held1 L/A/B 0.23/0.82/0.14 | heard value 0.96 part 0.88 noun 0.98 (held1, adults) | new noun L/A 0.37/0.65
+u  1400 | words: consistency 0.84 value-words 9.20/15 nouns 9.60 | own-word held1 0.15 | bare typical 0.80 | agree 0.41 stable 0.71 | train1 L/A/B 0.84/0.98/0.16 | held1 L/A/B 0.25/0.79/0.13 | heard value 0.95 part 0.87 noun 0.98 (held1, adults) | new noun L/A 0.40/0.63
+u  1500 | words: consistency 0.87 value-words 10.80/15 nouns 9.80 | own-word held1 0.15 | bare typical 0.78 | agree 0.45 stable 0.74 | train1 L/A/B 0.87/0.99/0.18 | held1 L/A/B 0.25/0.85/0.17 | heard value 0.98 part 0.89 noun 0.99 (held1, adults) | new noun L/A 0.38/0.66
+u  1600 | words: consistency 0.81 value-words 8.60/15 nouns 9.20 | own-word held1 0.11 | bare typical 0.74 | agree 0.35 stable 0.72 | train1 L/A/B 0.81/0.99/0.17 | held1 L/A/B 0.24/0.84/0.15 | heard value 0.97 part 0.90 noun 1.00 (held1, adults) | new noun L/A 0.35/0.66
+u  1700 | words: consistency 0.30 value-words 0.00/15 nouns 3.40 | own-word held1 0.00 | bare typical 0.94 | agree 0.30 stable 0.08 | train1 L/A/B 0.17/0.95/0.13 | held1 L/A/B 0.07/0.75/0.08 | heard value 0.94 part 0.89 noun 0.94 (held1, adults) | new noun L/A 0.09/0.45
+u  1800 | words: consistency 0.39 value-words 0.20/15 nouns 3.00 | own-word held1 0.00 | bare typical 0.90 | agree 0.20 stable 0.64 | train1 L/A/B 0.28/0.93/0.12 | held1 L/A/B 0.11/0.71/0.07 | heard value 0.91 part 0.85 noun 0.95 (held1, adults) | new noun L/A 0.09/0.34
+
+=== E4 / new_noun   seeds [0]
+  train1_learned                     0.28   [0.28, 0.28]
+  train1_adults                      0.93   [0.93, 0.93]
+  train1_blocked                     0.12   [0.12, 0.12]
+  held1_learned                      0.11   [0.11, 0.11]
+  held1_adults                       0.71   [0.71, 0.71]
+  consistency                        0.39   [0.39, 0.39]
+  value_words                        0.20   [0.20, 0.20]
+  own_word_held1                     0.00   [0.00, 0.00]
+  held1_heard_value_adults           0.91   [0.91, 0.91]
+  held1_heard_part_adults            0.85   [0.85, 0.85]
+  held1_heard_noun_adults            0.95   [0.95, 0.95]
+  agreement                          0.20   [0.20, 0.20]
+  typical_bare                       0.90   [0.90, 0.90]
+  newnoun1_learned                   0.09   [0.09, 0.09]
+  minutes                           11.92   [11.92, 11.92]
+  fails W1 words: consistency >= 0.8   0.39   (1 seed)
+  fails W1 words: values with their own word >= 13   0.20   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.91   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.52   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.20   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.40   (1 seed)
+  fails G1 held-out / trained, adults' description >= 0.8   0.76   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.00   (1 seed)
+  fails G2 new noun: its departures / trained >= 0.8   0.33   (1 seed)
+  HOLDS G5 typical objects get a bare noun >= 0.9   0.90   (1 seed)
+
+=== E4 / number   seeds [0]
+  train1_learned                     0.95   [0.95, 0.95]
+  train1_adults                      1.00   [1.00, 1.00]
+  train1_blocked                     0.18   [0.18, 0.18]
+  held1_learned                      0.28   [0.28, 0.28]
+  held1_adults                       0.90   [0.90, 0.90]
+  consistency                        0.95   [0.95, 0.95]
+  value_words                       14.40   [14.40, 14.40]
+  own_word_held1                     0.09   [0.09, 0.09]
+  held1_heard_value_adults           0.97   [0.97, 0.97]
+  held1_heard_part_adults            0.95   [0.95, 0.95]
+  held1_heard_noun_adults            0.99   [0.99, 0.99]
+  agreement                          0.79   [0.79, 0.79]
+  typical_bare                       0.92   [0.92, 0.92]
+  plural_learned                     0.81   [0.81, 0.81]
+  minutes                           10.31   [10.31, 10.31]
+  HOLDS W1 words: consistency >= 0.8   0.95   (1 seed)
+  HOLDS W1 words: values with their own word >= 13   14.40   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.97   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.57   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.79   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.30   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.90   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.09   (1 seed)
+  HOLDS G5 typical objects get a bare noun >= 0.9   0.92   (1 seed)
+  HOLDS G8 count word heard, agents speaking >= 0.8 (chance 0.5)   0.98   (1 seed)
+
+=== E4 / relation   seeds [0]
+  train1_learned                     0.96   [0.96, 0.96]
+  train1_adults                      1.00   [1.00, 1.00]
+  train1_blocked                     0.19   [0.19, 0.19]
+  held1_learned                      0.48   [0.48, 0.48]
+  held1_adults                       0.88   [0.88, 0.88]
+  consistency                        0.98   [0.98, 0.98]
+  value_words                       14.60   [14.60, 14.60]
+  own_word_held1                     0.40   [0.40, 0.40]
+  held1_heard_value_adults           0.99   [0.99, 0.99]
+  held1_heard_part_adults            0.90   [0.90, 0.90]
+  held1_heard_noun_adults            0.99   [0.99, 0.99]
+  agreement                          0.80   [0.80, 0.80]
+  typical_bare                       1.00   [1.00, 1.00]
+  relation_learned                   0.89   [0.89, 0.89]
+  relation_heard_order_learned       1.00   [1.00, 1.00]
+  minutes                           10.60   [10.60, 10.60]
+  HOLDS W1 words: consistency >= 0.8   0.98   (1 seed)
+  HOLDS W1 words: values with their own word >= 13   14.60   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.99   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.75   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.80   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.50   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.88   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.40   (1 seed)
+  HOLDS G4 word order heard, agents speaking >= 0.8 (chance 0.5)   1.00   (1 seed)
+  HOLDS G4 relation requests right (learned) >= 0.6   0.89   (1 seed)
+  HOLDS G5 typical objects get a bare noun >= 0.9   1.00   (1 seed)
+=== results\pick\verify\E3\paid_s0  (03:27:31)
+u   100 | words: consistency 0.24 value-words 0.00/15 nouns 5.83 | own-word held1 0.00 | bare typical 1.00 | agree 0.63 stable   -   | train1 L/A/B 0.05/0.12/0.12 | held1 L/A/B 0.07/0.11/0.11 | heard value 0.43 part 0.40 noun 0.54 (held1, adults)
+u   200 | words: consistency 0.46 value-words 0.00/15 nouns 7.83 | own-word held1 0.00 | bare typical 1.00 | agree 0.17 stable 0.27 | train1 L/A/B 0.20/0.63/0.14 | held1 L/A/B 0.11/0.43/0.10 | heard value 0.84 part 0.70 noun 0.75 (held1, adults)
+u   300 | words: consistency 0.57 value-words 0.83/15 nouns 8.00 | own-word held1 0.00 | bare typical 1.00 | agree 0.23 stable 0.32 | train1 L/A/B 0.35/0.73/0.15 | held1 L/A/B 0.13/0.51/0.11 | heard value 0.90 part 0.75 noun 0.79 (held1, adults)
+u   400 | words: consistency 0.60 value-words 1.00/15 nouns 7.67 | own-word held1 0.00 | bare typical 1.00 | agree 0.30 stable 0.63 | train1 L/A/B 0.42/0.73/0.15 | held1 L/A/B 0.14/0.57/0.11 | heard value 0.91 part 0.80 noun 0.82 (held1, adults)
+u   500 | words: consistency 0.61 value-words 1.67/15 nouns 7.67 | own-word held1 0.01 | bare typical 1.00 | agree 0.32 stable 0.76 | train1 L/A/B 0.45/0.75/0.16 | held1 L/A/B 0.12/0.59/0.12 | heard value 0.92 part 0.78 noun 0.85 (held1, adults)
+u   600 | words: consistency 0.61 value-words 2.00/15 nouns 7.17 | own-word held1 0.01 | bare typical 1.00 | agree 0.32 stable 0.82 | train1 L/A/B 0.45/0.74/0.15 | held1 L/A/B 0.14/0.59/0.13 | heard value 0.93 part 0.80 noun 0.83 (held1, adults)
+u   700 | words: consistency 0.62 value-words 2.17/15 nouns 7.83 | own-word held1 0.01 | bare typical 1.00 | agree 0.33 stable 0.82 | train1 L/A/B 0.45/0.75/0.18 | held1 L/A/B 0.14/0.58/0.12 | heard value 0.93 part 0.78 noun 0.82 (held1, adults)
+u   800 | words: consistency 0.61 value-words 1.17/15 nouns 7.83 | own-word held1 0.01 | bare typical 1.00 | agree 0.30 stable 0.77 | train1 L/A/B 0.43/0.75/0.16 | held1 L/A/B 0.17/0.62/0.13 | heard value 0.97 part 0.83 noun 0.84 (held1, adults)
+u   900 | words: consistency 0.61 value-words 2.17/15 nouns 8.17 | own-word held1 0.02 | bare typical 1.00 | agree 0.33 stable 0.80 | train1 L/A/B 0.46/0.76/0.17 | held1 L/A/B 0.15/0.64/0.13 | heard value 0.95 part 0.84 noun 0.86 (held1, adults)
+u  1000 | words: consistency 0.83 value-words 6.67/15 nouns 9.17 | own-word held1 0.03 | bare typical 1.00 | agree 0.50 stable 0.44 | train1 L/A/B 0.74/0.99/0.18 | held1 L/A/B 0.17/0.80/0.12 | heard value 0.97 part 0.86 noun 0.97 (held1, adults)
+u  1100 | words: consistency 0.89 value-words 11.67/15 nouns 9.67 | own-word held1 0.07 | bare typical 0.98 | agree 0.59 stable 0.64 | train1 L/A/B 0.88/0.98/0.19 | held1 L/A/B 0.24/0.70/0.14 | heard value 0.91 part 0.81 noun 0.95 (held1, adults)
+u  1200 | words: consistency 0.87 value-words 11.17/15 nouns 9.50 | own-word held1 0.07 | bare typical 0.95 | agree 0.58 stable 0.72 | train1 L/A/B 0.89/0.99/0.17 | held1 L/A/B 0.24/0.78/0.14 | heard value 0.93 part 0.86 noun 0.98 (held1, adults)
+u  1300 | words: consistency 0.89 value-words 12.17/15 nouns 9.83 | own-word held1 0.07 | bare typical 0.95 | agree 0.66 stable 0.76 | train1 L/A/B 0.93/0.99/0.17 | held1 L/A/B 0.24/0.79/0.14 | heard value 0.91 part 0.87 noun 0.99 (held1, adults)
+u  1400 | words: consistency 0.78 value-words 8.50/15 nouns 9.33 | own-word held1 0.06 | bare typical 0.95 | agree 0.43 stable 0.63 | train1 L/A/B 0.64/0.85/0.16 | held1 L/A/B 0.19/0.65/0.12 | heard value 0.87 part 0.84 noun 0.97 (held1, adults) | retained 0.96
+u  1500 | words: consistency 0.80 value-words 9.33/15 nouns 9.50 | own-word held1 0.08 | bare typical 0.95 | agree 0.46 stable 0.66 | train1 L/A/B 0.74/0.92/0.16 | held1 L/A/B 0.23/0.69/0.13 | heard value 0.89 part 0.85 noun 0.95 (held1, adults) | retained 0.95
+u  1600 | words: consistency 0.79 value-words 8.83/15 nouns 9.33 | own-word held1 0.03 | bare typical 0.95 | agree 0.47 stable 0.71 | train1 L/A/B 0.77/0.93/0.16 | held1 L/A/B 0.23/0.74/0.13 | heard value 0.89 part 0.87 noun 0.95 (held1, adults) | retained 0.94
+u  1700 | words: consistency 0.81 value-words 9.67/15 nouns 9.33 | own-word held1 0.06 | bare typical 0.97 | agree 0.52 stable 0.71 | train1 L/A/B 0.79/0.93/0.16 | held1 L/A/B 0.20/0.69/0.14 | heard value 0.88 part 0.84 noun 0.95 (held1, adults) | retained 0.96
+u  1800 | words: consistency 0.72 value-words 7.50/15 nouns 8.83 | own-word held1 0.01 | bare typical 0.90 | agree 0.34 stable 0.58 | train1 L/A/B 0.54/0.77/0.15 | held1 L/A/B 0.16/0.61/0.13 | heard value 0.87 part 0.85 noun 0.97 (held1, adults) | retained 0.93
+u  1900 | words: consistency 0.70 value-words 6.83/15 nouns 8.67 | own-word held1 0.04 | bare typical 0.97 | agree 0.38 stable 0.65 | train1 L/A/B 0.61/0.85/0.16 | held1 L/A/B 0.17/0.71/0.12 | heard value 0.91 part 0.88 noun 0.97 (held1, adults) | retained 0.90
+u  2000 | words: consistency 0.77 value-words 8.17/15 nouns 9.00 | own-word held1 0.03 | bare typical 0.97 | agree 0.43 stable 0.71 | train1 L/A/B 0.67/0.86/0.17 | held1 L/A/B 0.17/0.68/0.11 | heard value 0.87 part 0.84 noun 0.96 (held1, adults) | retained 0.93
+u  2100 | words: consistency 0.77 value-words 7.33/15 nouns 9.00 | own-word held1 0.03 | bare typical 0.93 | agree 0.43 stable 0.75 | train1 L/A/B 0.71/0.87/0.17 | held1 L/A/B 0.23/0.67/0.13 | heard value 0.85 part 0.83 noun 0.95 (held1, adults) | retained 0.92
+u  2200 | words: consistency 0.60 value-words 4.00/15 nouns 8.67 | own-word held1 0.03 | bare typical 0.97 | agree 0.30 stable 0.56 | train1 L/A/B 0.46/0.70/0.16 | held1 L/A/B 0.20/0.57/0.13 | heard value 0.80 part 0.80 noun 0.94 (held1, adults) | retained 0.75
+u  2300 | words: consistency 0.66 value-words 5.50/15 nouns 9.67 | own-word held1 0.08 | bare typical 0.92 | agree 0.33 stable 0.59 | train1 L/A/B 0.55/0.80/0.17 | held1 L/A/B 0.22/0.64/0.10 | heard value 0.86 part 0.85 noun 0.96 (held1, adults) | retained 0.76
+u  2400 | words: consistency 0.71 value-words 7.17/15 nouns 9.00 | own-word held1 0.09 | bare typical 0.90 | agree 0.40 stable 0.61 | train1 L/A/B 0.62/0.83/0.15 | held1 L/A/B 0.20/0.68/0.12 | heard value 0.88 part 0.83 noun 0.96 (held1, adults) | retained 0.78
+u  2500 | words: consistency 0.73 value-words 6.50/15 nouns 8.67 | own-word held1 0.09 | bare typical 0.95 | agree 0.35 stable 0.62 | train1 L/A/B 0.61/0.83/0.17 | held1 L/A/B 0.23/0.69/0.12 | heard value 0.89 part 0.83 noun 0.97 (held1, adults) | retained 0.78
+u  2600 | words: consistency 0.64 value-words 6.00/15 nouns 8.17 | own-word held1 0.03 | bare typical 0.85 | agree 0.31 stable 0.54 | train1 L/A/B 0.41/0.66/0.15 | held1 L/A/B 0.21/0.53/0.13 | heard value 0.84 part 0.79 noun 0.95 (held1, adults) | retained 0.64
+
+=== E3 / paid   seeds [0]
+  train1_learned                     0.41   [0.41, 0.41]
+  train1_adults                      0.66   [0.66, 0.66]
+  train1_blocked                     0.15   [0.15, 0.15]
+  held1_learned                      0.21   [0.21, 0.21]
+  held1_adults                       0.53   [0.53, 0.53]
+  consistency                        0.64   [0.64, 0.64]
+  value_words                        6.00   [6.00, 6.00]
+  own_word_held1                     0.03   [0.03, 0.03]
+  held1_heard_value_adults           0.84   [0.84, 0.84]
+  held1_heard_part_adults            0.79   [0.79, 0.79]
+  held1_heard_noun_adults            0.95   [0.95, 0.95]
+  agreement                          0.31   [0.31, 0.31]
+  unchanged_1000                     0.55   [0.55, 0.55]
+  typical_bare                       0.85   [0.85, 0.85]
+  retained                           0.64   [0.64, 0.64]
+  minutes                           19.18   [19.18, 19.18]
+  fails W1 words: consistency >= 0.8   0.64   (1 seed)
+  fails W1 words: values with their own word >= 13   6.00   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.84   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.64   (1 seed)
+  fails P1 lexicon unchanged over 1,000 updates >= 0.9   0.55   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.31   (1 seed)
+  fails P4 founders' lexicon retained >= 0.8   0.64   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.50   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   0.80   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.03   (1 seed)
+  fails G5 typical objects get a bare noun >= 0.9   0.85   (1 seed)
+=== results\pick\verify\E5\holistic_s0  (03:46:45)
+u   100 | words: consistency 0.42 value-words 0.00/15 nouns 4.67 | own-word held1 0.00 | bare typical 0.00 | agree 0.43 stable   -   | train1 L/A/B 0.07/0.06/0.12 | held1 L/A/B 0.07/0.04/0.06 | heard value 0.33 part 0.32 noun 0.26 (held1, adults)
+u   200 | words: consistency 0.41 value-words 0.00/15 nouns 0.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.14 stable 0.25 | train1 L/A/B 0.14/0.07/0.14 | held1 L/A/B 0.11/0.06/0.08 | heard value 0.34 part 0.30 noun 0.35 (held1, adults)
+u   300 | words: consistency 0.43 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.20 stable 0.16 | train1 L/A/B 0.36/0.09/0.16 | held1 L/A/B 0.12/0.09/0.09 | heard value 0.39 part 0.33 noun 0.45 (held1, adults)
+u   400 | words: consistency 0.41 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.49 stable 0.41 | train1 L/A/B 0.59/0.10/0.17 | held1 L/A/B 0.15/0.08/0.10 | heard value 0.30 part 0.31 noun 0.35 (held1, adults)
+u   500 | words: consistency 0.42 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.73 stable 0.69 | train1 L/A/B 0.72/0.10/0.17 | held1 L/A/B 0.13/0.07/0.11 | heard value 0.31 part 0.29 noun 0.35 (held1, adults)
+u   600 | words: consistency 0.42 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.89 stable 0.84 | train1 L/A/B 0.85/0.10/0.15 | held1 L/A/B 0.14/0.08/0.10 | heard value 0.36 part 0.32 noun 0.34 (held1, adults)
+u   700 | words: consistency 0.42 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.91 stable 0.92 | train1 L/A/B 0.89/0.10/0.15 | held1 L/A/B 0.17/0.09/0.09 | heard value 0.31 part 0.35 noun 0.35 (held1, adults)
+u   800 | words: consistency 0.42 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.95 stable 0.93 | train1 L/A/B 0.93/0.11/0.16 | held1 L/A/B 0.19/0.10/0.09 | heard value 0.34 part 0.38 noun 0.37 (held1, adults)
+u   900 | words: consistency 0.42 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.94 stable 0.94 | train1 L/A/B 0.94/0.12/0.15 | held1 L/A/B 0.17/0.10/0.10 | heard value 0.40 part 0.38 noun 0.42 (held1, adults)
+u  1000 | words: consistency 0.42 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.39 stable 0.59 | train1 L/A/B 0.66/0.11/0.17 | held1 L/A/B 0.17/0.07/0.11 | heard value 0.28 part 0.28 noun 0.34 (held1, adults)
+u  1100 | words: consistency 0.43 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.07 stable 0.17 | train1 L/A/B 0.44/0.13/0.18 | held1 L/A/B 0.22/0.14/0.13 | heard value 0.49 part 0.45 noun 0.43 (held1, adults)
+u  1200 | words: consistency 0.44 value-words 0.00/15 nouns 0.17 | own-word held1 0.00 | bare typical 0.00 | agree 0.05 stable 0.15 | train1 L/A/B 0.40/0.13/0.21 | held1 L/A/B 0.22/0.10/0.14 | heard value 0.39 part 0.33 noun 0.40 (held1, adults)
+u  1300 | words: consistency 0.43 value-words 0.00/15 nouns 0.33 | own-word held1 0.00 | bare typical 0.00 | agree 0.04 stable 0.26 | train1 L/A/B 0.55/0.14/0.20 | held1 L/A/B 0.25/0.13/0.13 | heard value 0.48 part 0.37 noun 0.45 (held1, adults)
+u  1400 | words: consistency 0.45 value-words 0.00/15 nouns 1.17 | own-word held1 0.00 | bare typical 0.00 | agree 0.06 stable 0.31 | train1 L/A/B 0.46/0.12/0.18 | held1 L/A/B 0.20/0.10/0.11 | heard value 0.41 part 0.27 noun 0.37 (held1, adults) | retained 0.23
+u  1500 | words: consistency 0.44 value-words 0.17/15 nouns 0.67 | own-word held1 0.00 | bare typical 0.00 | agree 0.05 stable 0.42 | train1 L/A/B 0.52/0.14/0.18 | held1 L/A/B 0.23/0.12/0.12 | heard value 0.45 part 0.33 noun 0.42 (held1, adults) | retained 0.18
+u  1600 | words: consistency 0.45 value-words 0.00/15 nouns 0.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.05 stable 0.46 | train1 L/A/B 0.58/0.14/0.19 | held1 L/A/B 0.22/0.14/0.11 | heard value 0.54 part 0.41 noun 0.47 (held1, adults) | retained 0.17
+u  1700 | words: consistency 0.46 value-words 0.00/15 nouns 0.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.05 stable 0.57 | train1 L/A/B 0.65/0.15/0.21 | held1 L/A/B 0.24/0.12/0.11 | heard value 0.49 part 0.38 noun 0.40 (held1, adults) | retained 0.19
+u  1800 | words: consistency 0.42 value-words 0.00/15 nouns 1.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.09 stable 0.45 | train1 L/A/B 0.46/0.14/0.19 | held1 L/A/B 0.22/0.13/0.13 | heard value 0.53 part 0.42 noun 0.43 (held1, adults) | retained 0.17
+u  1900 | words: consistency 0.42 value-words 0.00/15 nouns 0.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.09 stable 0.52 | train1 L/A/B 0.51/0.13/0.19 | held1 L/A/B 0.27/0.12/0.15 | heard value 0.52 part 0.42 noun 0.39 (held1, adults) | retained 0.14
+u  2000 | words: consistency 0.42 value-words 0.00/15 nouns 1.00 | own-word held1 0.00 | bare typical 0.00 | agree 0.10 stable 0.61 | train1 L/A/B 0.58/0.12/0.20 | held1 L/A/B 0.27/0.15/0.14 | heard value 0.56 part 0.47 noun 0.46 (held1, adults) | retained 0.12
+u  2100 | words: consistency 0.42 value-words 0.00/15 nouns 1.17 | own-word held1 0.00 | bare typical 0.00 | agree 0.09 stable 0.60 | train1 L/A/B 0.58/0.14/0.20 | held1 L/A/B 0.30/0.14/0.13 | heard value 0.53 part 0.47 noun 0.45 (held1, adults) | retained 0.17
+u  2200 | words: consistency 0.41 value-words 0.00/15 nouns 1.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.12 stable 0.46 | train1 L/A/B 0.41/0.12/0.20 | held1 L/A/B 0.22/0.13/0.15 | heard value 0.52 part 0.56 noun 0.45 (held1, adults) | retained 0.16
+u  2300 | words: consistency 0.36 value-words 0.00/15 nouns 1.67 | own-word held1 0.00 | bare typical 0.00 | agree 0.14 stable 0.54 | train1 L/A/B 0.46/0.11/0.18 | held1 L/A/B 0.24/0.13/0.16 | heard value 0.46 part 0.49 noun 0.48 (held1, adults) | retained 0.18
+u  2400 | words: consistency 0.40 value-words 0.00/15 nouns 1.50 | own-word held1 0.00 | bare typical 0.00 | agree 0.15 stable 0.58 | train1 L/A/B 0.53/0.12/0.17 | held1 L/A/B 0.28/0.14/0.16 | heard value 0.46 part 0.49 noun 0.49 (held1, adults) | retained 0.11
+u  2500 | words: consistency 0.40 value-words 0.00/15 nouns 0.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.16 stable 0.61 | train1 L/A/B 0.56/0.14/0.20 | held1 L/A/B 0.31/0.12/0.17 | heard value 0.44 part 0.41 noun 0.44 (held1, adults) | retained 0.14
+u  2600 | words: consistency 0.41 value-words 0.00/15 nouns 1.83 | own-word held1 0.00 | bare typical 0.00 | agree 0.18 stable 0.46 | train1 L/A/B 0.38/0.12/0.18 | held1 L/A/B 0.23/0.13/0.16 | heard value 0.47 part 0.48 noun 0.46 (held1, adults) | retained 0.16
+
+=== E5 / holistic   seeds [0]
+  train1_learned                     0.38   [0.38, 0.38]
+  train1_adults                      0.12   [0.12, 0.12]
+  train1_blocked                     0.18   [0.18, 0.18]
+  held1_learned                      0.23   [0.23, 0.23]
+  held1_adults                       0.13   [0.13, 0.13]
+  consistency                        0.41   [0.41, 0.41]
+  value_words                        0.00   [0.00, 0.00]
+  own_word_held1                     0.00   [0.00, 0.00]
+  held1_heard_value_adults           0.47   [0.47, 0.47]
+  held1_heard_part_adults            0.48   [0.48, 0.48]
+  held1_heard_noun_adults            0.46   [0.46, 0.46]
+  agreement                          0.18   [0.18, 0.18]
+  unchanged_1000                     0.33   [0.33, 0.33]
+  typical_bare                       0.00   [0.00, 0.00]
+  retained                           0.16   [0.16, 0.16]
+  minutes                           21.97   [21.97, 21.97]
+  fails W1 words: consistency >= 0.8   0.41   (1 seed)
+  fails W1 words: values with their own word >= 13   0.00   (1 seed)
+  fails W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.47   (1 seed)
+  fails W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.62   (1 seed)
+  fails P1 lexicon unchanged over 1,000 updates >= 0.9   0.33   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.18   (1 seed)
+  fails P4 founders' lexicon retained >= 0.8   0.16   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.62   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   1.05   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.00   (1 seed)
+  fails G5 typical objects get a bare noun >= 0.9   0.00   (1 seed)
+verify done

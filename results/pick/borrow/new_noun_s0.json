@@ -1,0 +1,299 @@
+{
+ "greedy": {
+  "right_normal_all": 0.333,
+  "share": {
+   "own": 0.384,
+   "borrowed": 0.613,
+   "none": 0.003
+  },
+  "n_borrowed": 919,
+  "right_normal_borrowed": 0.427,
+  "right_with_lookalike": 0.226,
+  "picked_the_lookalike": 0.448,
+  "right_with_control": 0.459,
+  "with_lookalike_now_says": {
+   "own": 0.095,
+   "borrowed": 0.9,
+   "none": 0.005
+  }
+ },
+ "thinking": {
+  "right_normal_all": 0.749,
+  "share": {
+   "own": 0.135,
+   "borrowed": 0.861,
+   "none": 0.004
+  },
+  "n_borrowed": 1292,
+  "right_normal_borrowed": 0.748,
+  "right_with_lookalike": 0.627,
+  "picked_the_lookalike": 0.12,
+  "right_with_control": 0.781,
+  "with_lookalike_now_says": {
+   "own": 0.094,
+   "borrowed": 0.901,
+   "none": 0.005
+  }
+ },
+ "examples": [
+  {
+   "speaker": 0,
+   "target": "vase +bare",
+   "normal": [
+    8,
+    12,
+    16
+   ],
+   "lookalike_obj": [
+    8,
+    0,
+    0,
+    0,
+    0
+   ],
+   "with_lookalike": [
+    6,
+    12,
+    14
+   ],
+   "right_normal": true,
+   "right_lookalike": true
+  },
+  {
+   "speaker": 0,
+   "target": "vase +red",
+   "normal": [
+    8
+   ],
+   "lookalike_obj": [
+    8,
+    0,
+    0,
+    0,
+    0
+   ],
+   "with_lookalike": [
+    8,
+    11,
+    14
+   ],
+   "right_normal": true,
+   "right_lookalike": false
+  },
+  {
+   "speaker": 0,
+   "target": "vase +blue",
+   "normal": [
+    4,
+    12,
+    15
+   ],
+   "lookalike_obj": [
+    4,
+    1,
+    1,
+    3,
+    0
+   ],
+   "with_lookalike": [
+    9
+   ],
+   "right_normal": true,
+   "right_lookalike": true
+  },
+  {
+   "speaker": 1,
+   "target": "vase +bare",
+   "normal": [
+    2,
+    12,
+    14
+   ],
+   "lookalike_obj": [
+    2,
+    0,
+    2,
+    2,
+    0
+   ],
+   "with_lookalike": [
+    2,
+    12,
+    14
+   ],
+   "right_normal": false,
+   "right_lookalike": false
+  },
+  {
+   "speaker": 1,
+   "target": "vase +blue",
+   "normal": [
+    9,
+    15
+   ],
+   "lookalike_obj": [
+    9,
+    1,
+    1,
+    2,
+    0
+   ],
+   "with_lookalike": [
+    9,
+    13,
+    14
+   ],
+   "right_normal": true,
+   "right_lookalike": true
+  },
+  {
+   "speaker": 1,
+   "target": "vase +spotted",
+   "normal": [
+    9
+   ],
+   "lookalike_obj": [
+    9,
+    1,
+    1,
+    2,
+    0
+   ],
+   "with_lookalike": [
+    2,
+    11,
+    16
+   ],
+   "right_normal": true,
+   "right_lookalike": true
+  },
+  {
+   "speaker": 2,
+   "target": "vase +bare",
+   "normal": [
+    6,
+    12,
+    14
+   ],
+   "lookalike_obj": [
+    6,
+    0,
+    2,
+    3,
+    0
+   ],
+   "with_lookalike": [
+    0
+   ],
+   "right_normal": false,
+   "right_lookalike": false
+  },
+  {
+   "speaker": 2,
+   "target": "vase +red",
+   "normal": [
+    8
+   ],
+   "lookalike_obj": [
+    8,
+    0,
+    0,
+    0,
+    0
+   ],
+   "with_lookalike": [
+    4,
+    11,
+    14
+   ],
+   "right_normal": true,
+   "right_lookalike": true
+  },
+  {
+   "speaker": 2,
+   "target": "vase +blue",
+   "normal": [
+    9,
+    13,
+    14
+   ],
+   "lookalike_obj": [
+    9,
+    1,
+    1,
+    2,
+    0
+   ],
+   "with_lookalike": [
+    9,
+    13,
+    14
+   ],
+   "right_normal": true,
+   "right_lookalike": true
+  },
+  {
+   "speaker": 3,
+   "target": "vase +blue",
+   "normal": [
+    9
+   ],
+   "lookalike_obj": [
+    9,
+    1,
+    1,
+    2,
+    0
+   ],
+   "with_lookalike": [
+    10
+   ],
+   "right_normal": true,
+   "right_lookalike": false
+  },
+  {
+   "speaker": 3,
+   "target": "vase +striped",
+   "normal": [
+    9,
+    13,
+    15
+   ],
+   "lookalike_obj": [
+    9,
+    1,
+    1,
+    1,
+    0
+   ],
+   "with_lookalike": [
+    10,
+    13,
+    15
+   ],
+   "right_normal": true,
+   "right_lookalike": true
+  },
+  {
+   "speaker": 3,
+   "target": "vase +spotted",
+   "normal": [
+    9
+   ],
+   "lookalike_obj": [
+    9,
+    1,
+    1,
+    2,
+    0
+   ],
+   "with_lookalike": [
+    2,
+    12,
+    16
+   ],
+   "right_normal": true,
+   "right_lookalike": false
+  }
+ ]
+}

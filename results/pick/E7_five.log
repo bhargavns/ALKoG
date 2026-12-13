@@ -1,0 +1,195 @@
+E7 five start Sat Dec 12 09:24:29 MST 2026
+=== results\pick\E7\five_s0  (09:24:30)
+u   100 | words: consistency 0.80 value-words 0.00/15 nouns 0.00 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.00 stable   -   | train1 L/A/B 0.03/0.03/0.05 | held1 L/A/B 0.04/0.02/0.05 | heard value 0.18 part 0.37 noun 0.03 (held1, adults)
+u   200 | words: consistency 0.49 value-words 0.00/15 nouns 2.00 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.00 stable 0.02 | train1 L/A/B 0.05/0.03/0.06 | held1 L/A/B 0.04/0.03/0.03 | heard value 0.34 part 0.34 noun 0.06 (held1, adults)
+u   300 | words: consistency 0.35 value-words 0.00/15 nouns 4.00 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.16 stable 0.07 | train1 L/A/B 0.11/0.03/0.07 | held1 L/A/B 0.10/0.05/0.06 | heard value 0.39 part 0.44 noun 0.10 (held1, adults)
+u   400 | words: consistency 0.35 value-words 0.00/15 nouns 4.20 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.10 stable 0.23 | train1 L/A/B 0.18/0.08/0.05 | held1 L/A/B 0.10/0.07/0.09 | heard value 0.56 part 0.45 noun 0.11 (held1, adults)
+u   500 | words: consistency 0.35 value-words 0.00/15 nouns 4.40 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.07 stable 0.24 | train1 L/A/B 0.29/0.10/0.08 | held1 L/A/B 0.11/0.10/0.11 | heard value 0.60 part 0.43 noun 0.13 (held1, adults)
+u   600 | words: consistency 0.38 value-words 0.00/15 nouns 5.60 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.04 stable 0.19 | train1 L/A/B 0.43/0.12/0.09 | held1 L/A/B 0.12/0.09/0.07 | heard value 0.47 part 0.37 noun 0.13 (held1, adults)
+u   700 | words: consistency 0.45 value-words 0.00/15 nouns 5.40 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.04 stable 0.16 | train1 L/A/B 0.53/0.12/0.08 | held1 L/A/B 0.13/0.07/0.08 | heard value 0.45 part 0.34 noun 0.10 (held1, adults)
+u   800 | words: consistency 0.47 value-words 0.00/15 nouns 5.20 | own-word held1 0.00 | bare typical 0.00 (thought   -  , noun alone enough   -  ) | agree 0.02 stable 0.14 | train1 L/A/B 0.63/0.12/0.10 | held1 L/A/B 0.20/0.09/0.08 | heard value 0.43 part 0.34 noun 0.13 (held1, adults)
+u   900 | words: consistency 0.52 value-words 0.00/15 nouns 4.20 | own-word held1 0.00 | bare typical 0.00 (thought 0.00, noun alone enough 0.03) | agree 0.03 stable 0.17 | train1 L/A/B 0.69/0.11/0.09 | held1 L/A/B 0.29/0.08/0.09 | heard value 0.43 part 0.31 noun 0.12 (held1, adults) | THINK train1 0.92 held1 0.86 (own 0.96) own-word 0.00
+u  1000 | words: consistency 0.64 value-words 0.40/15 nouns 7.20 | own-word held1 0.00 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.17 stable 0.00 | train1 L/A/B 0.79/0.09/0.09 | held1 L/A/B 0.40/0.07/0.06 | heard value 0.39 part 0.28 noun 0.10 (held1, adults) | THINK train1 0.95 held1 0.94 (own 0.97) own-word 0.01
+u  1100 | words: consistency 0.69 value-words 1.00/15 nouns 7.80 | own-word held1 0.03 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.24 stable 0.48 | train1 L/A/B 0.83/0.09/0.08 | held1 L/A/B 0.47/0.06/0.07 | heard value 0.44 part 0.29 noun 0.09 (held1, adults) | THINK train1 0.96 held1 0.95 (own 0.97) own-word 0.05
+u  1200 | words: consistency 0.76 value-words 2.20/15 nouns 7.80 | own-word held1 0.04 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.26 stable 0.62 | train1 L/A/B 0.88/0.08/0.07 | held1 L/A/B 0.46/0.04/0.06 | heard value 0.33 part 0.25 noun 0.06 (held1, adults) | THINK train1 0.97 held1 0.91 (own 0.94) own-word 0.09
+u  1300 | words: consistency 0.78 value-words 3.00/15 nouns 7.40 | own-word held1 0.04 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.25 stable 0.73 | train1 L/A/B 0.89/0.07/0.07 | held1 L/A/B 0.49/0.06/0.08 | heard value 0.35 part 0.23 noun 0.10 (held1, adults) | THINK train1 0.98 held1 0.93 (own 0.96) own-word 0.07
+u  1400 | words: consistency 0.78 value-words 5.00/15 nouns 7.75 | own-word held1 0.08 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.27 stable 0.74 | train1 L/A/B 0.90/0.07/0.07 | held1 L/A/B 0.45/0.07/0.10 | heard value 0.39 part 0.27 noun 0.11 (held1, adults) | retained 0.51 | THINK train1 0.97 held1 0.91 (own 0.95) own-word 0.12
+u  1500 | words: consistency 0.81 value-words 6.25/15 nouns 8.00 | own-word held1 0.07 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.28 stable 0.81 | train1 L/A/B 0.91/0.06/0.06 | held1 L/A/B 0.43/0.07/0.07 | heard value 0.41 part 0.30 noun 0.11 (held1, adults) | retained 0.47 | THINK train1 0.97 held1 0.92 (own 0.95) own-word 0.15
+u  1600 | words: consistency 0.84 value-words 6.00/15 nouns 8.00 | own-word held1 0.13 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.34 stable 0.84 | train1 L/A/B 0.92/0.05/0.05 | held1 L/A/B 0.52/0.07/0.05 | heard value 0.38 part 0.34 noun 0.12 (held1, adults) | retained 0.44 | THINK train1 0.97 held1 0.92 (own 0.95) own-word 0.18
+u  1700 | words: consistency 0.76 value-words 6.00/15 nouns 8.00 | own-word held1 0.10 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.32 stable 0.77 | train1 L/A/B 0.88/0.07/0.09 | held1 L/A/B 0.50/0.12/0.05 | heard value 0.50 part 0.49 noun 0.21 (held1, adults) | retained 0.36 | THINK train1 0.95 held1 0.88 (own 0.94) own-word 0.18 | LATE0 L/A 0.51/0.00; learned: own-noun 0.52 right 0.51 lookalike drop 0.11; thinking: own-noun 0.59 right 0.83 lookalike drop 0.05
+u  1800 | words: consistency 0.78 value-words 6.33/15 nouns 8.00 | own-word held1 0.11 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.26 stable 0.71 | train1 L/A/B 0.87/0.05/0.07 | held1 L/A/B 0.45/0.06/0.05 | heard value 0.36 part 0.36 noun 0.10 (held1, adults) | retained 0.24 | THINK train1 0.95 held1 0.86 (own 0.96) own-word 0.29 | LATE0 L/A 0.88/0.04; learned: own-noun 0.47 right 0.88 lookalike drop 0.05; thinking: own-noun 0.50 right 0.94 lookalike drop 0.03
+u  1900 | words: consistency 0.82 value-words 9.00/15 nouns 8.00 | own-word held1 0.13 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.31 stable 0.74 | train1 L/A/B 0.89/0.07/0.07 | held1 L/A/B 0.45/0.06/0.03 | heard value 0.30 part 0.40 noun 0.10 (held1, adults) | retained 0.23 | THINK train1 0.96 held1 0.85 (own 0.95) own-word 0.29 | LATE0 L/A 0.89/0.04; learned: own-noun 0.56 right 0.89 lookalike drop 0.00; thinking: own-noun 0.54 right 0.93 lookalike drop 0.01
+u  2000 | words: consistency 0.86 value-words 10.00/15 nouns 7.67 | own-word held1 0.15 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.36 stable 0.85 | train1 L/A/B 0.91/0.05/0.07 | held1 L/A/B 0.41/0.08/0.05 | heard value 0.40 part 0.41 noun 0.14 (held1, adults) | retained 0.20 | THINK train1 0.95 held1 0.90 (own 0.95) own-word 0.36 | LATE0 L/A 0.90/0.03; learned: own-noun 0.72 right 0.90 lookalike drop 0.00; thinking: own-noun 0.70 right 0.95 lookalike drop 0.00
+u  2100 | words: consistency 0.85 value-words 10.33/15 nouns 8.00 | own-word held1 0.18 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.34 stable 0.81 | train1 L/A/B 0.91/0.10/0.07 | held1 L/A/B 0.45/0.06/0.07 | heard value 0.34 part 0.32 noun 0.11 (held1, adults) | retained 0.24 | THINK train1 0.95 held1 0.91 (own 0.97) own-word 0.33 | LATE1 L/A 0.47/0.05; learned: own-noun 0.31 right 0.47 lookalike drop 0.03; thinking: own-noun 0.40 right 0.75 lookalike drop 0.02
+u  2200 | words: consistency 0.81 value-words 8.33/15 nouns 7.67 | own-word held1 0.16 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.36 stable 0.75 | train1 L/A/B 0.89/0.07/0.07 | held1 L/A/B 0.52/0.10/0.10 | heard value 0.41 part 0.49 noun 0.18 (held1, adults) | retained 0.19 | THINK train1 0.96 held1 0.88 (own 0.96) own-word 0.24 | LATE1 L/A 0.89/0.08; learned: own-noun 0.56 right 0.89 lookalike drop 0.00; thinking: own-noun 0.56 right 0.93 lookalike drop -0.00
+u  2300 | words: consistency 0.86 value-words 11.00/15 nouns 7.50 | own-word held1 0.13 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.37 stable 0.84 | train1 L/A/B 0.91/0.07/0.07 | held1 L/A/B 0.44/0.09/0.10 | heard value 0.47 part 0.45 noun 0.15 (held1, adults) | retained 0.18 | THINK train1 0.96 held1 0.91 (own 0.98) own-word 0.30 | LATE1 L/A 0.93/0.08; learned: own-noun 0.50 right 0.93 lookalike drop 0.00; thinking: own-noun 0.49 right 0.95 lookalike drop 0.00
+u  2400 | words: consistency 0.87 value-words 11.50/15 nouns 7.50 | own-word held1 0.13 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.40 stable 0.83 | train1 L/A/B 0.92/0.09/0.06 | held1 L/A/B 0.46/0.09/0.02 | heard value 0.43 part 0.49 noun 0.15 (held1, adults) | retained 0.17 | THINK train1 0.98 held1 0.92 (own 0.95) own-word 0.33 | LATE1 L/A 0.96/0.11; learned: own-noun 0.54 right 0.96 lookalike drop 0.00; thinking: own-noun 0.51 right 0.98 lookalike drop 0.00
+u  2500 | words: consistency 0.88 value-words 11.00/15 nouns 7.00 | own-word held1 0.10 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.48 stable 0.88 | train1 L/A/B 0.90/0.07/0.05 | held1 L/A/B 0.39/0.16/0.06 | heard value 0.57 part 0.62 noun 0.28 (held1, adults) | retained 0.18 | THINK train1 0.94 held1 0.87 (own 0.98) own-word 0.23 | LATE2 L/A 0.45/0.06; learned: own-noun 0.00 right 0.45 lookalike drop 0.22; thinking: own-noun 0.11 right 0.80 lookalike drop 0.07
+u  2600 | words: consistency 0.84 value-words 10.50/15 nouns 7.00 | own-word held1 0.13 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.47 stable 0.84 | train1 L/A/B 0.90/0.07/0.04 | held1 L/A/B 0.43/0.11/0.04 | heard value 0.49 part 0.54 noun 0.19 (held1, adults) | retained 0.18 | THINK train1 0.96 held1 0.86 (own 0.98) own-word 0.47 | LATE2 L/A 0.81/0.08; learned: own-noun 0.28 right 0.81 lookalike drop 0.00; thinking: own-noun 0.27 right 0.94 lookalike drop 0.00
+u  2700 | words: consistency 0.90 value-words 12.50/15 nouns 7.50 | own-word held1 0.17 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.53 stable 0.75 | train1 L/A/B 0.92/0.06/0.04 | held1 L/A/B 0.50/0.09/0.05 | heard value 0.51 part 0.42 noun 0.15 (held1, adults) | retained 0.18 | THINK train1 0.96 held1 0.90 (own 0.98) own-word 0.33 | LATE2 L/A 0.89/0.17; learned: own-noun 0.25 right 0.89 lookalike drop -0.00; thinking: own-noun 0.23 right 0.93 lookalike drop 0.00
+u  2800 | words: consistency 0.89 value-words 11.50/15 nouns 8.00 | own-word held1 0.17 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.60 stable 0.81 | train1 L/A/B 0.92/0.08/0.05 | held1 L/A/B 0.44/0.11/0.04 | heard value 0.48 part 0.58 noun 0.18 (held1, adults) | retained 0.19 | THINK train1 0.97 held1 0.86 (own 0.96) own-word 0.37 | LATE2 L/A 0.90/0.20; learned: own-noun 0.25 right 0.90 lookalike drop -0.00; thinking: own-noun 0.27 right 0.92 lookalike drop 0.00
+u  2900 | words: consistency 0.89 value-words 12.50/15 nouns 7.50 | own-word held1 0.13 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.56 stable 0.78 | train1 L/A/B 0.94/0.08/0.04 | held1 L/A/B 0.44/0.06/0.07 | heard value 0.30 part 0.35 noun 0.10 (held1, adults) | retained 0.20 | THINK train1 0.97 held1 0.85 (own 0.94) own-word 0.47 | LATE3 L/A 0.62/0.07; learned: own-noun 0.06 right 0.62 lookalike drop 0.07; thinking: own-noun 0.28 right 0.90 lookalike drop 0.02
+u  3000 | words: consistency 0.90 value-words 12.50/15 nouns 8.00 | own-word held1 0.17 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.56 stable 0.88 | train1 L/A/B 0.93/0.07/0.05 | held1 L/A/B 0.58/0.06/0.07 | heard value 0.31 part 0.39 noun 0.09 (held1, adults) | retained 0.19 | THINK train1 0.97 held1 0.94 (own 0.98) own-word 0.43 | LATE3 L/A 0.86/0.09; learned: own-noun 0.54 right 0.86 lookalike drop 0.00; thinking: own-noun 0.51 right 0.89 lookalike drop 0.00
+u  3100 | words: consistency 0.92 value-words 13.00/15 nouns 8.00 | own-word held1 0.24 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.67 stable 0.79 | train1 L/A/B 0.96/0.06/0.05 | held1 L/A/B 0.53/0.04/0.04 | heard value 0.24 part 0.32 noun 0.07 (held1, adults) | retained 0.14 | THINK train1 0.97 held1 0.92 (own 0.97) own-word 0.58 | LATE3 L/A 0.91/0.11; learned: own-noun 0.75 right 0.91 lookalike drop 0.00; thinking: own-noun 0.75 right 0.96 lookalike drop 0.00
+u  3200 | words: consistency 0.96 value-words 14.50/15 nouns 8.00 | own-word held1 0.23 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.79 stable 0.90 | train1 L/A/B 0.98/0.08/0.03 | held1 L/A/B 0.54/0.02/0.03 | heard value 0.18 part 0.20 noun 0.04 (held1, adults) | retained 0.14 | THINK train1 0.99 held1 0.95 (own 0.99) own-word 0.63 | LATE3 L/A 1.00/0.13; learned: own-noun 0.46 right 1.00 lookalike drop 0.00; thinking: own-noun 0.46 right 1.00 lookalike drop 0.00
+u  3300 | words: consistency 0.96 value-words 14.00/15 nouns 8.00 | own-word held1 0.23 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.82 stable 0.89 | train1 L/A/B 0.97/0.08/0.06 | held1 L/A/B 0.41/0.07/0.06 | heard value 0.43 part 0.35 noun 0.14 (held1, adults) | retained 0.16 | THINK train1 0.99 held1 0.94 (own 0.97) own-word 0.60 | LATE4 L/A 0.71/0.19; learned: own-noun 0.00 right 0.71 lookalike drop 0.08; thinking: own-noun 0.00 right 0.91 lookalike drop 0.04
+u  3400 | words: consistency 0.94 value-words 13.00/15 nouns 7.50 | own-word held1 0.27 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.85 stable 0.83 | train1 L/A/B 0.98/0.06/0.05 | held1 L/A/B 0.47/0.02/0.06 | heard value 0.16 part 0.20 noun 0.04 (held1, adults) | retained 0.17 | THINK train1 0.98 held1 0.95 (own 0.99) own-word 0.57 | LATE4 L/A 0.95/0.13; learned: own-noun 0.21 right 0.95 lookalike drop 0.00; thinking: own-noun 0.21 right 1.00 lookalike drop 0.00
+u  3500 | words: consistency 0.95 value-words 13.50/15 nouns 7.00 | own-word held1 0.30 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.84 stable 0.89 | train1 L/A/B 0.98/0.07/0.05 | held1 L/A/B 0.49/0.02/0.07 | heard value 0.12 part 0.16 noun 0.03 (held1, adults) | retained 0.15 | THINK train1 0.99 held1 0.96 (own 0.99) own-word 0.50 | LATE4 L/A 0.98/0.17; learned: own-noun 0.46 right 0.98 lookalike drop 0.00; thinking: own-noun 0.46 right 1.00 lookalike drop 0.00
+u  3550 | words: consistency 0.95 value-words 13.67/15 nouns 7.33 | own-word held1 0.24 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.87 stable 0.91 | train1 L/A/B 0.98/0.06/0.06 | held1 L/A/B 0.47/0.04/0.06 | heard value 0.22 part 0.25 noun 0.06 (held1, adults) | retained 0.16 | THINK train1 1.00 held1 0.97 (own 0.99) own-word 0.60 | LATE4 L/A 0.98/0.15; learned: own-noun 0.45 right 0.98 lookalike drop 0.00; thinking: own-noun 0.45 right 1.00 lookalike drop 0.00
+(not finished: no_critical_s0)
+
+=== E7 / five   seeds [0]
+  train1_learned                     0.98   [0.98, 0.98]
+  train1_adults                      0.06   [0.06, 0.06]
+  train1_blocked                     0.06   [0.06, 0.06]
+  held1_learned                      0.47   [0.47, 0.47]
+  held1_adults                       0.04   [0.04, 0.04]
+  consistency                        0.95   [0.95, 0.95]
+  value_words                       13.67   [13.67, 13.67]
+  own_word_held1                     0.24   [0.24, 0.24]
+  held1_heard_value_adults           0.22   [0.22, 0.22]
+  held1_heard_part_adults            0.25   [0.25, 0.25]
+  held1_heard_noun_adults            0.06   [0.06, 0.06]
+  agreement                          0.87   [0.87, 0.87]
+  unchanged_1000                     0.31   [0.31, 0.31]
+  typical_bare                       0.00   [0.00, 0.00]
+  train1_thinking                    1.00   [1.00, 1.00]
+  held1_thinking                     0.97   [0.97, 0.97]
+  held1_own_thinking                 0.99   [0.99, 0.99]
+  own_word_think_held1               0.60   [0.60, 0.60]
+  retained                           0.16   [0.16, 0.16]
+  newcomer_match                     0.93   [0.93, 0.93]
+  arrive0_own_noun_thinking          0.59   [0.59, 0.59]
+  arrive0_right_thinking             0.83   [0.83, 0.83]
+  arrive0_vs_held1_thinking          0.94   [0.94, 0.94]
+  arrive0_lookalike_drop_thinking    0.05   [0.05, 0.05]
+  arrive0_own_noun_learned           0.52   [0.52, 0.52]
+  arrive0_right_learned              0.51   [0.51, 0.51]
+  arrive0_adults                     0.00   [0.00, 0.00]
+  arrive0_bare_name                  0.00   [0.00, 0.00]
+  arrive1_own_noun_thinking          0.40   [0.40, 0.40]
+  arrive1_right_thinking             0.75   [0.75, 0.75]
+  arrive1_vs_held1_thinking          0.83   [0.83, 0.83]
+  arrive1_lookalike_drop_thinking    0.02   [0.02, 0.02]
+  arrive1_own_noun_learned           0.31   [0.31, 0.31]
+  arrive1_right_learned              0.47   [0.47, 0.47]
+  arrive1_adults                     0.05   [0.05, 0.05]
+  arrive1_bare_name                  0.00   [0.00, 0.00]
+  arrive2_own_noun_thinking          0.11   [0.11, 0.11]
+  arrive2_right_thinking             0.80   [0.80, 0.80]
+  arrive2_vs_held1_thinking          0.92   [0.92, 0.92]
+  arrive2_lookalike_drop_thinking    0.07   [0.07, 0.07]
+  arrive2_own_noun_learned           0.00   [0.00, 0.00]
+  arrive2_right_learned              0.45   [0.45, 0.45]
+  arrive2_adults                     0.06   [0.06, 0.06]
+  arrive2_bare_name                  0.00   [0.00, 0.00]
+  arrive3_own_noun_thinking          0.28   [0.28, 0.28]
+  arrive3_right_thinking             0.90   [0.90, 0.90]
+  arrive3_vs_held1_thinking          1.06   [1.06, 1.06]
+  arrive3_lookalike_drop_thinking    0.02   [0.02, 0.02]
+  arrive3_own_noun_learned           0.06   [0.06, 0.06]
+  arrive3_right_learned              0.62   [0.62, 0.62]
+  arrive3_adults                     0.07   [0.07, 0.07]
+  arrive3_bare_name                  0.00   [0.00, 0.00]
+  arrive4_own_noun_thinking          0.00   [0.00, 0.00]
+  arrive4_right_thinking             0.91   [0.91, 0.91]
+  arrive4_vs_held1_thinking          0.97   [0.97, 0.97]
+  arrive4_lookalike_drop_thinking    0.04   [0.04, 0.04]
+  arrive4_own_noun_learned           0.00   [0.00, 0.00]
+  arrive4_right_learned              0.71   [0.71, 0.71]
+  arrive4_adults                     0.19   [0.19, 0.19]
+  arrive4_bare_name                  0.00   [0.00, 0.00]
+  late_train1_min                    0.87   [0.87, 0.87]
+  minutes                          265.77   [265.77, 265.77]
+  HOLDS W1 words: consistency >= 0.8   0.95   (1 seed)
+  HOLDS W1 words: values with their own word >= 13   13.67   (1 seed)
+  fails W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.22   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.81   (1 seed)
+  fails P1 lexicon unchanged over 1,000 updates >= 0.9   0.31   (1 seed)
+  HOLDS P2 agreement between agents >= 0.8   0.87   (1 seed)
+  HOLDS P3 newcomers match the community >= 0.8   0.93   (1 seed)
+  fails P4 founders' lexicon retained >= 0.8   0.16   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.48   (1 seed)
+  fails G1 held-out / trained, adults' description >= 0.8   0.59   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.24   (1 seed)
+  HOLDS M1b thinking: held-out / trained >= 0.8   0.98   (1 seed)
+  fails M1d trained kinds from the first arrival on >= 0.97   0.87   (1 seed)
+  fails G5 typical objects get a bare noun >= 0.9   0.00   (1 seed)
+
+=== E7 / limits   seeds [0]
+  train1_learned                     0.94   [0.94, 0.94]
+  train1_adults                      0.09   [0.09, 0.09]
+  train1_blocked                     0.06   [0.06, 0.06]
+  held1_learned                      0.51   [0.51, 0.51]
+  held1_adults                       0.09   [0.09, 0.09]
+  consistency                        0.94   [0.94, 0.94]
+  value_words                        9.80   [9.80, 9.80]
+  own_word_held1                     0.24   [0.24, 0.24]
+  held1_heard_value_adults           0.59   [0.59, 0.59]
+  held1_heard_part_adults            0.52   [0.52, 0.52]
+  held1_heard_noun_adults            0.14   [0.14, 0.14]
+  agreement                          0.80   [0.80, 0.80]
+  unchanged_1000                     0.33   [0.33, 0.33]
+  typical_bare                       0.00   [0.00, 0.00]
+  train1_thinking                    0.97   [0.97, 0.97]
+  held1_thinking                     0.94   [0.94, 0.94]
+  held1_own_thinking                 0.98   [0.98, 0.98]
+  own_word_think_held1               0.43   [0.43, 0.43]
+  retained                           0.30   [0.30, 0.30]
+  newcomer_match                     0.88   [0.88, 0.88]
+  arrive0_own_noun_thinking          0.64   [0.64, 0.64]
+  arrive0_right_thinking             0.86   [0.86, 0.86]
+  arrive0_vs_held1_thinking          0.98   [0.98, 0.98]
+  arrive0_lookalike_drop_thinking    0.02   [0.02, 0.02]
+  arrive0_own_noun_learned           0.53   [0.53, 0.53]
+  arrive0_right_learned              0.37   [0.37, 0.37]
+  arrive0_adults                     0.05   [0.05, 0.05]
+  arrive0_bare_name                  0.00   [0.00, 0.00]
+  arrive1_own_noun_thinking          0.55   [0.55, 0.55]
+  arrive1_right_thinking             0.84   [0.84, 0.84]
+  arrive1_vs_held1_thinking          0.98   [0.98, 0.98]
+  arrive1_lookalike_drop_thinking    0.03   [0.03, 0.03]
+  arrive1_own_noun_learned           0.37   [0.37, 0.37]
+  arrive1_right_learned              0.44   [0.44, 0.44]
+  arrive1_adults                     0.06   [0.06, 0.06]
+  arrive1_bare_name                  0.00   [0.00, 0.00]
+  arrive2_own_noun_thinking          0.52   [0.52, 0.52]
+  arrive2_right_thinking             0.96   [0.96, 0.96]
+  arrive2_vs_held1_thinking          1.14   [1.14, 1.14]
+  arrive2_lookalike_drop_thinking    0.01   [0.01, 0.01]
+  arrive2_own_noun_learned           0.29   [0.29, 0.29]
+  arrive2_right_learned              0.66   [0.66, 0.66]
+  arrive2_adults                     0.07   [0.07, 0.07]
+  arrive2_bare_name                  0.00   [0.00, 0.00]
+  arrive3_own_noun_thinking          0.61   [0.61, 0.61]
+  arrive3_right_thinking             0.88   [0.88, 0.88]
+  arrive3_vs_held1_thinking          1.00   [1.00, 1.00]
+  arrive3_lookalike_drop_thinking    0.04   [0.04, 0.04]
+  arrive3_own_noun_learned           0.48   [0.48, 0.48]
+  arrive3_right_learned              0.57   [0.57, 0.57]
+  arrive3_adults                     0.14   [0.14, 0.14]
+  arrive3_bare_name                  0.00   [0.00, 0.00]
+  arrive4_own_noun_thinking          0.53   [0.53, 0.53]
+  arrive4_right_thinking             0.93   [0.93, 0.93]
+  arrive4_vs_held1_thinking          1.03   [1.03, 1.03]
+  arrive4_lookalike_drop_thinking    0.02   [0.02, 0.02]
+  arrive4_own_noun_learned           0.53   [0.53, 0.53]
+  arrive4_right_learned              0.71   [0.71, 0.71]
+  arrive4_adults                     0.13   [0.13, 0.13]
+  arrive4_bare_name                  0.00   [0.00, 0.00]
+  late_train1_min                    0.80   [0.80, 0.80]
+  minutes                          183.36   [183.36, 183.36]
+  HOLDS W1 words: consistency >= 0.8   0.94   (1 seed)
+  fails W1 words: values with their own word >= 13   9.80   (1 seed)
+  fails W2 value word heard on unseen kinds, adults speaking >= 0.8 (chance 0.5)   0.59   (1 seed)
+  HOLDS W2 value word heard on unseen kinds, agents speaking >= 0.8 (chance 0.5)   0.91   (1 seed)
+  fails P1 lexicon unchanged over 1,000 updates >= 0.9   0.33   (1 seed)
+  fails P2 agreement between agents >= 0.8   0.80   (1 seed)
+  HOLDS P3 newcomers match the community >= 0.8   0.88   (1 seed)
+  fails P4 founders' lexicon retained >= 0.8   0.30   (1 seed)
+  fails G1 held-out / trained, learned speakers >= 0.8   0.55   (1 seed)
+  HOLDS G1 held-out / trained, adults' description >= 0.8   1.03   (1 seed)
+  fails G1 own-word composition on unseen kinds >= 0.7   0.24   (1 seed)
+  HOLDS M1b thinking: held-out / trained >= 0.8   1.01   (1 seed)
+  fails M1d trained kinds from the first arrival on >= 0.97   0.80   (1 seed)
+  fails G5 typical objects get a bare noun >= 0.9   0.00   (1 seed)

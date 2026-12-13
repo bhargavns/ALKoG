@@ -1,0 +1,8 @@
+M1F2 memory start Wed Dec  9 10:26:40 MST 2026
+=== results\pick\M1F2\memory_s0  (10:26:41)
+u   100 | words: consistency 0.21 value-words 0.00/15 nouns 7.60 | own-word held1 0.00 | bare typical 1.00 | agree 0.93 stable   -   | train1 L/A/B 0.01/0.00/0.07 | held1 L/A/B 0.00/0.00/0.07 | heard value   -   part   -   noun   -   (held1, adults)
+u   200 | words: consistency 0.70 value-words 1.80/15 nouns 7.80 | own-word held1 0.01 | bare typical 1.00 | agree 0.28 stable 0.13 | train1 L/A/B 0.45/0.90/0.06 | held1 L/A/B 0.16/0.90/0.07 | heard value 0.97 part 0.94 noun 1.00 (held1, adults)
+u   300 | words: consistency 0.95 value-words 13.40/15 nouns 7.40 | own-word held1 0.07 | bare typical 1.00 | agree 0.79 stable 0.39 | train1 L/A/B 0.91/0.99/0.07 | held1 L/A/B 0.17/0.98/0.07 | heard value 0.99 part 0.99 noun 1.00 (held1, adults)
+u   400 | words: consistency 0.99 value-words 15.00/15 nouns 7.60 | own-word held1 0.08 | bare typical 1.00 | agree 0.90 stable 0.88 | train1 L/A/B 0.95/1.00/0.07 | held1 L/A/B 0.16/1.00/0.10 | heard value 1.00 part 1.00 noun 1.00 (held1, adults)
+u   500 | words: consistency 0.99 value-words 15.00/15 nouns 8.00 | own-word held1 0.07 | bare typical 1.00 | agree 0.97 stable 0.94 | train1 L/A/B 0.98/1.00/0.08 | held1 L/A/B 0.17/0.98/0.09 | heard value 0.98 part 1.00 noun 1.00 (held1, adults)
+u   600 | words: consistency 0.99 value-words 15.00/15 nouns 8.00 | own-word held1 0.13 | bare typical 1.00 | agree 0.97 stable 0.98 | train1 L/A/B 0.98/1.00/0.07 | held1 L/A/B 0.18/1.00/0.04 | heard value 1.00 part 1.00 noun 1.00 (held1, adults)

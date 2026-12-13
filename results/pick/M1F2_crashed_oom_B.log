@@ -1,0 +1,56 @@
+M1F2 memory_small start Wed Dec  9 12:47:42 MST 2026
+=== results\pick\M1F2\memory_small_s0  (12:47:44)
+u   100 | words: consistency 0.20 value-words 0.00/15 nouns 7.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.94 stable   -   | train1 L/A/B 0.01/0.00/0.08 | held1 L/A/B 0.00/0.00/0.06 | heard value   -   part   -   noun   -   (held1, adults)
+u   200 | words: consistency 0.71 value-words 2.20/15 nouns 7.80 | own-word held1 0.00 | bare typical 1.00 | agree 0.28 stable 0.10 | train1 L/A/B 0.36/0.53/0.08 | held1 L/A/B 0.13/0.53/0.06 | heard value 0.79 part 0.62 noun 0.99 (held1, adults)
+u   300 | words: consistency 0.94 value-words 13.20/15 nouns 7.80 | own-word held1 0.05 | bare typical 1.00 | agree 0.75 stable 0.42 | train1 L/A/B 0.85/0.98/0.08 | held1 L/A/B 0.16/0.96/0.12 | heard value 0.99 part 0.98 noun 0.99 (held1, adults)
+u   400 | words: consistency 1.00 value-words 15.00/15 nouns 7.80 | own-word held1 0.05 | bare typical 1.00 | agree 0.95 stable 0.86 | train1 L/A/B 0.97/1.00/0.07 | held1 L/A/B 0.18/1.00/0.12 | heard value 1.00 part 1.00 noun 1.00 (held1, adults)
+u   500 | words: consistency 1.00 value-words 15.00/15 nouns 8.00 | own-word held1 0.05 | bare typical 1.00 | agree 0.99 stable 0.97 | train1 L/A/B 0.99/1.00/0.08 | held1 L/A/B 0.16/1.00/0.06 | heard value 1.00 part 1.00 noun 1.00 (held1, adults)
+u   600 | words: consistency 1.00 value-words 15.00/15 nouns 7.60 | own-word held1 0.07 | bare typical 1.00 | agree 0.96 stable 0.98 | train1 L/A/B 0.98/1.00/0.07 | held1 L/A/B 0.15/1.00/0.10 | heard value 1.00 part 1.00 noun 1.00 (held1, adults)
+u   700 | words: consistency 1.00 value-words 15.00/15 nouns 8.00 | own-word held1 0.09 | bare typical 1.00 | agree 1.00 stable 0.98 | train1 L/A/B 0.99/1.00/0.07 | held1 L/A/B 0.19/0.99/0.07 | heard value 1.00 part 1.00 noun 0.99 (held1, adults)
+u   800 | words: consistency 1.00 value-words 15.00/15 nouns 8.00 | own-word held1 0.09 | bare typical 1.00 | agree 0.98 stable 0.99 | train1 L/A/B 0.99/1.00/0.07 | held1 L/A/B 0.22/0.99/0.07 | heard value 1.00 part 0.99 noun 1.00 (held1, adults)
+u   900 | words: consistency 1.00 value-words 15.00/15 nouns 8.00 | own-word held1 0.09 | bare typical 1.00 | agree 0.98 stable 0.98 | train1 L/A/B 0.99/1.00/0.07 | held1 L/A/B 0.22/1.00/0.11 | heard value 1.00 part 1.00 noun 1.00 (held1, adults) | THINK train1 1.00 held1 0.75 (own 0.95) own-word 0.60
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\run.py", line 41, in <module>
+    run(out, cfg, a.device)
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\train.py", line 339, in run
+    tok[ix] = think_fn(agents[spk], ep, tree_of(spk, u), cfg.think, cfg.think_beta, cfg.think_k, idx=ix, top=cfg.think_top)[0]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\think.py", line 176, in think
+    lis_t = agent.listener(lis_in[:, None].expand(-1, kk, -1, -1).reshape(e * kk, *lis_in.shape[1:]), Ct.reshape(e * kk, L))[0]             .log_softmax(-1).view(e, kk, -1).gather(2, tidx[:, None, None].expand(-1, kk, 1)).squeeze(2)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\recall.py", line 153, in forward
+    return self.judge(lis_in, R, kf, sharp, mask, sym if self.raw else None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\recall.py", line 137, in judge
+    h = self.block(h, h, m)
+        ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\agents.py", line 110, in forward
+    x = x + self.att(self.n1(x), mem, mask)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\agents.py", line 98, in forward
+    att = q @ k.transpose(-1, -2) / math.sqrt(q.shape[-1])                       # [..., h, n, T]
+          ~~^~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 452.00 MiB. GPU 0 has a total capacity of 16.00 GiB of which 9.23 GiB is free. Process 1392 has 17179869184.00 GiB memory in use. Process 9704 has 17179869184.00 GiB memory in use. Process 10128 has 17179869184.00 GiB memory in use. Process 10932 has 17179869184.00 GiB memory in use. Process 10560 has 17179869184.00 GiB memory in use. Process 9300 has 17179869184.00 GiB memory in use. Process 9604 has 17179869184.00 GiB memory in use. Process 13132 has 17179869184.00 GiB memory in use. Process 11556 has 17179869184.00 GiB memory in use. Process 15076 has 17179869184.00 GiB memory in use. Process 16636 has 17179869184.00 GiB memory in use. Process 17448 has 17179869184.00 GiB memory in use. Process 19300 has 17179869184.00 GiB memory in use. Process 21512 has 17179869184.00 GiB memory in use. Process 20436 has 17179869184.00 GiB memory in use. Process 23060 has 17179869184.00 GiB memory in use. Process 21924 has 17179869184.00 GiB memory in use. Process 24108 has 17179869184.00 GiB memory in use. Process 24712 has 17179869184.00 GiB memory in use. Process 26884 has 17179869184.00 GiB memory in use. Process 28880 has 17179869184.00 GiB memory in use. Process 21536 has 17179869184.00 GiB memory in use. Process 22756 has 17179869184.00 GiB memory in use. Process 18880 has 17179869184.00 GiB memory in use. Including non-PyTorch memory, this process has 17179869184.00 GiB memory in use. Process 6672 has 17179869184.00 GiB memory in use. Process 7912 has 17179869184.00 GiB memory in use. Process 25232 has 17179869184.00 GiB memory in use. Process 18840 has 17179869184.00 GiB memory in use. 6.00 GiB allowed; Of the allocated memory 5.52 GiB is allocated by PyTorch, and 82.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

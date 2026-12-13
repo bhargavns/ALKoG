@@ -1,0 +1,235 @@
+09:41 ram_free_MB=20319 gpu=711MB py_MB=4 411 
+09:46 ram_free_MB=16893 gpu=2929MB py_MB=4 1840 4 1839 
+09:51 ram_free_MB=16237 gpu=2964MB py_MB=4 1842 4 1840 
+09:56 ram_free_MB=16506 gpu=2948MB py_MB=4 1843 4 1842 
+10:01 ram_free_MB=16248 gpu=4415MB py_MB=4 2071 4 1841 
+10:06 ram_free_MB=15992 gpu=5817MB py_MB=4 2072 4 2087 
+10:11 ram_free_MB=12903 gpu=15995MB py_MB=4 2072 4 4942 
+10:16 ram_free_MB=182 gpu=15523MB py_MB=4 2475 4 7182 4 5418 
+10:21 ram_free_MB=17052 gpu=3123MB py_MB=4 2052 
+10:26 ram_free_MB=15676 gpu=2420MB py_MB=4 1840 4 1838 
+10:31 ram_free_MB=15473 gpu=2386MB py_MB=4 1841 4 1839 
+10:36 ram_free_MB=16269 gpu=2694MB py_MB=4 1842 4 1840 
+10:41 ram_free_MB=14602 gpu=3021MB py_MB=4 1843 4 1842 4 929 
+10:46 ram_free_MB=15574 gpu=3124MB py_MB=4 1595 4 1842 4 927 
+10:51 ram_free_MB=15873 gpu=3086MB py_MB=4 931 4 1385 4 1401 
+10:56 ram_free_MB=14892 gpu=4537MB py_MB=4 932 4 1384 4 2070 
+11:01 ram_free_MB=14914 gpu=4594MB py_MB=4 899 4 1386 4 2072 
+11:06 ram_free_MB=15451 gpu=3244MB py_MB=4 841 4 1134 4 2074 
+11:11 ram_free_MB=17285 gpu=3069MB py_MB=4 841 4 1134 
+11:16 ram_free_MB=17903 gpu=4093MB py_MB=4 250 4 248 4 1840 
+11:21 ram_free_MB=17981 gpu=4070MB py_MB=4 250 4 248 4 1841 
+11:26 ram_free_MB=17969 gpu=4101MB py_MB=4 250 4 248 4 1842 
+11:31 ram_free_MB=17934 gpu=4079MB py_MB=4 250 4 248 4 1841 
+11:36 ram_free_MB=17193 gpu=4136MB py_MB=4 250 4 248 4 1841 
+11:41 ram_free_MB=13156 gpu=4540MB py_MB=4 249 4 247 4 1945 
+11:46 ram_free_MB=14878 gpu=3944MB py_MB=4 249 4 248 4 1506 5 985 
+11:51 ram_free_MB=16250 gpu=3825MB py_MB=4 249 4 249 4 1506 
+11:56 ram_free_MB=16263 gpu=3574MB py_MB=4 248 4 248 4 1506 
+12:01 ram_free_MB=16254 gpu=3818MB py_MB=4 248 4 249 4 1506 
+12:06 ram_free_MB=16170 gpu=3777MB py_MB=4 249 4 249 4 1506 
+12:11 ram_free_MB=12511 gpu=8106MB py_MB=4 249 4 248 4 1118 
+12:16 ram_free_MB=16737 gpu=4119MB py_MB=4 249 4 1118 
+12:21 ram_free_MB=17029 gpu=3099MB py_MB=4 373 4 1119 
+12:26 ram_free_MB=15804 gpu=4516MB py_MB=4 1119 5 1832 
+12:31 ram_free_MB=14529 gpu=3972MB py_MB=4 434 5 1841 5 1839 
+12:36 ram_free_MB=14473 gpu=3797MB py_MB=4 434 5 1842 5 1840 
+12:41 ram_free_MB=15412 gpu=3606MB py_MB=5 1842 5 1840 
+12:46 ram_free_MB=15050 gpu=3254MB py_MB=5 2087 5 2087 
+12:51 ram_free_MB=15091 gpu=2487MB py_MB=5 2087 5 2088 
+12:56 ram_free_MB=15215 gpu=2693MB py_MB=5 2087 5 2088 
+13:01 ram_free_MB=15196 gpu=2474MB py_MB=5 2087 5 2087 
+13:06 ram_free_MB=10106 gpu=2401MB py_MB=5 2088 5 2089 
+13:11 ram_free_MB=9477 gpu=4508MB py_MB=5 2087 5 2088 
+13:16 ram_free_MB=9971 gpu=5397MB py_MB=5 2087 5 2088 
+13:21 ram_free_MB=10822 gpu=4206MB py_MB=5 1501 5 1498 
+13:26 ram_free_MB=12286 gpu=6259MB py_MB=5 692 5 682 
+13:31 ram_free_MB=12040 gpu=5375MB py_MB=5 635 4 680 
+13:36 ram_free_MB=13585 gpu=5112MB py_MB=5 374 4 448 
+13:42 ram_free_MB=14694 gpu=5555MB py_MB=4 322 4 312 
+13:47 ram_free_MB=15047 gpu=5377MB py_MB=4 316 4 278 
+13:52 ram_free_MB=17864 gpu=3133MB py_MB=4 316 4 278 
+13:57 ram_free_MB=14513 gpu=3810MB py_MB=5 1841 5 1840 
+14:02 ram_free_MB=14595 gpu=3808MB py_MB=5 1841 5 1841 
+14:07 ram_free_MB=14040 gpu=3294MB py_MB=5 2087 5 2085 
+14:12 ram_free_MB=13664 gpu=2636MB py_MB=5 2087 5 2087 5 514 
+14:17 ram_free_MB=13422 gpu=2768MB py_MB=5 2087 5 2088 5 789 
+14:22 ram_free_MB=13532 gpu=2690MB py_MB=5 2087 5 2089 5 933 
+14:27 ram_free_MB=14272 gpu=1791MB py_MB=5 2088 5 2087 
+14:32 ram_free_MB=15979 gpu=2662MB py_MB=5 2088 
+14:37 ram_free_MB=14513 gpu=3531MB py_MB=5 1840 5 1839 
+14:42 ram_free_MB=14518 gpu=3515MB py_MB=5 1841 5 1840 
+14:47 ram_free_MB=14057 gpu=2395MB py_MB=5 2087 5 2086 
+14:52 ram_free_MB=13935 gpu=2264MB py_MB=5 2088 5 2088 
+14:57 ram_free_MB=13952 gpu=3324MB py_MB=5 2088 5 2087 
+15:02 ram_free_MB=13901 gpu=3578MB py_MB=5 2088 5 2090 
+15:07 ram_free_MB=13786 gpu=3460MB py_MB=5 2088 5 2087 
+15:12 ram_free_MB=13247 gpu=3436MB py_MB=5 2088 5 2088 
+15:17 ram_free_MB=12488 gpu=2072MB py_MB=5 2088 5 2088 
+15:22 ram_free_MB=12813 gpu=2276MB py_MB=5 2088 5 2089 
+15:27 ram_free_MB=10628 gpu=4920MB py_MB=5 2088 5 2088 
+15:32 ram_free_MB=12303 gpu=3266MB py_MB=5 2088 5 2087 
+15:37 ram_free_MB=12299 gpu=4078MB py_MB=5 2088 5 2089 
+15:42 ram_free_MB=12718 gpu=2516MB py_MB=5 2088 5 2087 
+15:47 ram_free_MB=12685 gpu=3670MB py_MB=5 2088 5 2088 
+15:52 ram_free_MB=12691 gpu=2894MB py_MB=5 2088 5 2088 
+15:57 ram_free_MB=12759 gpu=3360MB py_MB=5 2088 5 2089 
+16:02 ram_free_MB=14639 gpu=2691MB py_MB=5 2089 
+16:07 ram_free_MB=14677 gpu=1747MB py_MB=5 2089 
+16:12 ram_free_MB=14693 gpu=1827MB py_MB=5 2088 
+16:17 ram_free_MB=14674 gpu=1775MB py_MB=5 2090 
+16:22 ram_free_MB=14704 gpu=2377MB py_MB=5 1839 
+16:27 ram_free_MB=14550 gpu=2407MB py_MB=5 2069 
+16:32 ram_free_MB=14889 gpu=1849MB py_MB=5 2086 
+16:37 ram_free_MB=14903 gpu=1867MB py_MB=5 2088 
+16:42 ram_free_MB=14820 gpu=2014MB py_MB=5 2087 
+16:47 ram_free_MB=14872 gpu=3052MB py_MB=5 2088 
+16:52 ram_free_MB=15086 gpu=1818MB py_MB=5 2088 
+16:57 ram_free_MB=17125 gpu=1261MB py_MB=0 
+17:02 ram_free_MB=17108 gpu=1261MB py_MB=0 
+17:07 ram_free_MB=17102 gpu=1261MB py_MB=0 
+17:12 ram_free_MB=17148 gpu=1261MB py_MB=0 
+17:17 ram_free_MB=17142 gpu=1261MB py_MB=0 
+17:22 ram_free_MB=17139 gpu=1261MB py_MB=0 
+17:27 ram_free_MB=17135 gpu=1261MB py_MB=0 
+17:32 ram_free_MB=17125 gpu=1261MB py_MB=0 
+17:37 ram_free_MB=17139 gpu=1261MB py_MB=0 
+17:42 ram_free_MB=16961 gpu=1264MB py_MB=0 
+17:47 ram_free_MB=16964 gpu=1277MB py_MB=0 
+17:52 ram_free_MB=17026 gpu=1255MB py_MB=0 
+17:57 ram_free_MB=16961 gpu=1262MB py_MB=0 
+18:02 ram_free_MB=16735 gpu=1268MB py_MB=0 
+18:07 ram_free_MB=12976 gpu=3703MB py_MB=5 1402 
+18:12 ram_free_MB=11272 gpu=2373MB py_MB=5 878 
+18:17 ram_free_MB=7323 gpu=6709MB py_MB=5 1708 5 1795 5 1778 
+18:22 ram_free_MB=9166 gpu=6591MB py_MB=5 1799 5 1786 
+18:27 ram_free_MB=9177 gpu=6594MB py_MB=5 1799 5 1787 
+18:32 ram_free_MB=9261 gpu=6596MB py_MB=5 1799 5 1787 
+18:37 ram_free_MB=9166 gpu=5758MB py_MB=5 2044 5 1793 
+18:42 ram_free_MB=10271 gpu=5232MB py_MB=5 2044 5 1795 
+18:47 ram_free_MB=12306 gpu=4527MB py_MB=5 1330 5 1247 
+18:52 ram_free_MB=12028 gpu=5874MB py_MB=5 830 5 606 
+18:57 ram_free_MB=12096 gpu=5311MB py_MB=5 822 5 581 
+19:02 ram_free_MB=12263 gpu=5577MB py_MB=4 794 4 563 
+19:07 ram_free_MB=12521 gpu=5364MB py_MB=5 434 5 491 
+19:12 ram_free_MB=12487 gpu=5298MB py_MB=5 390 5 486 
+19:17 ram_free_MB=12777 gpu=5520MB py_MB=5 367 5 465 
+19:22 ram_free_MB=16460 gpu=4221MB py_MB=5 483 5 465 
+19:27 ram_free_MB=15899 gpu=4050MB py_MB=5 484 5 466 5 477 
+19:32 ram_free_MB=16357 gpu=3012MB py_MB=5 485 5 465 
+19:37 ram_free_MB=15482 gpu=4072MB py_MB=5 389 5 385 
+19:42 ram_free_MB=15348 gpu=3450MB py_MB=5 387 5 380 
+19:47 ram_free_MB=15329 gpu=3166MB py_MB=5 387 5 380 
+19:52 ram_free_MB=13722 gpu=3935MB py_MB=5 388 5 380 5 2026 
+19:57 ram_free_MB=13534 gpu=3298MB py_MB=5 387 5 380 5 1634 
+20:02 ram_free_MB=13420 gpu=3359MB py_MB=5 387 5 380 5 1736 
+20:07 ram_free_MB=13296 gpu=4046MB py_MB=5 387 5 380 5 1963 
+20:12 ram_free_MB=13439 gpu=3898MB py_MB=5 388 5 381 5 1949 
+20:17 ram_free_MB=12513 gpu=3934MB py_MB=5 388 5 381 5 1604 5 1945 
+20:22 ram_free_MB=13993 gpu=4109MB py_MB=5 388 5 381 5 1806 
+20:27 ram_free_MB=14414 gpu=2679MB py_MB=5 388 5 380 5 1723 
+20:32 ram_free_MB=14135 gpu=3189MB py_MB=5 387 5 380 5 2024 
+20:37 ram_free_MB=14063 gpu=3837MB py_MB=5 388 5 382 5 1970 
+20:42 ram_free_MB=14848 gpu=2235MB py_MB=5 389 5 1604 
+20:47 ram_free_MB=14579 gpu=3059MB py_MB=5 388 5 1915 
+20:52 ram_free_MB=14575 gpu=2855MB py_MB=5 387 5 1878 
+20:57 ram_free_MB=14476 gpu=2825MB py_MB=5 388 5 1943 
+21:02 ram_free_MB=14340 gpu=2840MB py_MB=5 388 5 2042 
+21:07 ram_free_MB=14465 gpu=2526MB py_MB=5 388 5 1839 
+21:12 ram_free_MB=16052 gpu=2272MB py_MB=5 389 
+21:17 ram_free_MB=16166 gpu=3634MB py_MB=5 388 
+21:22 ram_free_MB=16172 gpu=2698MB py_MB=5 388 
+21:27 ram_free_MB=16152 gpu=3232MB py_MB=5 389 
+21:32 ram_free_MB=16245 gpu=2144MB py_MB=5 389 
+21:37 ram_free_MB=16916 gpu=1563MB py_MB=0 
+21:43 ram_free_MB=13650 gpu=4368MB py_MB=5 1794 5 1797 
+21:48 ram_free_MB=13515 gpu=4376MB py_MB=5 1794 5 1798 
+21:53 ram_free_MB=13503 gpu=4378MB py_MB=5 1794 5 1798 
+21:58 ram_free_MB=13022 gpu=6472MB py_MB=5 2041 5 2045 
+22:03 ram_free_MB=13014 gpu=6334MB py_MB=5 2040 5 2044 
+22:08 ram_free_MB=12938 gpu=10264MB py_MB=5 2040 5 2045 
+22:13 ram_free_MB=13039 gpu=10629MB py_MB=5 2040 5 2045 
+22:18 ram_free_MB=13041 gpu=9851MB py_MB=5 2040 5 2046 
+22:23 ram_free_MB=16864 gpu=1544MB py_MB=0 
+22:28 ram_free_MB=15045 gpu=2706MB py_MB=5 1790 
+22:33 ram_free_MB=13495 gpu=4398MB py_MB=5 1794 5 1793 
+22:38 ram_free_MB=13551 gpu=4398MB py_MB=5 1795 5 1794 
+22:43 ram_free_MB=13569 gpu=4426MB py_MB=5 2040 5 1794 
+22:48 ram_free_MB=13284 gpu=9675MB py_MB=5 2041 5 2040 
+22:53 ram_free_MB=13294 gpu=9992MB py_MB=5 2040 5 2040 
+22:58 ram_free_MB=13330 gpu=9260MB py_MB=5 2041 5 2040 
+23:03 ram_free_MB=13287 gpu=6750MB py_MB=5 2041 5 2040 
+23:08 ram_free_MB=13136 gpu=10462MB py_MB=5 2041 5 2040 
+23:13 ram_free_MB=13285 gpu=10496MB py_MB=5 2040 5 2041 
+23:18 ram_free_MB=13349 gpu=11154MB py_MB=5 2040 5 2040 
+23:23 ram_free_MB=13347 gpu=6186MB py_MB=5 2040 5 2041 
+23:28 ram_free_MB=13415 gpu=9816MB py_MB=5 2040 5 2040 
+23:33 ram_free_MB=13376 gpu=9696MB py_MB=5 2041 5 2040 
+23:38 ram_free_MB=12864 gpu=10230MB py_MB=5 2041 5 2040 
+23:43 ram_free_MB=13000 gpu=11384MB py_MB=5 2041 5 2041 
+23:48 ram_free_MB=13421 gpu=7734MB py_MB=5 2041 5 2041 
+23:53 ram_free_MB=13397 gpu=6802MB py_MB=5 2041 5 2041 
+23:58 ram_free_MB=13456 gpu=7792MB py_MB=5 2041 5 2041 
+00:03 ram_free_MB=13361 gpu=12082MB py_MB=5 2041 5 2041 
+00:08 ram_free_MB=13321 gpu=10046MB py_MB=5 2041 5 2041 
+00:13 ram_free_MB=13298 gpu=9580MB py_MB=5 2041 5 2042 
+00:18 ram_free_MB=13096 gpu=10300MB py_MB=5 2041 5 2042 
+00:23 ram_free_MB=13222 gpu=10579MB py_MB=5 1750 5 1907 
+00:28 ram_free_MB=9117 gpu=10175MB py_MB=5 1537 5 1224 
+00:33 ram_free_MB=9342 gpu=11744MB py_MB=5 1518 5 1174 
+00:38 ram_free_MB=9673 gpu=11123MB py_MB=5 1388 5 998 
+00:43 ram_free_MB=9970 gpu=11952MB py_MB=5 1083 5 880 
+00:48 ram_free_MB=10182 gpu=12528MB py_MB=5 1060 5 863 
+00:53 ram_free_MB=10238 gpu=12632MB py_MB=5 1042 5 851 
+00:58 ram_free_MB=13194 gpu=10560MB py_MB=4 445 4 508 
+01:03 ram_free_MB=14677 gpu=12012MB py_MB=4 252 4 259 
+01:08 ram_free_MB=16331 gpu=8382MB py_MB=4 256 4 259 
+01:13 ram_free_MB=16524 gpu=10233MB py_MB=4 256 4 258 
+01:18 ram_free_MB=15688 gpu=10367MB py_MB=4 256 4 258 
+01:23 ram_free_MB=13982 gpu=9718MB py_MB=4 251 4 256 
+01:28 ram_free_MB=14341 gpu=10390MB py_MB=4 251 4 256 
+01:33 ram_free_MB=14322 gpu=11161MB py_MB=4 249 4 255 
+01:38 ram_free_MB=14207 gpu=10225MB py_MB=4 249 4 253 
+01:43 ram_free_MB=14617 gpu=5483MB py_MB=4 250 4 255 
+01:48 ram_free_MB=14644 gpu=9795MB py_MB=4 252 4 257 
+01:53 ram_free_MB=13902 gpu=9448MB py_MB=4 251 4 257 
+01:58 ram_free_MB=14784 gpu=10292MB py_MB=4 236 4 239 
+02:03 ram_free_MB=15153 gpu=9588MB py_MB=4 362 4 234 
+02:08 ram_free_MB=14905 gpu=10209MB py_MB=4 362 4 234 
+02:13 ram_free_MB=15054 gpu=10412MB py_MB=4 362 4 234 
+02:18 ram_free_MB=15310 gpu=10352MB py_MB=4 362 4 234 
+02:23 ram_free_MB=15467 gpu=7063MB py_MB=4 362 4 237 
+02:28 ram_free_MB=15474 gpu=4185MB py_MB=4 362 4 236 
+02:33 ram_free_MB=15424 gpu=10483MB py_MB=4 363 4 236 
+02:38 ram_free_MB=15263 gpu=9815MB py_MB=4 363 4 361 
+02:43 ram_free_MB=15366 gpu=7587MB py_MB=4 363 4 362 
+02:48 ram_free_MB=15303 gpu=10291MB py_MB=4 363 4 362 
+02:53 ram_free_MB=15323 gpu=8699MB py_MB=4 363 4 362 
+02:58 ram_free_MB=15355 gpu=7945MB py_MB=4 363 4 362 
+03:03 ram_free_MB=15237 gpu=10337MB py_MB=4 365 4 363 
+03:08 ram_free_MB=15265 gpu=7297MB py_MB=4 364 4 362 
+03:13 ram_free_MB=15421 gpu=6309MB py_MB=4 363 4 362 
+03:18 ram_free_MB=15352 gpu=4757MB py_MB=4 364 4 362 
+03:23 ram_free_MB=15388 gpu=10447MB py_MB=4 364 4 362 
+03:28 ram_free_MB=15350 gpu=10469MB py_MB=4 365 4 362 
+03:33 ram_free_MB=15285 gpu=9823MB py_MB=4 365 4 362 
+03:38 ram_free_MB=15194 gpu=6997MB py_MB=4 365 4 363 
+03:43 ram_free_MB=15325 gpu=10525MB py_MB=4 364 4 363 
+03:48 ram_free_MB=15277 gpu=12779MB py_MB=4 364 4 363 
+03:53 ram_free_MB=15226 gpu=10183MB py_MB=4 365 4 363 
+03:58 ram_free_MB=15305 gpu=7163MB py_MB=4 365 4 363 
+04:03 ram_free_MB=15328 gpu=10205MB py_MB=4 364 4 363 
+04:08 ram_free_MB=15092 gpu=7063MB py_MB=4 364 4 363 
+04:13 ram_free_MB=15323 gpu=7049MB py_MB=4 364 4 363 
+04:18 ram_free_MB=15267 gpu=11461MB py_MB=4 364 4 363 
+04:23 ram_free_MB=15302 gpu=7733MB py_MB=4 364 4 363 
+04:28 ram_free_MB=15243 gpu=11469MB py_MB=4 365 4 363 
+04:33 ram_free_MB=15225 gpu=7669MB py_MB=4 364 4 363 
+04:38 ram_free_MB=15105 gpu=6843MB py_MB=4 364 4 363 
+04:43 ram_free_MB=15283 gpu=6179MB py_MB=4 364 4 364 
+04:48 ram_free_MB=15224 gpu=10683MB py_MB=4 364 4 364 
+04:53 ram_free_MB=15269 gpu=10471MB py_MB=4 364 4 363 
+04:58 ram_free_MB=15243 gpu=8963MB py_MB=4 365 4 363 
+05:03 ram_free_MB=15210 gpu=7088MB py_MB=4 365 4 363 
+05:08 ram_free_MB=15020 gpu=9430MB py_MB=4 365 4 363 
+05:13 ram_free_MB=15183 gpu=12296MB py_MB=4 365 4 363 

@@ -1,0 +1,159 @@
+results/pick/E2_v2/compose_s1 | candidates per agent: {'phrases': 3118, 'phrases_open': 3716}
+results/pick/E2_v2/compose_s1 | train1   right: greedy 0.99  adults 1.00  phrases 0.94  phrases_open 0.93  sampled 1.00  sampled256 1.00  prior0.03 1.00  prior0.1 1.00  prior0.3 1.00  prior1.0 1.00 | = adults': greedy 0.99  phrases 0.73  sampled 0.98  prior0.1 0.99  prior0.3 0.99 | changed: phrases 0.28 open 0.34 | own-minus-others: 0.06 / 0.07
+      {'target': [0, 0, 3, 0, 0], 'adults': (0, 10, 13), 'greedy': (0, 10, 13), 'phrases': (8,), 'phrases_open': (8,), 'prior03': (0, 10, 13)}
+      {'target': [0, 1, 3, 0, 0], 'adults': (0, 10, 14), 'greedy': (0, 10, 14), 'phrases': (0, 10, 14), 'phrases_open': (0, 14, 14), 'prior03': (0, 10, 14)}
+      {'target': [0, 3, 3, 0, 0], 'adults': (0, 10, 16), 'greedy': (0, 10, 16), 'phrases': (7,), 'phrases_open': (7,), 'prior03': (0, 10, 16)}
+      {'target': [0, 4, 0, 0, 0], 'adults': (0, 11, 13), 'greedy': (0, 11, 13), 'phrases': (0, 11, 13), 'phrases_open': (0, 11, 13), 'prior03': (0, 11, 13)}
+      {'target': [0, 4, 1, 0, 0], 'adults': (0, 11, 14), 'greedy': (0, 11, 14), 'phrases': (0, 12, 14), 'phrases_open': (0, 14), 'prior03': (0, 11, 14)}
+      {'target': [0, 4, 3, 1, 0], 'adults': (0, 12, 14), 'greedy': (0, 12, 14), 'phrases': (7, 12, 14), 'phrases_open': (7, 12, 14), 'prior03': (0, 12, 14)}
+      {'target': [0, 4, 3, 2, 0], 'adults': (0, 12, 15), 'greedy': (0, 12, 15), 'phrases': (0, 12, 15), 'phrases_open': (0, 12, 15), 'prior03': (0, 12, 15)}
+      {'target': [0, 4, 3, 3, 0], 'adults': (0, 12, 16), 'greedy': (0, 12, 16), 'phrases': (0, 12, 16, 16), 'phrases_open': (0, 12, 16, 16), 'prior03': (0, 12, 16)}
+results/pick/E2_v2/compose_s1 | held1    right: greedy 0.56  adults 0.94  phrases 0.81  phrases_open 0.81  sampled 0.80  sampled256 0.83  prior0.03 0.87  prior0.1 0.84  prior0.3 0.80  prior1.0 0.75 | = adults': greedy 0.33  phrases 0.43  sampled 0.55  prior0.1 0.54  prior0.3 0.51 | changed: phrases 0.86 open 0.88 | own-minus-others: 0.19 / 0.19
+      {'target': [0, 2, 3, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 10, 13), 'phrases': (0, 10, 15, 12), 'phrases_open': (0, 10, 15, 12), 'prior03': (0, 10, 16, 12)}
+      {'target': [0, 4, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 11, 13), 'phrases': (8, 11, 17, 11, 15), 'phrases_open': (8, 11, 17, 11, 15), 'prior03': (6, 12, 13)}
+      {'target': [1, 2, 3, 1, 0], 'adults': (1, 11, 16), 'greedy': (1, 11, 16), 'phrases': (1, 11, 16), 'phrases_open': (1, 11, 16), 'prior03': (1, 11, 16)}
+      {'target': [2, 0, 2, 4, 0], 'adults': (2, 12, 17), 'greedy': (2, 11, 17), 'phrases': (2, 12, 17), 'phrases_open': (2, 12, 17), 'prior03': (2, 11, 17)}
+      {'target': [2, 4, 2, 2, 0], 'adults': (2, 10, 17), 'greedy': (2, 10, 17), 'phrases': (2, 10, 17), 'phrases_open': (2, 10, 17), 'prior03': (2, 10, 17)}
+      {'target': [3, 3, 0, 2, 0], 'adults': (3, 12, 15), 'greedy': (3, 11, 14), 'phrases': (7, 12, 15), 'phrases_open': (7, 12, 15), 'prior03': (3, 11, 14)}
+      {'target': [4, 1, 0, 3, 0], 'adults': (4, 11, 13), 'greedy': (4, 11, 13), 'phrases': (4, 11, 13), 'phrases_open': (4, 11, 13), 'prior03': (4, 11, 13)}
+      {'target': [5, 2, 1, 4, 0], 'adults': (5, 11, 14), 'greedy': (5, 5, 10, 11, 14), 'phrases': (5, 11, 14), 'phrases_open': (5, 14), 'prior03': (5, 11, 14)}
+results/pick/E2_v2/compose_s1 | train2   right: greedy 0.98  adults 1.00  phrases 0.77  phrases_open 0.77  sampled 0.99  sampled256 0.99  prior0.03 0.99  prior0.1 0.99  prior0.3 0.99  prior1.0 0.99 | = adults': greedy 0.92  phrases 0.28  sampled 0.83  prior0.1 0.95  prior0.3 0.95 | changed: phrases 0.74 open 0.77 | own-minus-others: 0.22 / 0.23
+      {'target': [0, 0, 0, 0, 0], 'adults': (0, 10, 13, 11, 13), 'greedy': (0, 10, 13, 13), 'phrases': (0, 10, 13, 13), 'phrases_open': (0, 10, 13, 13), 'prior03': (0, 10, 13, 13)}
+      {'target': [0, 0, 3, 1, 0], 'adults': (0, 10, 13, 12, 14), 'greedy': (0, 10, 13, 12, 14), 'phrases': (2, 12, 16, 14), 'phrases_open': (0, 14, 14), 'prior03': (0, 10, 13, 12, 14)}
+      {'target': [0, 0, 3, 4, 0], 'adults': (0, 10, 13, 12, 17), 'greedy': (0, 10, 13, 12, 17), 'phrases': (2, 11, 16, 12, 17), 'phrases_open': (2, 11, 16, 12, 17), 'prior03': (0, 10, 13, 12, 17)}
+      {'target': [0, 1, 0, 0, 0], 'adults': (0, 10, 14, 11, 13), 'greedy': (0, 10, 14, 13, 13), 'phrases': (2, 11, 13), 'phrases_open': (2, 11, 13), 'prior03': (0, 10, 14, 11, 13)}
+      {'target': [0, 1, 3, 1, 0], 'adults': (0, 10, 14, 12, 14), 'greedy': (0, 10, 14, 12, 14), 'phrases': (3, 12, 14, 14, 14), 'phrases_open': (0, 14, 14, 14), 'prior03': (0, 10, 14, 12, 14)}
+      {'target': [0, 1, 3, 2, 0], 'adults': (0, 10, 14, 12, 15), 'greedy': (0, 10, 14, 12, 15), 'phrases': (0, 10, 14, 12, 15), 'phrases_open': (7, 14, 12, 15), 'prior03': (0, 10, 14, 12, 15)}
+      {'target': [0, 3, 0, 0, 0], 'adults': (0, 10, 16, 11, 13), 'greedy': (0, 10, 16, 11, 13), 'phrases': (0, 10, 13), 'phrases_open': (0, 10, 13), 'prior03': (0, 10, 16, 11, 13)}
+      {'target': [0, 3, 1, 0, 0], 'adults': (0, 10, 16, 11, 14), 'greedy': (0, 10, 14, 11, 16), 'phrases': (0, 12, 14), 'phrases_open': (0, 12, 14), 'prior03': (0, 10, 14, 11, 16)}
+results/pick/E2_v2/compose_s1 | held2    right: greedy 0.69  adults 0.95  phrases 0.76  phrases_open 0.76  sampled 0.87  sampled256 0.88  prior0.03 0.89  prior0.1 0.87  prior0.3 0.85  prior1.0 0.81 | = adults': greedy 0.19  phrases 0.24  sampled 0.25  prior0.1 0.26  prior0.3 0.24 | changed: phrases 0.96 open 0.96 | own-minus-others: 0.24 / 0.24
+      {'target': [0, 0, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 11, 13, 12, 13), 'phrases': (2, 12, 14), 'phrases_open': (2, 12, 14), 'prior03': (6, 11, 13, 12, 13)}
+      {'target': [0, 0, 3, 2, 0], 'adults': (0, 10, 13, 12, 15), 'greedy': (0, 10, 13, 12, 15), 'phrases': (2, 12, 14), 'phrases_open': (2, 12, 14), 'prior03': (0, 10, 13, 12, 15)}
+      {'target': [0, 0, 4, 0, 0], 'adults': (0, 10, 13, 11, 17), 'greedy': (0, 10, 13, 11, 17), 'phrases': (2, 12, 17, 12, 13), 'phrases_open': (2, 12, 17, 12, 13), 'prior03': (0, 10, 13, 11, 17)}
+      {'target': [0, 1, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 11, 14, 12, 13), 'phrases': (7, 11, 15, 12, 13), 'phrases_open': (7, 11, 15, 12, 13), 'prior03': (0, 11, 14, 12, 15)}
+      {'target': [0, 1, 3, 4, 0], 'adults': (0, 10, 14, 12, 17), 'greedy': (0, 10, 14, 12, 17), 'phrases': (0, 10, 14, 12, 17), 'phrases_open': (0, 14, 14, 12, 17), 'prior03': (0, 10, 14, 12, 17)}
+      {'target': [0, 2, 0, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 10, 13, 11, 13), 'phrases': (5, 12, 13), 'phrases_open': (5, 12, 13), 'prior03': (2, 11, 13)}
+      {'target': [0, 2, 1, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 11, 14), 'phrases': (8,), 'phrases_open': (8,), 'prior03': (0, 11, 14)}
+      {'target': [0, 2, 2, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 11, 13, 12, 13), 'phrases': (5, 12, 13, 13), 'phrases_open': (5, 12, 13, 13), 'prior03': (0, 11, 15, 12, 13)}
+results/pick/E2_v2/compose_s2 | candidates per agent: {'phrases': 3443, 'phrases_open': 3936}
+results/pick/E2_v2/compose_s2 | train1   right: greedy 1.00  adults 1.00  phrases 0.95  phrases_open 0.95  sampled 1.00  sampled256 0.99  prior0.03 1.00  prior0.1 1.00  prior0.3 1.00  prior1.0 1.00 | = adults': greedy 0.98  phrases 0.74  sampled 0.97  prior0.1 0.98  prior0.3 0.98 | changed: phrases 0.27 open 0.33 | own-minus-others: 0.05 / 0.05
+      {'target': [0, 0, 3, 0, 0], 'adults': (0, 10, 13), 'greedy': (0, 10, 13), 'phrases': (0, 10, 13), 'phrases_open': (0, 10, 13), 'prior03': (0, 10, 13)}
+      {'target': [0, 1, 3, 0, 0], 'adults': (0, 10, 14), 'greedy': (0, 10, 14), 'phrases': (9, 12, 13), 'phrases_open': (9, 12, 13), 'prior03': (0, 10, 14)}
+      {'target': [0, 3, 3, 0, 0], 'adults': (0, 10, 16), 'greedy': (0, 10, 16), 'phrases': (0, 10, 16), 'phrases_open': (7, 16), 'prior03': (0, 10, 16)}
+      {'target': [0, 4, 0, 0, 0], 'adults': (0, 11, 13), 'greedy': (0, 11, 13), 'phrases': (0, 11, 13), 'phrases_open': (0, 11, 13), 'prior03': (0, 11, 13)}
+      {'target': [0, 4, 1, 0, 0], 'adults': (0, 11, 14), 'greedy': (0, 11, 14), 'phrases': (0, 11, 14), 'phrases_open': (0, 11, 14), 'prior03': (0, 11, 14)}
+      {'target': [0, 4, 3, 1, 0], 'adults': (0, 12, 14), 'greedy': (0, 12, 14), 'phrases': (7, 12, 14), 'phrases_open': (7, 12, 14), 'prior03': (0, 12, 14)}
+      {'target': [0, 4, 3, 2, 0], 'adults': (0, 12, 15), 'greedy': (0, 12, 15), 'phrases': (0, 12, 15), 'phrases_open': (0, 12, 15), 'prior03': (0, 12, 15)}
+      {'target': [0, 4, 3, 3, 0], 'adults': (0, 12, 16), 'greedy': (0, 12, 16), 'phrases': (0, 12, 16), 'phrases_open': (0, 12, 16), 'prior03': (0, 12, 16)}
+results/pick/E2_v2/compose_s2 | held1    right: greedy 0.61  adults 0.99  phrases 0.88  phrases_open 0.88  sampled 0.82  sampled256 0.85  prior0.03 0.93  prior0.1 0.90  prior0.3 0.85  prior1.0 0.78 | = adults': greedy 0.33  phrases 0.48  sampled 0.55  prior0.1 0.56  prior0.3 0.53 | changed: phrases 0.83 open 0.85 | own-minus-others: 0.12 / 0.12
+      {'target': [0, 2, 3, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 12, 16), 'phrases': (0, 10, 15, 13, 12), 'phrases_open': (0, 10, 15, 13, 12), 'prior03': (0, 10, 14, 12, 15)}
+      {'target': [0, 4, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 11, 15), 'phrases': (0, 11, 15, 15), 'phrases_open': (0, 11, 15, 15), 'prior03': (0, 11, 15)}
+      {'target': [1, 2, 3, 1, 0], 'adults': (1, 11, 16), 'greedy': (1, 11, 16), 'phrases': (1, 11, 16), 'phrases_open': (1, 16), 'prior03': (1, 11, 16)}
+      {'target': [2, 0, 2, 4, 0], 'adults': (2, 12, 17), 'greedy': (2, 12, 17), 'phrases': (1, 12, 17), 'phrases_open': (1, 12, 17), 'prior03': (2, 12, 17)}
+      {'target': [2, 4, 2, 2, 0], 'adults': (2, 10, 17), 'greedy': (2, 11, 17), 'phrases': (5, 11, 15, 17), 'phrases_open': (5, 11, 15, 17), 'prior03': (2, 10, 17, 11, 15)}
+      {'target': [3, 3, 0, 2, 0], 'adults': (3, 12, 15), 'greedy': (3, 10, 15, 11, 13), 'phrases': (3, 10, 16, 12, 15), 'phrases_open': (2, 16, 12, 15), 'prior03': (3, 10, 15, 11, 13)}
+      {'target': [4, 1, 0, 3, 0], 'adults': (4, 11, 13), 'greedy': (4, 10, 13, 12, 13), 'phrases': (4, 11, 13), 'phrases_open': (4, 11, 13), 'prior03': (4, 10, 13, 11, 13)}
+      {'target': [5, 2, 1, 4, 0], 'adults': (5, 11, 14), 'greedy': (5, 11, 14), 'phrases': (5, 11, 14), 'phrases_open': (5, 11, 14), 'prior03': (5, 11, 14)}
+results/pick/E2_v2/compose_s2 | train2   right: greedy 0.99  adults 1.00  phrases 0.79  phrases_open 0.79  sampled 0.99  sampled256 0.99  prior0.03 0.99  prior0.1 1.00  prior0.3 0.99  prior1.0 0.99 | = adults': greedy 0.94  phrases 0.28  sampled 0.84  prior0.1 0.96  prior0.3 0.96 | changed: phrases 0.73 open 0.76 | own-minus-others: 0.21 / 0.21
+      {'target': [0, 0, 0, 0, 0], 'adults': (0, 10, 13, 11, 13), 'greedy': (0, 10, 13, 11, 13), 'phrases': (8,), 'phrases_open': (8,), 'prior03': (0, 10, 13, 11, 13)}
+      {'target': [0, 0, 3, 1, 0], 'adults': (0, 10, 13, 12, 14), 'greedy': (0, 10, 13, 12, 14), 'phrases': (2, 11, 16, 12, 14), 'phrases_open': (2, 11, 16, 12, 14), 'prior03': (0, 10, 13, 12, 14)}
+      {'target': [0, 0, 3, 4, 0], 'adults': (0, 10, 13, 12, 17), 'greedy': (0, 10, 13, 12, 17), 'phrases': (0, 10, 17, 13, 12), 'phrases_open': (0, 10, 17, 13, 12), 'prior03': (0, 10, 13, 12, 17)}
+      {'target': [0, 1, 0, 0, 0], 'adults': (0, 10, 14, 11, 13), 'greedy': (0, 10, 14, 11, 13), 'phrases': (8, 10, 13, 13), 'phrases_open': (8, 10, 13, 13), 'prior03': (0, 10, 14, 11, 13)}
+      {'target': [0, 1, 3, 1, 0], 'adults': (0, 10, 14, 12, 14), 'greedy': (0, 10, 14, 12, 14), 'phrases': (9, 16, 12, 14), 'phrases_open': (9, 16, 12, 14), 'prior03': (0, 10, 14, 12, 14)}
+      {'target': [0, 1, 3, 2, 0], 'adults': (0, 10, 14, 12, 15), 'greedy': (0, 10, 14, 12, 15), 'phrases': (7, 10, 14, 12, 15), 'phrases_open': (7, 10, 14, 12, 15), 'prior03': (0, 10, 14, 12, 15)}
+      {'target': [0, 3, 0, 0, 0], 'adults': (0, 10, 16, 11, 13), 'greedy': (0, 10, 16, 11, 13), 'phrases': (0, 10, 13, 13, 13), 'phrases_open': (8, 16, 12, 13, 13), 'prior03': (0, 10, 16, 11, 13)}
+      {'target': [0, 3, 1, 0, 0], 'adults': (0, 10, 16, 11, 14), 'greedy': (0, 10, 16, 11, 14), 'phrases': (7, 12, 14, 11, 13), 'phrases_open': (7, 12, 14, 11, 13), 'prior03': (0, 10, 16, 11, 14)}
+results/pick/E2_v2/compose_s2 | held2    right: greedy 0.72  adults 0.97  phrases 0.81  phrases_open 0.80  sampled 0.89  sampled256 0.89  prior0.03 0.91  prior0.1 0.90  prior0.3 0.87  prior1.0 0.83 | = adults': greedy 0.20  phrases 0.28  sampled 0.27  prior0.1 0.27  prior0.3 0.25 | changed: phrases 0.95 open 0.95 | own-minus-others: 0.19 / 0.20
+      {'target': [0, 0, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 10, 15, 11, 15), 'phrases': (9, 12, 13, 13, 15), 'phrases_open': (9, 12, 13, 13, 15), 'prior03': (0, 11, 15)}
+      {'target': [0, 0, 3, 2, 0], 'adults': (0, 10, 13, 12, 15), 'greedy': (0, 10, 13, 12, 15), 'phrases': (2, 11, 16, 12, 15), 'phrases_open': (2, 16, 12, 15), 'prior03': (0, 10, 13, 12, 15)}
+      {'target': [0, 0, 4, 0, 0], 'adults': (0, 10, 13, 11, 17), 'greedy': (0, 10, 17, 11, 13), 'phrases': (0, 10, 13, 11, 17), 'phrases_open': (0, 10, 13, 11, 17), 'prior03': (0, 10, 17, 11, 13)}
+      {'target': [0, 1, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 11, 14), 'phrases': (9, 11, 15, 13), 'phrases_open': (9, 11, 15, 13), 'prior03': (0, 11, 14, 11, 15)}
+      {'target': [0, 1, 3, 4, 0], 'adults': (0, 10, 14, 12, 17), 'greedy': (0, 12, 14), 'phrases': (4, 11, 16, 12, 17), 'phrases_open': (4, 11, 16, 12, 17), 'prior03': (0, 10, 14, 12, 17)}
+      {'target': [0, 2, 0, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 11, 13), 'phrases': (8,), 'phrases_open': (8,), 'prior03': (0, 10, 15, 11, 13)}
+      {'target': [0, 2, 1, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 11, 14), 'phrases': (2, 12, 13), 'phrases_open': (2, 12, 13), 'prior03': (0, 10, 14, 11, 15)}
+      {'target': [0, 2, 2, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 11, 15), 'phrases': (0, 10, 15, 15), 'phrases_open': (0, 10, 15, 15), 'prior03': (0, 10, 15, 11, 15)}
+results/pick/E1/C_minimal_s1 | candidates per agent: {'phrases': 246, 'phrases_open': 286}
+results/pick/E1/C_minimal_s1 | train1   right: greedy 1.00  adults 1.00  phrases 0.96  phrases_open 0.95  sampled 1.00  sampled256 1.00  prior0.03 1.00  prior0.1 1.00  prior0.3 1.00  prior1.0 1.00 | = adults': greedy 0.99  phrases 0.81  sampled 0.99  prior0.1 1.00  prior0.3 1.00 | changed: phrases 0.20 open 0.31 | own-minus-others: 0.04 / 0.05
+      {'target': [0, 0, 3, 0, 0], 'adults': (0, 10, 13), 'greedy': (0, 10, 13), 'phrases': (0, 10, 13), 'phrases_open': (0, 10, 13), 'prior03': (0, 10, 13)}
+      {'target': [0, 1, 3, 0, 0], 'adults': (0, 10, 14), 'greedy': (0, 10, 14), 'phrases': (9, 11), 'phrases_open': (9, 11), 'prior03': (0, 10, 14)}
+      {'target': [0, 3, 3, 0, 0], 'adults': (0, 10, 16), 'greedy': (0, 10, 16), 'phrases': (0, 10, 16), 'phrases_open': (0, 10, 16), 'prior03': (0, 10, 16)}
+      {'target': [0, 4, 0, 0, 0], 'adults': (0, 11, 13), 'greedy': (0, 11, 13), 'phrases': (0, 11, 13), 'phrases_open': (0, 11, 13), 'prior03': (0, 11, 13)}
+      {'target': [0, 4, 1, 0, 0], 'adults': (0, 11, 14), 'greedy': (0, 11, 14), 'phrases': (0, 11, 14), 'phrases_open': (0, 11, 14), 'prior03': (0, 11, 14)}
+      {'target': [0, 4, 3, 1, 0], 'adults': (0, 12, 14), 'greedy': (0, 12, 14), 'phrases': (0, 12, 14), 'phrases_open': (0, 12, 14), 'prior03': (0, 12, 14)}
+      {'target': [0, 4, 3, 2, 0], 'adults': (0, 12, 15), 'greedy': (0, 12, 15), 'phrases': (0, 12, 15), 'phrases_open': (0, 12, 15), 'prior03': (0, 12, 15)}
+      {'target': [0, 4, 3, 3, 0], 'adults': (0, 12, 16), 'greedy': (0, 12, 16), 'phrases': (6, 16), 'phrases_open': (6, 16), 'prior03': (0, 12, 16)}
+results/pick/E1/C_minimal_s1 | held1    right: greedy 0.41  adults 0.91  phrases 0.78  phrases_open 0.78  sampled 0.62  sampled256 0.69  prior0.03 0.79  prior0.1 0.74  prior0.3 0.69  prior1.0 0.58 | = adults': greedy 0.16  phrases 0.53  sampled 0.44  prior0.1 0.52  prior0.3 0.45 | changed: phrases 0.91 open 0.92 | own-minus-others: 0.20 / 0.20
+      {'target': [0, 2, 3, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 10, 15), 'phrases': (0, 10, 15), 'phrases_open': (0, 10, 15), 'prior03': (0, 10, 15)}
+      {'target': [0, 4, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 12, 13), 'phrases': (6,), 'phrases_open': (6,), 'prior03': (0, 12, 13)}
+      {'target': [1, 2, 3, 1, 0], 'adults': (1, 11, 16), 'greedy': (1, 10, 16), 'phrases': (1, 11, 16), 'phrases_open': (1, 11, 16), 'prior03': (1, 10, 16)}
+      {'target': [2, 0, 2, 4, 0], 'adults': (2, 12, 17), 'greedy': (2, 11, 17), 'phrases': (2, 12, 17), 'phrases_open': (2, 12, 17), 'prior03': (2, 11, 17)}
+      {'target': [2, 4, 2, 2, 0], 'adults': (2, 10, 17), 'greedy': (2, 10, 15), 'phrases': (2, 10, 17), 'phrases_open': (2, 10, 17), 'prior03': (2, 10, 17)}
+      {'target': [3, 3, 0, 2, 0], 'adults': (3, 12, 15), 'greedy': (3, 12, 14), 'phrases': (7, 12, 15), 'phrases_open': (7, 12, 15), 'prior03': (3, 12, 16)}
+      {'target': [4, 1, 0, 3, 0], 'adults': (4, 11, 13), 'greedy': (4, 11, 13), 'phrases': (7, 12, 16), 'phrases_open': (7, 12, 16), 'prior03': (4, 11, 13)}
+      {'target': [5, 2, 1, 4, 0], 'adults': (5, 11, 14), 'greedy': (5, 12, 14), 'phrases': (1, 11, 14), 'phrases_open': (1, 11, 14), 'prior03': (1, 11, 14)}
+results/pick/E1/C_minimal_s2 | candidates per agent: {'phrases': 533, 'phrases_open': 1050}
+results/pick/E1/C_minimal_s2 | train1   right: greedy 1.00  adults 1.00  phrases 0.93  phrases_open 0.92  sampled 1.00  sampled256 1.00  prior0.03 1.00  prior0.1 1.00  prior0.3 1.00  prior1.0 1.00 | = adults': greedy 0.99  phrases 0.75  sampled 0.99  prior0.1 1.00  prior0.3 0.99 | changed: phrases 0.26 open 0.36 | own-minus-others: 0.07 / 0.08
+      {'target': [0, 0, 3, 0, 0], 'adults': (0, 10, 13), 'greedy': (0, 10, 13), 'phrases': (0, 10, 13), 'phrases_open': (0, 10, 13), 'prior03': (0, 10, 13)}
+      {'target': [0, 1, 3, 0, 0], 'adults': (0, 10, 14), 'greedy': (0, 10, 14), 'phrases': (4, 12, 13), 'phrases_open': (4, 12, 13), 'prior03': (0, 10, 14)}
+      {'target': [0, 3, 3, 0, 0], 'adults': (0, 10, 16), 'greedy': (0, 10, 16), 'phrases': (0, 10, 16), 'phrases_open': (0, 10, 16), 'prior03': (0, 10, 16)}
+      {'target': [0, 4, 0, 0, 0], 'adults': (0, 11, 13), 'greedy': (0, 11, 13), 'phrases': (0, 11, 13), 'phrases_open': (0, 11, 13), 'prior03': (0, 11, 13)}
+      {'target': [0, 4, 1, 0, 0], 'adults': (0, 11, 14), 'greedy': (0, 11, 14), 'phrases': (0, 11, 14), 'phrases_open': (0, 11, 14), 'prior03': (0, 11, 14)}
+      {'target': [0, 4, 3, 1, 0], 'adults': (0, 12, 14), 'greedy': (0, 12, 14), 'phrases': (0, 12, 14), 'phrases_open': (0, 1), 'prior03': (0, 12, 14)}
+      {'target': [0, 4, 3, 2, 0], 'adults': (0, 12, 15), 'greedy': (0, 12, 15), 'phrases': (0, 12, 15), 'phrases_open': (0, 12, 15), 'prior03': (0, 12, 15)}
+      {'target': [0, 4, 3, 3, 0], 'adults': (0, 12, 16), 'greedy': (0, 11, 16), 'phrases': (6, 11, 16), 'phrases_open': (6, 16), 'prior03': (0, 12, 16)}
+results/pick/E1/C_minimal_s2 | held1    right: greedy 0.41  adults 0.86  phrases 0.78  phrases_open 0.78  sampled 0.62  sampled256 0.68  prior0.03 0.76  prior0.1 0.71  prior0.3 0.66  prior1.0 0.59 | = adults': greedy 0.15  phrases 0.42  sampled 0.40  prior0.1 0.45  prior0.3 0.41 | changed: phrases 0.91 open 0.92 | own-minus-others: 0.21 / 0.21
+      {'target': [0, 2, 3, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 12, 15), 'phrases': (5, 11, 16), 'phrases_open': (5, 11, 16), 'prior03': (0, 10, 15)}
+      {'target': [0, 4, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 11, 13), 'phrases': (0, 11, 15), 'phrases_open': (0, 11, 15), 'prior03': (0, 11, 15)}
+      {'target': [1, 2, 3, 1, 0], 'adults': (1, 11, 16), 'greedy': (1, 10, 17), 'phrases': (1, 11, 16), 'phrases_open': (1, 11, 16), 'prior03': (1, 10, 15)}
+      {'target': [2, 0, 2, 4, 0], 'adults': (2, 12, 17), 'greedy': (2, 12, 15), 'phrases': (2, 12, 17), 'phrases_open': (5, 1, 10, 13), 'prior03': (2, 12, 17)}
+      {'target': [2, 4, 2, 2, 0], 'adults': (2, 10, 17), 'greedy': (2, 12, 15), 'phrases': (6, 12), 'phrases_open': (6, 16), 'prior03': (2, 12, 15)}
+      {'target': [3, 3, 0, 2, 0], 'adults': (3, 12, 15), 'greedy': (3, 10, 15), 'phrases': (2, 10, 16), 'phrases_open': (2, 10, 16), 'prior03': (3, 10, 15)}
+      {'target': [4, 1, 0, 3, 0], 'adults': (4, 11, 13), 'greedy': (4, 10, 14), 'phrases': (4, 10, 13), 'phrases_open': (4, 10, 13), 'prior03': (4, 10, 13)}
+      {'target': [5, 2, 1, 4, 0], 'adults': (5, 11, 14), 'greedy': (5, 12, 14), 'phrases': (1,), 'phrases_open': (1,), 'prior03': (5, 12, 14)}
+results/pick/E3/turnover_s0 | candidates per agent: {'phrases': 307, 'phrases_open': 373}
+results/pick/E3/turnover_s0 | train1   right: greedy 0.99  adults 1.00  phrases 0.92  phrases_open 0.91  sampled 0.99  sampled256 0.99  prior0.03 0.99  prior0.1 1.00  prior0.3 1.00  prior1.0 1.00 | = adults': greedy 0.98  phrases 0.68  sampled 0.95  prior0.1 0.98  prior0.3 0.98 | changed: phrases 0.33 open 0.44 | own-minus-others: 0.08 / 0.09
+      {'target': [0, 0, 3, 0, 0], 'adults': (0, 10, 13), 'greedy': (0, 10, 13), 'phrases': (0, 10, 13), 'phrases_open': (0, 10, 13), 'prior03': (0, 10, 13)}
+      {'target': [0, 1, 3, 0, 0], 'adults': (0, 10, 14), 'greedy': (0, 10, 14), 'phrases': (0, 10, 14), 'phrases_open': (0, 10, 14), 'prior03': (0, 10, 14)}
+      {'target': [0, 3, 3, 0, 0], 'adults': (0, 10, 16), 'greedy': (0, 10, 16), 'phrases': (0, 10, 16), 'phrases_open': (0, 10, 16), 'prior03': (0, 10, 16)}
+      {'target': [0, 4, 0, 0, 0], 'adults': (0, 11, 13), 'greedy': (0, 11, 13), 'phrases': (8, 11, 17), 'phrases_open': (8, 11, 17), 'prior03': (0, 11, 13)}
+      {'target': [0, 4, 1, 0, 0], 'adults': (0, 11, 14), 'greedy': (0, 11, 14), 'phrases': (0, 11, 14), 'phrases_open': (0, 11, 14), 'prior03': (0, 11, 14)}
+      {'target': [0, 4, 3, 1, 0], 'adults': (0, 12, 14), 'greedy': (0, 12, 14), 'phrases': (0, 12, 14), 'phrases_open': (0, 12, 14), 'prior03': (0, 12, 14)}
+      {'target': [0, 4, 3, 2, 0], 'adults': (0, 12, 15), 'greedy': (0, 12, 15), 'phrases': (0, 12, 15), 'phrases_open': (0, 15), 'prior03': (0, 12, 15)}
+      {'target': [0, 4, 3, 3, 0], 'adults': (0, 12, 16), 'greedy': (0, 12, 16), 'phrases': (0, 12, 16), 'phrases_open': (0, 12, 16), 'prior03': (0, 12, 16)}
+results/pick/E3/turnover_s0 | held1    right: greedy 0.34  adults 0.83  phrases 0.71  phrases_open 0.72  sampled 0.65  sampled256 0.69  prior0.03 0.74  prior0.1 0.71  prior0.3 0.66  prior1.0 0.59 | = adults': greedy 0.13  phrases 0.32  sampled 0.41  prior0.1 0.41  prior0.3 0.37 | changed: phrases 0.93 open 0.94 | own-minus-others: 0.26 / 0.25
+      {'target': [0, 2, 3, 0, 0], 'adults': (0, 10, 15), 'greedy': (0, 12, 15), 'phrases': (0, 12, 15), 'phrases_open': (0, 15), 'prior03': (0, 12, 15)}
+      {'target': [0, 4, 2, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 12, 13), 'phrases': (0, 12, 15), 'phrases_open': (0, 12, 15), 'prior03': (0, 12, 13)}
+      {'target': [1, 2, 3, 1, 0], 'adults': (1, 11, 16), 'greedy': (1, 11, 17), 'phrases': (1, 11, 16), 'phrases_open': (1, 11, 16), 'prior03': (1, 11, 15)}
+      {'target': [2, 0, 2, 4, 0], 'adults': (2, 12, 17), 'greedy': (2, 12, 13), 'phrases': (2, 10, 17), 'phrases_open': (2, 10, 17), 'prior03': (2, 12, 17)}
+      {'target': [2, 4, 2, 2, 0], 'adults': (2, 10, 17), 'greedy': (6, 12, 15), 'phrases': (2, 10, 17), 'phrases_open': (2, 10, 17), 'prior03': (6, 12, 15)}
+      {'target': [3, 3, 0, 2, 0], 'adults': (3, 12, 15), 'greedy': (3, 12, 14), 'phrases': (2, 10, 16), 'phrases_open': (2, 10, 16), 'prior03': (3, 12, 15)}
+      {'target': [4, 1, 0, 3, 0], 'adults': (4, 11, 13), 'greedy': (4, 11, 13), 'phrases': (4, 11, 13), 'phrases_open': (4, 11, 13), 'prior03': (4, 11, 13)}
+      {'target': [5, 2, 1, 4, 0], 'adults': (5, 11, 14), 'greedy': (5, 12, 14), 'phrases': (5, 11, 14), 'phrases_open': (5, 11, 14), 'prior03': (5, 12, 14)}
+results/pick/E4/new_noun_s0 | candidates per agent: {'phrases': 191, 'phrases_open': 209}
+results/pick/E4/new_noun_s0 | train1   right: greedy 1.00  adults 1.00  phrases 0.96  phrases_open 0.96  sampled 1.00  sampled256 1.00  prior0.03 1.00  prior0.1 1.00  prior0.3 1.00  prior1.0 1.00 | = adults': greedy 1.00  phrases 0.86  sampled 0.99  prior0.1 1.00  prior0.3 1.00 | changed: phrases 0.14 open 0.14 | own-minus-others: 0.04 / 0.04
+      {'target': [0, 0, 3, 0, 0], 'adults': (0, 11, 14), 'greedy': (0, 11, 14), 'phrases': (8, 12), 'phrases_open': (8, 12), 'prior03': (0, 11, 14)}
+      {'target': [0, 1, 3, 0, 0], 'adults': (0, 11, 15), 'greedy': (0, 11, 15), 'phrases': (0, 11, 15), 'phrases_open': (0, 11, 15), 'prior03': (0, 11, 15)}
+      {'target': [0, 3, 3, 0, 0], 'adults': (0, 11, 17), 'greedy': (0, 11, 17), 'phrases': (0, 11, 17), 'phrases_open': (0, 11, 17), 'prior03': (0, 11, 17)}
+      {'target': [0, 4, 0, 0, 0], 'adults': (0, 12, 14), 'greedy': (0, 12, 14), 'phrases': (0, 12, 14), 'phrases_open': (0, 12, 14), 'prior03': (0, 12, 14)}
+      {'target': [0, 4, 1, 0, 0], 'adults': (0, 12, 15), 'greedy': (0, 12, 15), 'phrases': (0, 12, 15), 'phrases_open': (0, 12, 15), 'prior03': (0, 12, 15)}
+      {'target': [0, 4, 3, 1, 0], 'adults': (0, 13, 15), 'greedy': (0, 13, 15), 'phrases': (7, 11, 18), 'phrases_open': (7, 11, 18), 'prior03': (0, 13, 15)}
+      {'target': [0, 4, 3, 2, 0], 'adults': (0, 13, 16), 'greedy': (0, 13, 16), 'phrases': (0, 13, 16), 'phrases_open': (0, 13, 16), 'prior03': (0, 13, 16)}
+      {'target': [0, 4, 3, 3, 0], 'adults': (0, 13, 17), 'greedy': (0, 13, 17), 'phrases': (0, 13, 17), 'phrases_open': (0, 13, 17), 'prior03': (0, 13, 17)}
+results/pick/E4/new_noun_s0 | held1    right: greedy 0.36  adults 0.91  phrases 0.82  phrases_open 0.82  sampled 0.60  sampled256 0.65  prior0.03 0.82  prior0.1 0.78  prior0.3 0.70  prior1.0 0.56 | = adults': greedy 0.20  phrases 0.56  sampled 0.40  prior0.1 0.54  prior0.3 0.46 | changed: phrases 0.87 open 0.87 | own-minus-others: 0.15 / 0.16
+      {'target': [0, 2, 3, 0, 0], 'adults': (0, 11, 16), 'greedy': (0, 11, 15), 'phrases': (0, 11, 16), 'phrases_open': (0, 11, 16), 'prior03': (0, 11, 15)}
+      {'target': [0, 4, 2, 0, 0], 'adults': (0, 12, 16), 'greedy': (0, 12, 14), 'phrases': (0, 12, 16), 'phrases_open': (0, 12, 16), 'prior03': (0, 12, 14)}
+      {'target': [1, 2, 3, 1, 0], 'adults': (1, 12, 17), 'greedy': (1, 11, 16), 'phrases': (1, 12, 17), 'phrases_open': (1, 12, 17), 'prior03': (1, 11, 16)}
+      {'target': [2, 0, 2, 4, 0], 'adults': (2, 13, 18), 'greedy': (2, 13, 14), 'phrases': (2, 13, 18), 'phrases_open': (2, 13, 18), 'prior03': (2, 13, 18)}
+      {'target': [2, 4, 2, 2, 0], 'adults': (2, 11, 18), 'greedy': (2, 11, 18), 'phrases': (2, 11, 18), 'phrases_open': (2, 11, 18), 'prior03': (2, 11, 18)}
+      {'target': [3, 3, 0, 2, 0], 'adults': (3, 13, 16), 'greedy': (3, 13, 15), 'phrases': (10,), 'phrases_open': (10,), 'prior03': (3, 13, 15)}
+      {'target': [4, 1, 0, 3, 0], 'adults': (4, 12, 14), 'greedy': (4, 12, 14), 'phrases': (4, 11, 14), 'phrases_open': (4, 11, 14), 'prior03': (4, 12, 14)}
+      {'target': [5, 2, 1, 4, 0], 'adults': (5, 12, 15), 'greedy': (5, 13, 17), 'phrases': (5, 12, 15), 'phrases_open': (5, 12, 15), 'prior03': (5, 13, 15)}
+results/pick/E4/new_noun_s0 | newnoun1 right: greedy 0.34  adults 0.76  phrases 0.79  phrases_open 0.80  sampled 0.69  sampled256 0.71  prior0.03 0.80  prior0.1 0.76  prior0.3 0.73  prior1.0 0.64 | = adults': greedy 0.01  phrases 0.00  sampled 0.04  prior0.1 0.07  prior0.3 0.07 | changed: phrases 0.97 open 0.97 | own-minus-others: 0.20 / 0.19
+      {'target': [10, 0, 2, 0, 0], 'adults': (10, 11, 14), 'greedy': (10,), 'phrases': (2, 11, 14), 'phrases_open': (2, 11, 14), 'prior03': (8,)}
+      {'target': [10, 1, 0, 0, 0], 'adults': (10, 12, 14), 'greedy': (8,), 'phrases': (8,), 'phrases_open': (8,), 'prior03': (8,)}
+      {'target': [10, 1, 1, 0, 0], 'adults': (10, 12, 15), 'greedy': (10,), 'phrases': (9, 13, 15), 'phrases_open': (9, 13, 15), 'prior03': (4, 12, 15)}
+      {'target': [10, 1, 2, 1, 0], 'adults': (10, 13, 15), 'greedy': (10, 11, 15), 'phrases': (9, 13, 15), 'phrases_open': (9, 13, 15), 'prior03': (10, 11, 15)}
+      {'target': [10, 1, 2, 2, 0], 'adults': (10, 13, 16), 'greedy': (2, 12, 15), 'phrases': (9, 12), 'phrases_open': (9, 12), 'prior03': (9, 12, 15)}
+      {'target': [10, 1, 2, 3, 0], 'adults': (10, 13, 17), 'greedy': (4, 12, 16), 'phrases': (4, 13, 17), 'phrases_open': (4, 13, 17), 'prior03': (4, 12)}
+      {'target': [10, 1, 2, 4, 0], 'adults': (10, 13, 18), 'greedy': (10, 11, 14), 'phrases': (9, 13, 18), 'phrases_open': (9, 13, 18), 'prior03': (10, 11, 16)}
+      {'target': [10, 1, 3, 0, 0], 'adults': (10, 12, 17), 'greedy': (12, 14), 'phrases': (4, 12, 17), 'phrases_open': (4, 12, 17), 'prior03': (4, 12, 17)}

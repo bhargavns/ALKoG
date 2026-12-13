@@ -1,0 +1,138 @@
+[
+ {
+  "run": "results/pick/E1/C_minimal_s1",
+  "candidates": 14424,
+  "train1": {
+   "greedy": 0.998,
+   "adults": 1.0,
+   "self_exhaustive": 0.765,
+   "self_phrases": 0.963,
+   "self_sampled": 1.0,
+   "same_as_adults_exh": 0.21,
+   "same_as_adults_greedy": 0.986,
+   "changed": 0.789,
+   "own_conf": 1.0,
+   "length": 2.299,
+   "n_phrases": 190.0,
+   "same_as_adults_phr": 0.834,
+   "examples": []
+  },
+  "held1": {
+   "greedy": 0.409,
+   "adults": 0.906,
+   "self_exhaustive": 0.644,
+   "self_phrases": 0.775,
+   "self_sampled": 0.62,
+   "same_as_adults_exh": 0.093,
+   "same_as_adults_greedy": 0.156,
+   "changed": 0.991,
+   "own_conf": 0.997,
+   "length": 2.543,
+   "n_phrases": 190.0,
+   "same_as_adults_phr": 0.527,
+   "examples": []
+  }
+ },
+ {
+  "run": "results/pick/E1/C_minimal_s2",
+  "candidates": 14424,
+  "train1": {
+   "greedy": 0.999,
+   "adults": 0.999,
+   "self_exhaustive": 0.749,
+   "self_phrases": 0.936,
+   "self_sampled": 0.998,
+   "same_as_adults_exh": 0.161,
+   "same_as_adults_greedy": 0.988,
+   "changed": 0.84,
+   "own_conf": 1.0,
+   "length": 2.229,
+   "n_phrases": 193.6,
+   "same_as_adults_phr": 0.769,
+   "examples": []
+  },
+  "held1": {
+   "greedy": 0.409,
+   "adults": 0.864,
+   "self_exhaustive": 0.638,
+   "self_phrases": 0.792,
+   "self_sampled": 0.628,
+   "same_as_adults_exh": 0.042,
+   "same_as_adults_greedy": 0.152,
+   "changed": 0.995,
+   "own_conf": 0.999,
+   "length": 2.282,
+   "n_phrases": 193.6,
+   "same_as_adults_phr": 0.466,
+   "examples": []
+  }
+ },
+ {
+  "run": "results/pick/E3/no_turnover_s0",
+  "candidates": 14424,
+  "train1": {
+   "greedy": 0.999,
+   "adults": 1.0,
+   "self_exhaustive": 0.758,
+   "self_phrases": 0.96,
+   "self_sampled": 1.0,
+   "same_as_adults_exh": 0.122,
+   "same_as_adults_greedy": 0.936,
+   "changed": 0.867,
+   "own_conf": 1.0,
+   "length": 2.057,
+   "n_phrases": 195.0,
+   "same_as_adults_phr": 0.753,
+   "examples": []
+  },
+  "held1": {
+   "greedy": 0.442,
+   "adults": 0.951,
+   "self_exhaustive": 0.649,
+   "self_phrases": 0.854,
+   "self_sampled": 0.648,
+   "same_as_adults_exh": 0.11,
+   "same_as_adults_greedy": 0.258,
+   "changed": 0.979,
+   "own_conf": 0.999,
+   "length": 2.404,
+   "n_phrases": 195.0,
+   "same_as_adults_phr": 0.621,
+   "examples": []
+  }
+ },
+ {
+  "run": "results/pick/E3/turnover_s0",
+  "candidates": 14424,
+  "train1": {
+   "greedy": 0.995,
+   "adults": 0.998,
+   "self_exhaustive": 0.713,
+   "self_phrases": 0.92,
+   "self_sampled": 0.991,
+   "same_as_adults_exh": 0.121,
+   "same_as_adults_greedy": 0.98,
+   "changed": 0.881,
+   "own_conf": 1.0,
+   "length": 2.223,
+   "n_phrases": 191.0,
+   "same_as_adults_phr": 0.699,
+   "examples": []
+  },
+  "held1": {
+   "greedy": 0.344,
+   "adults": 0.83,
+   "self_exhaustive": 0.599,
+   "self_phrases": 0.714,
+   "self_sampled": 0.656,
+   "same_as_adults_exh": 0.028,
+   "same_as_adults_greedy": 0.132,
+   "changed": 0.987,
+   "own_conf": 0.998,
+   "length": 2.428,
+   "n_phrases": 191.0,
+   "same_as_adults_phr": 0.332,
+   "examples": []
+  }
+ }
+]
