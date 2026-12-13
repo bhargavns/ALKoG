@@ -238,7 +238,9 @@ def test_presets_are_valid():
                     with pytest.raises(ValueError): make(e, c, 0, base)
                     continue
                 cfg = make(e, c, 0, base); World(cfg.world)
-                if cfg.turnover: assert cfg.updates >= cfg.nursery_len + cfg.school_len + cfg.agents * cfg.turnover   # a full turnover fits
+                # a full turnover fits; E6B and E6C were run shorter on purpose (speed, 11 Dec: 4 of 5 founders replaced)
+                if cfg.turnover and (e, c) not in (('E6B', 'no_adults'), ('E6C', 'no_adults')):
+                    assert cfg.updates >= cfg.nursery_len + cfg.school_len + cfg.agents * cfg.turnover
     assert make('E2', 'coin', 1, 'category').world.p_category == 0.3 and make('E1', 'A_baseline', 1, 'category').world.p_category == 0
     assert make('E3', 'paid', 0, 'both').world.sees_map and make('E3', 'paid', 0, overrides=dict(updates=77)).updates == 77
     with pytest.raises(KeyError): make('E9', 'x', 0)
@@ -904,3 +906,336 @@ def test_m1h_config_and_an_anchored_run(tmp_path):
     ck = torch.load(out / 'agents.pt', weights_only=False)
     assert len(ck['slow']) == 5 and all(s['a_cnt'] > 0 for s in ck['slow'])               # the slow stores fill and are saved
     assert all(torch.isfinite(v).all() for a in ck['agents'] for v in a.values() if v.is_floating_point())
+
+
+def test_grid_world_and_forager():
+    from foraging.pick import grid as G
+    torch.manual_seed(0)
+    g = G.Grid('cpu', torch.Generator().manual_seed(0))
+    for rad in (2, 4, 6):
+        p = g.place(64, 8, rad)
+        assert ((p - G.SIZE // 2).abs().max(-1).values <= rad).all()
+        assert all(len({tuple(x) for x in row.tolist()}) == 8 for row in p)                 # 8 distinct cells
+        assert not ((p >= G.HOME_LO) & (p <= G.HOME_HI)).all(-1).any()                     # none at home
+    assert G.radius_at(0, 400) == 2 and G.radius_at(400, 400) == 6 and G.radius_at(10 ** 6, 400) == 6
+    fit = torch.softmax(torch.randn(64, 8), -1); tidx = torch.randint(8, (64,)); owner = torch.arange(64) * 2 // 64
+    fs = [G.GridForager(), G.GridForager()]
+    d = g.rollout(fs, owner, fit, tidx, torch.full((64,), 0.5), 6, T=30)
+    T = d['r'].shape[0]
+    assert d['view'].shape == (T, 64, G.NCH, G.VIEW, G.VIEW) and ((d['picked'] >= -1) & (d['picked'] < 8)).all()
+    # the view shows an object's fit exactly where the object is: the fit channel is nonzero only on object cells
+    assert ((d['view'][:, :, 3] > 0) <= (d['view'][:, :, 2] > 0)).all()
+    # the rewards: a pick of the right object +1, of a wrong one -0.5, nothing in time -0.5; plus -0.01 per live tick
+    final = d['r'].sum(0) - G.R_TICK * d['alive'].sum(0)
+    exp = torch.where(d['picked'] == tidx, 1.0, -0.5)
+    assert torch.allclose(final, exp, atol=1e-5)
+    # replay gives back the rollout's log-probabilities
+    ix = torch.arange(10)
+    lp, ent, v = G.replay(fs[0], d, ix[owner[ix] == 0])
+    sel = ix[owner[ix] == 0]; al = d['alive'][:, sel] > 0
+    assert torch.allclose(lp[al], d['lp'][:, sel][al], atol=1e-5) and torch.allclose(v[al], d['v'][:, sel][al], atol=1e-5)
+
+
+def test_g1_config_and_a_grid_run(tmp_path):
+    a, b = dict(EXPERIMENTS['M1H']['memory_speaker_anchor']), dict(EXPERIMENTS['G1']['grid_memory'])
+    assert b.pop('grid') is True and b.pop('think_top') == 64 and b.pop('think_cost') == 0.05 and b.pop('updates') == 6000
+    a.pop('think_top'); a.pop('updates'); assert a == b                                        # everything else as M1H
+    make('G1', 'grid_memory', 0).validate()
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=6, eval_n=48, log=3, think_k=4, think_refresh=2,
+                think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, recall_half_life=20,
+                recall_keep=0.05, anchor=0.1, anchor_keep=0.2, think_top=8, think_cost=0.05, grid=True, grid_ramp=6, grid_T=12)
+    W = WorldCfg(sees_map=True, odd1=0.6, reader='memory')
+    out = run(tmp_path / 'G9' / 'grid_s0', TrainCfg(world=W, updates=12, **base), 'cpu', quiet=True)
+    tr = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines() if 'right' in l]
+    assert all(k in tr[-1] for k in ('grid_none', 'grid_ticks', 'understood', 'radius')) and tr[-1]['radius'] == 6
+    assert all(x == x for r in tr for x in r.values() if isinstance(x, float))
+    ck = torch.load(out / 'agents.pt', weights_only=False)
+    assert len(ck['foragers']) == 5 and len(ck['slow']) == 5
+    assert all(torch.isfinite(v).all() for f in ck['foragers'] for v in f.values() if v.is_floating_point())
+
+
+def test_clip_loss_survives_an_impossible_action():
+    from foraging.pick.train import clip_loss
+    lp_old = torch.tensor([-150.0, -1.0, -2.0]); lp = torch.tensor([-1.0, -1.1, -150.0], requires_grad=True)
+    adv = torch.tensor([1.0, -1.0, 2.0]); mask = torch.tensor([0.0, 1.0, 1.0])            # the first row is masked
+    l = clip_loss(lp, lp_old, adv, mask); l.backward()
+    assert torch.isfinite(l) and torch.isfinite(lp.grad).all()
+    a = clip_loss(torch.tensor([-1.1, -2.0]), torch.tensor([-1.0, -2.2]), torch.tensor([1.0, -1.0]), torch.ones(2))
+    r = torch.tensor([-0.1, 0.2]).exp(); ref = -torch.min(r * torch.tensor([1.0, -1.0]), r.clamp(0.8, 1.2) * torch.tensor([1.0, -1.0])).mean()
+    assert torch.allclose(a, ref)                                                         # within the cap: PPO as before
+
+
+def test_n1_resume_with_a_newborn(tmp_path):
+    """N1: carry on from a grid run's checkpoint with slot 0 replaced by a newborn, taught by the others."""
+    from foraging.pick import grid as G
+    g = G.Grid('cpu', torch.Generator().manual_seed(0))
+    pos = g.place(64, 8, torch.tensor([2] * 32 + [6] * 32))
+    assert ((pos[:32] - G.SIZE // 2).abs().max(-1).values <= 2).all() and len({tuple(p) for p in pos[0].tolist()}) == 8
+    assert ((pos[32:] - G.SIZE // 2).abs().max(-1).values > 2).any()
+    a = dict(EXPERIMENTS['N1']['newborn']); assert a.pop('resume').endswith('G1/grid_memory_s0') and a.pop('newborn_slots') == [0]
+    assert a.pop('updates') == 7500; b = dict(EXPERIMENTS['G1']['grid_memory']); b.pop('updates'); assert a == b
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=6, eval_n=48, log=3, think_k=4, think_refresh=2,
+                think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, recall_half_life=20,
+                recall_keep=0.05, anchor=0.1, anchor_keep=0.2, think_top=8, think_cost=0.05, grid=True, grid_ramp=6, grid_T=12)
+    W = WorldCfg(sees_map=True, odd1=0.6, reader='memory')
+    first = run(tmp_path / 'G9' / 'grid_s0', TrainCfg(world=W, updates=12, **base), 'cpu', quiet=True)
+    old = torch.load(first / 'agents.pt', weights_only=False)
+    out = run(tmp_path / 'N9' / 'nb_s0', TrainCfg(world=W, updates=24, resume=str(first), newborn_slots=[0], **base), 'cpu', quiet=True)
+    lines = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines()]
+    assert lines[0] == dict(update=12, event='newborn', slot=0)
+    tr = [r for r in lines if 'right' in r]; assert tr[0]['update'] == 15 and tr[-1]['update'] == 24
+    assert tr[-1]['ages'][0] == 11 and tr[-1]['ages'][1] == 23                  # the newborn, and a founder
+    ck = torch.load(out / 'agents.pt', weights_only=False); assert ck['birth'][0] == 12 and ck['update'] == 24
+    checks = [json.loads(l) for l in (out / 'checks.jsonl').read_text().splitlines()]
+    assert checks[0]['adults'] == [1, 2, 3, 4]                                 # the newborn is not yet one of the elders
+    with pytest.raises(ValueError): TrainCfg(world=W, updates=24, newborn_slots=[0], **base).validate()
+
+
+def test_g2_generations_from_a_late_start(tmp_path):
+    """G2: the life cycle starts at turnover_from; before it the run is a plain community."""
+    a = dict(EXPERIMENTS['G2']['generations']); assert (a.pop('think_cost'), a.pop('turnover'), a.pop('turnover_from'), a.pop('updates')) == (1e-3, 450, 4000, 9000)
+    b = dict(EXPERIMENTS['G1']['grid_memory']); b.pop('think_cost'); b.pop('updates'); assert a == b
+    make('G2', 'generations', 0).validate()
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=4, eval_n=48, log=2, think_k=4, think_refresh=2,
+                think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, recall_half_life=20,
+                recall_keep=0.05, anchor=0.1, anchor_keep=0.2, think_top=8, grid=True, grid_ramp=6, grid_T=12)
+    W = WorldCfg(sees_map=True, odd1=0.6, reader='memory')
+    with pytest.raises(ValueError): TrainCfg(world=W, updates=20, turnover_from=10, **base).validate()          # needs turnover
+    with pytest.raises(ValueError): TrainCfg(world=W, updates=20, turnover=4, turnover_from=5, **base).validate()   # before adulthood (9)
+    out = run(tmp_path / 'G9' / 'gen_s0', TrainCfg(world=W, updates=20, turnover=4, turnover_from=12, **base), 'cpu', quiet=True)
+    ev = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines() if 'event' in l]
+    assert [(e['update'], e['slot']) for e in ev] == [(12, 0), (16, 1)]
+    checks = [json.loads(l) for l in (out / 'checks.jsonl').read_text().splitlines()]
+    assert 'stages' not in checks[1] or checks[1]['adults'] == [0, 1, 2, 3, 4]     # before 12: no life cycle (all are adults to the battery)
+    assert checks[-1]['adults'] == [2, 3, 4]                                         # at 20: the two newborns are not
+
+
+# ---------------------------------------------------------------------------------------------------- 11 Dec: E5M, the audience
+
+def test_think_audience():
+    """The audience-scored thought: with the own listener as the audience it is the ordinary thought; it needs top > 0."""
+    torch.manual_seed(0)
+    cfg = WorldCfg(sees_map=True, odd1=0.6); w = world(cfg); a, b = Agent(w), Agent(w); a.eval(); b.eval()
+    ep = w.episode(12, cfg.dev, 0.0, 0.6)
+    mem = PhraseMemory(cfg.n_vocab(), 'cpu'); mem.hear(Adults(w).messages(w.episode(300, cfg.dev, 0.0, 0.6)), torch.ones(300, dtype=torch.bool))
+    tr = mem.tree(3, cfg.max_len, open_first=True)
+    torch.manual_seed(1); t0, _ = think(a, ep, tr, 'think', k=4, half=False, top=8)
+    torch.manual_seed(1); t1, _ = think(a, ep, tr, 'think', k=4, half=False, top=8, audience=[a.listener])
+    assert torch.equal(t0, t1)
+    for rule in ('mean', 'min'):
+        torch.manual_seed(1); t2, own = think(a, ep, tr, 'think', k=4, half=False, top=8, audience=[a.listener, b.listener], audience_rule=rule)
+        assert t2.shape == t0.shape and ((own >= 0) & (own <= 1)).all()
+    with pytest.raises(ValueError): think(a, ep, tr, 'think', k=4, half=False, top=0, audience=[b.listener])
+
+
+def test_e5m_emergence_runs(tmp_path):
+    """E5M: holistic adults (who also name the late nouns), no adults (late nouns unnamed), and the plain control."""
+    for c in ('holistic', 'no_adults', 'holistic_plain'):
+        cfg = make('E5M', c, 0); assert (cfg.turnover, cfg.bottleneck, cfg.think_cost, cfg.grid, cfg.updates) == (450, 0.5, 1e-3, False, 9000)
+    assert make('E5M', 'no_adults', 0).adults == 'none' and make('E5M', 'holistic_plain', 0).think == 'none'
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=22, turnover=4, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=3, reader='memory')
+    for name, kw in (('holistic', dict(T, adults='holistic')), ('no_adults', dict(T, adults='none')), ('holistic_plain', dict(adults='holistic', battery_think=False))):
+        out = run(tmp_path / 'E9' / f'{name}_s0', TrainCfg(world=w2, **base, **kw), 'cpu', quiet=True)
+        tr = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines()]
+        assert [e['update'] for e in tr if 'event' in e] == [9, 13, 17, 21]
+        assert tr[-1]['noun'] == ['free', 'free']
+        sc = {t['update']: t['scripted'] for t in tr if 'scripted' in t}
+        if name == 'no_adults': assert max(sc.values()) == 0                    # nobody speaks for the agents, nobody names
+        else: assert sc[8] > 0 or sc[10] > 0                                     # the holistic adults name late noun 0
+
+
+def test_b1_audience_in_training(tmp_path):
+    """B1: the thought judged by the others' listeners, in training and in the battery."""
+    c = make('B1', 'audience', 0); assert (c.think_audience, c.think_cost, c.think_top, c.grid, c.updates) == ('mean', 0.05, 64, False, 2000)
+    with pytest.raises(ValueError): TrainCfg(think='think', think_top=0, think_audience='mean').validate()
+    with pytest.raises(ValueError): TrainCfg(think='think', think_top=8, think_audience='max').validate()
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=4, eval_n=40, log=2, think_k=4, think_refresh=2,
+                think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, recall_half_life=20,
+                recall_keep=0.05, anchor=0.1, anchor_keep=0.2, think_top=8, think_cost=0.05, think_audience='mean', updates=12)
+    out = run(tmp_path / 'B9' / 'aud_s0', TrainCfg(world=WorldCfg(sees_map=True, odd1=0.6, reader='memory'), **base), 'cpu', quiet=True)
+    tr = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines() if 'right' in l]
+    assert tr[-1]['thought'] > 0
+
+
+def test_e6a_audience_emergence():
+    """E6A: E5M with the thought judged by the other agents' listeners, nothing else changed."""
+    from dataclasses import asdict
+    for c in ('no_adults', 'holistic'):
+        a, b = asdict(make('E6A', c, 0)), asdict(make('E5M', c, 0))
+        assert a['think_audience'] == 'mean' and b['think_audience'] == ''
+        assert {k for k in a if a[k] != b[k]} == {'think_audience'}
+
+
+def test_e6b_familiarity_and_partner():
+    """E6B pieces: the familiarity tally ignores what follows STOP and counts per kind; a partner starts as the self."""
+    from foraging.pick.empathy import Familiarity, Partner
+    from foraging.pick.agents import Agent
+    torch.manual_seed(0)
+    V = 28; f = Familiarity(10, V, 'cpu', half_life=1e9, buckets=4096)
+    a = torch.tensor([[3, 5, V, 1], [3, 5, V, 7], [4, V, V, V]])
+    assert f.key(a)[0] == f.key(a)[1] and f.key(a)[0] != f.key(a)[2]
+    f.hear(a, torch.tensor([2, 2, 2]), torch.tensor([True, True, False]))
+    sc = f.score(torch.tensor([2, 3]), a)
+    assert torch.allclose(sc[0], torch.tensor([2.0, 2.0, 0.0]).log1p()) and (sc[1] == 0).all()
+    w = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=3, reader='memory')
+    from foraging.pick.world import World
+    world = World(w, 'cpu', torch.Generator().manual_seed(0)); ag = Agent(world)
+    ep = world.episode(16, torch.ones(16), torch.zeros(16), torch.zeros(16))
+    tok = torch.randint(0, V, (16, w.max_len))
+    p = Partner(ag.listener, 1e-3)
+    assert torch.allclose(p(ep['lis_in'], tok)[0], ag.listener(ep['lis_in'], tok)[0])
+    before = ag.listener(ep['lis_in'], tok)[0].detach().clone()
+    p.learn(ep['lis_in'], tok, torch.zeros(16, dtype=torch.long))
+    assert torch.allclose(ag.listener(ep['lis_in'], tok)[0], before)                 # the self is untouched
+
+
+def test_e6b_runs(tmp_path):
+    """E6B in training: partner models appear at adulthood, are calibrated against partners' picks, and are reset at birth."""
+    c = make('E6B', 'no_adults', 0)
+    assert (c.empathy, c.familiar_w, c.think_cost, c.think_top, c.adults, c.updates, c.think_audience) == (True, 0.25, 0.02, 16, 'none', 3000, '')
+    with pytest.raises(ValueError): TrainCfg(think='think', think_top=0, empathy=True).validate()
+    with pytest.raises(ValueError): TrainCfg(think='think', think_top=8, familiar_w=0.2, think_audience='mean').validate()
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=22, turnover=4, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=3, reader='memory')
+    cfg = TrainCfg(world=w2, **base, **T, adults='none', empathy=True, familiar_w=0.25, think_cost=0.02)
+    out = run(tmp_path / 'E6B' / 'no_adults_s0', cfg, 'cpu', quiet=True)
+    tr = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines()]
+    ev = [(e['update'], e['event'], e['slot']) for e in tr if 'event' in e]
+    adult = cfg.nursery_len + cfg.school_len
+    assert [e for e in ev if e[0] == adult] == [(adult, 'newborn', 0)] + [(adult, 'partner', i) for i in range(1, 5)]   # founders at adulthood; slot 0 was just reborn
+    assert [e[0] for e in ev if e[1] == 'partner' and e[2] == 0] == [2 * adult]       # the newborn of update 9 gets one at its own adulthood
+    assert any('cal_partner' in e and 'cal_self' in e and 'partner_loss' in e for e in tr)
+    ck = torch.load(out / 'agents.pt', weights_only=False)
+    assert len(ck['partners']) == 5
+
+
+def test_e6c_typical_alone():
+    """E6C scenes: a typical target without the contrast has no other object of its shape; with it, the noun alone is ambiguous."""
+    w = World(WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=3, typical_alone=True), generator=torch.Generator().manual_seed(1))
+    w.set_state(w.K.n_release, 'free')
+    ep = w.episode(4000, 0.5, 0.3, 0.6, req=torch.full((4000,), REQ_KIND))
+    T = ep['T']; typ = (T[:, 1:4] == w.proto[T[:, 0]]).all(1)
+    same = (ep['objs'][:, :, 0] == T[:, 0:1]).sum(1) > 1
+    has_c = (ep['roles'] == 1).any(1)
+    assert typ.sum() > 200
+    assert not (typ & ~has_c & same).any()                     # alone: no other object of the shape
+    assert same[typ & has_c].all()                             # with the contrast: there is one
+    assert 0.3 < (typ & has_c).float().sum() / typ.sum() < 0.7
+    ep2 = w.episode(4000, 0.5, 0.3, 1.0, req=torch.full((4000,), REQ_KIND), all_foils=True, no_contrast=True)   # the battery's noun-alone scene
+    T2 = ep2['T']; typ2 = (T2[:, 1:4] == w.proto[T2[:, 0]]).all(1)
+    assert typ2.sum() > 200 and not ((ep2['objs'][:, :, 0] == T2[:, 0:1]).sum(1) > 1)[typ2].any()
+
+
+def test_e6c_runs(tmp_path):
+    """E6C in training: a model per other agent, re-copied when that slot gets a newborn; readouts by listener and scene."""
+    c = make('E6C', 'no_adults', 0)
+    assert (c.empathy, c.empathy_each, c.partner_from, c.world.typical_alone, c.familiar_w, c.updates) == (True, True, 'school', True, 0.25, 3000)
+    with pytest.raises(ValueError): TrainCfg(partner_from='birth').validate()
+    with pytest.raises(ValueError): TrainCfg(think='think', think_top=8, empathy_each=True, world=WorldCfg(reader='memory')).validate()
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=22, turnover=4, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=3, reader='memory', typical_alone=True)
+    cfg = TrainCfg(world=w2, **base, **T, adults='none', empathy=True, empathy_each=True, partner_from='school', familiar_w=0.25, think_cost=0.02)
+    out = run(tmp_path / 'E6C' / 'no_adults_s0', cfg, 'cpu', quiet=True)
+    tr = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines()]
+    assert any('cal_partner_young' in e for e in tr) and any('cal_partner_adult' in e for e in tr)
+    assert any('len_alone' in e and 'len_contrast' in e and 'bare_young' in e and 'len_dep' in e for e in tr)
+    ck = torch.load(out / 'agents.pt', weights_only=False)
+    assert len(ck['partners']) == 5 and len(ck['familiar']) == 5
+    P = [p for p in ck['partners'] if p is not None]
+    assert P and all(len(p) == 4 for p in P)
+    lang = [json.loads(l) for l in (out / 'checks.jsonl').read_text().splitlines()]
+    assert any(r.get('mean', {}).get('typical_bare_think') is not None for r in lang)
+    assert any(r.get('mean', {}).get('alone_bare_think') is not None for r in lang)
+    ev = [(e['update'], e['slot']) for e in tr if e.get('event') == 'partner']
+    assert ev[:5] == [(cfg.nursery_len, i) for i in range(5)]                         # models when speaking starts
+    assert any('cal_partner_school' in e for e in tr)
+
+
+def test_e7_clashes():
+    """The clash count: one symbol meaning different shapes for different agents; names per shape."""
+    from foraging.pick.measure import clashes
+    objs = [[s, 0, 0, 0, 0] for s in (0, 1, 2) for _ in range(3)]
+    code = [{0: 5, 1: 6, 2: 7}, {0: 5, 1: 7, 2: 8}, {0: 5, 1: 6, 2: 7}]              # agent 1 says 7 for shape 1, the others for shape 2
+    said = [[[c[o[0]], 20] for o in objs] for c in code]
+    lex = dict(typical=dict(objs=objs, said=[[[9] for _ in objs]] * 3, said_think=said))   # what is spoken: said_think where measured
+    assert clashes(lex, [0, 1, 2]) == dict(shared=3, clash=1, names=round(5 / 3, 3), many=2)
+    assert clashes(lex, [0, 2]) == dict(shared=3, clash=0, names=1.0, many=0)
+    assert clashes(dict(typical=dict(objs=objs[:2], said=said)), [0, 1]) == dict(shared=0, clash=0, names=None, many=0)   # fewer than 3 uses: no word
+
+
+def test_e7_runs(tmp_path):
+    """E7 in training: an adult listener's network stops changing at adulthood while its store keeps changing; a newborn
+    is not frozen until its own adulthood; clash counts and scene readouts are logged without empathy."""
+    c = make('E7', 'limits', 0)
+    assert c.updates == 3550 and (c.agents, c.turnover, c.critical_period, c.empathy, c.familiar_w, c.think_top, c.think_cost, c.world.typical_alone, c.world.reader) == \
+        (10, 225, True, False, 0.0, 16, 0.02, True, 'memory')
+    with pytest.raises(ValueError): TrainCfg(critical_period=True, world=WorldCfg(reader='memory_raw')).validate()
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=22, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=3, reader='memory', typical_alone=True)
+    cfg = TrainCfg(world=w2, **base, **T, adults='none', critical_period=True, think_cost=0.02)
+    out = run(tmp_path / 'E7' / 'limits_s0', cfg, 'cpu', quiet=True)
+    tr = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines()]
+    adult = cfg.nursery_len + cfg.school_len
+    fz = {(e['update'], e['slot']): e for e in tr if e.get('event') == 'freeze'}
+    born = [(e['update'], e['slot']) for e in tr if e.get('event') == 'newborn']
+    assert sorted(k for k in fz if k[0] == adult) == [(adult, i) for i in range(1, 6)]   # slot 0 is reborn the update the founders become adults
+    assert (2 * adult, 0) in fz                                                          # the newborn freezes at its own adulthood
+    alive = [i for i in range(6) if all(s != i for _, s in born)]
+    assert alive == [5]                                                                  # the founder never replaced
+    ck = torch.load(out / 'agents.pt', weights_only=False)
+    a = Agent(World(w2)); a.load_state_dict(ck['agents'][5])
+    w_now = float(sum(p.detach().double().sum() for p in a.listener.parameters()))
+    assert w_now == fz[(adult, 5)]['weights']                                            # not one weight changed after adulthood
+    assert float(a.listener.a_cnt) != fz[(adult, 5)]['store']                            # but the store did
+    nb = {(e['update'], e['slot']): e for e in tr if e.get('event') == 'newborn'}
+    assert fz[(2 * adult, 0)]['weights'] != nb[(adult, 0)]['weights']                    # a child's network learns until its adulthood
+    assert any('len_alone' in e and 'len_dep' in e and 'right_young' in e for e in tr)
+    checks = [json.loads(l) for l in (out / 'checks.jsonl').read_text().splitlines()]
+    assert all({'shared', 'clash', 'names', 'many'} <= set(r['community']['clash_all']) for r in checks)
+
+
+def test_e8_grid_intent(tmp_path, monkeypatch):
+    """E8: with grid_intent the forager is shown the listener's own choice (one-hot) and is paid for fetching it; the
+    listener's loss is on its choice, masked to fetches that went as chosen; walking and the world reward are logged."""
+    from foraging.pick import grid as G
+    c = make('E8', 'grid12', 0)
+    assert (c.grid, c.grid_intent, c.agents, c.turnover, c.updates, c.critical_period, c.adults) == (True, True, 12, 188, 3560, False, 'none')
+    with pytest.raises(ValueError): TrainCfg(grid_intent=True).validate()
+    seen = []
+    orig = G.Grid.rollout
+    def spy(self, foragers, owner, fit, tidx, wrong, radius, T=G.T_MAX, sample=True):
+        seen.append((fit.clone(), tidx.clone()))
+        return orig(self, foragers, owner, fit, tidx, wrong, radius, T=T, sample=sample)
+    monkeypatch.setattr(G.Grid, 'rollout', spy)
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=1, think_k=4, think_refresh=2,
+                new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=14, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=3, reader='memory', typical_alone=True)
+    cfg = TrainCfg(world=w2, **base, **T, adults='none', think_cost=0.02, grid=True, grid_intent=True, grid_ramp=6, grid_T=12)
+    out = run(tmp_path / 'E8' / 'grid12_s0', cfg, 'cpu', quiet=True)
+    assert seen
+    for fit, tidx in seen:                                             # the map shows one object, the chosen one, and pays for it
+        assert ((fit == 0) | (fit == 1)).all() and (fit.sum(1) == 1).all() and (fit.argmax(1) == tidx).all()
+    tr = [json.loads(l) for l in (out / 'train.jsonl').read_text().splitlines() if '"event"' not in l]
+    assert all('fetched' in e and 'chosen_right' in e and 'grid_none' in e for e in tr)
+    assert all(0 <= e['fetched'] <= 1 and not e.get('skipped') for e in tr)
+    assert any(e.get('event') == 'newborn' for e in map(json.loads, (out / 'train.jsonl').read_text().splitlines()))
+    assert (out / 'done').exists()

@@ -18,6 +18,7 @@ and says the best.  Nothing here has a gradient.
 """
 import math
 import torch
+from .world import kind_id
 
 
 class PhraseMemory:
@@ -152,36 +153,59 @@ def speaker_logp_tree(speaker, ctx, tree, budget=2.5e7):
 
 
 @torch.no_grad()
-def think(agent, ep, tree, mode='think', beta=0.1, k=32, idx=None, len_cost=1e-3, g=None, half=True, top=0, top_rows=8192, anchor=None):
+def think(agent, ep, tree, mode='think', beta=0.1, k=32, idx=None, len_cost=1e-3, g=None, half=True, top=0, top_rows=8192, anchor=None, audience=None, audience_rule='mean', partner=None, familiar=None):
     """The thought for the episodes idx of a batch (all if None): tokens [e, L] and the own listener's P(target).
     top > 0 (mode 'think' only): the own listener checks only the `top` tree phrases its own speaker finds likeliest
     (plus the greedy message and the k samples), not every tree phrase. top >= the tree size gives the full thought.
     The listener scores those phrases in chunks of at most `top_rows` messages (a training batch thinks ~1,000
     episodes at once: 64 phrases each in one pass do not fit in a run's GPU memory).
-    anchor (M1h): (slow store, weight gamma); the score gains gamma * store.anchor(m, target) (recall.py SlowStore)."""
+    anchor (M1h): (slow store, weight gamma); the score gains gamma * store.anchor(m, target) (recall.py SlowStore).
+    audience (11 Dec, bare noun): listeners of the other agents; with top > 0 the listener term of the score is their
+    log P(target | m), combined by audience_rule ('mean' or 'min'), in place of the own listener's.  A word may then
+    be dropped only if the others would still understand.  None: the own listener, as before.
+    partner (E6B, empathy.py): the agent's model of a partner judges the candidates, on the partner's view, in place of
+    the own listener.  familiar (E6B): (Familiarity, w); the tree's phrases are ranked by the own speaker's log P plus
+    w * log(1 + times heard for the target's kind), and the score gains the same term.  Both need top > 0."""
     s = (lambda x: x) if idx is None else (lambda x: x[idx])
     spk_in, mf, mm, lis_in, tidx = s(ep['spk_in']), s(ep['map_feats']), s(ep['map_mask']), s(ep['lis_in']), s(ep['tidx'])
     e = len(tidx); sp = agent.speaker; STOP = sp.vocab; dev = tidx.device
+    if (partner is not None or familiar is not None) and not (top > 0 and mode == 'think'): raise ValueError('partner / familiar need mode think with top > 0')
+    judge = partner if partner is not None else agent.listener
+    fam = None
+    if familiar is not None and familiar[1] != 0: fam, fw = familiar; kinds = kind_id(s(ep['T']))
     ctx = sp.see(spk_in, mf, mm)
     toks = [sp(ctx, greedy=True)[0]] + [sp(ctx)[0] for _ in range(k)]
     S = torch.stack(toks, 1)                                                         # [e, k+1, L]
     K1 = S.shape[1]; L = S.shape[2]
-    lis_lp_s = agent.listener(lis_in[:, None].expand(-1, K1, -1, -1).reshape(e * K1, *lis_in.shape[1:]), S.view(e * K1, L))[0] \
+    lis_lp_s = judge(lis_in[:, None].expand(-1, K1, -1, -1).reshape(e * K1, *lis_in.shape[1:]), S.view(e * K1, L))[0] \
         .log_softmax(-1).view(e, K1, -1).gather(2, tidx[:, None, None].expand(-1, K1, 1)).squeeze(2)
     spk_lp_s = sp(ctx[:, None].expand(-1, K1, -1).reshape(e * K1, -1), forced=S.view(e * K1, L))[1].view(e, K1)
     len_s = (S != STOP).long().cumprod(2).sum(2).float()
+    if audience and not (top > 0 and mode == 'think' and tree is not None): raise ValueError('audience needs mode think with top > 0')
     if mode == 'samples_only' or tree is None:
         lis, spk, ln, C = lis_lp_s, spk_lp_s, len_s, S
     elif top > 0 and mode == 'think':
         spk_t = speaker_logp_tree(sp, ctx, tree)                                    # [e, M]
-        sel = spk_t.topk(min(top, spk_t.shape[1]), 1).indices                        # [e, kk]: the speaker's likeliest phrases
+        rank = spk_t if fam is None else spk_t + fw * fam.score(kinds, tree['tok'])
+        sel = rank.topk(min(top, spk_t.shape[1]), 1).indices                         # [e, kk]: the speaker's likeliest (and most familiar) phrases
         Ct = tree['tok'][sel]; kk = sel.shape[1]                                     # [e, kk, L]
         lis_t = torch.empty(e, kk, device=dev); step = max(1, top_rows // kk)
         for a in range(0, e, step):
             b = min(e, a + step); li = lis_in[a:b]
-            lis_t[a:b] = agent.listener(li[:, None].expand(-1, kk, -1, -1).reshape((b - a) * kk, *li.shape[1:]), Ct[a:b].reshape((b - a) * kk, L))[0]                 .log_softmax(-1).view(b - a, kk, -1).gather(2, tidx[a:b, None, None].expand(-1, kk, 1)).squeeze(2)
+            lis_t[a:b] = judge(li[:, None].expand(-1, kk, -1, -1).reshape((b - a) * kk, *li.shape[1:]), Ct[a:b].reshape((b - a) * kk, L))[0]                 .log_softmax(-1).view(b - a, kk, -1).gather(2, tidx[a:b, None, None].expand(-1, kk, 1)).squeeze(2)
         C = torch.cat((S, Ct), 1); lis = torch.cat((lis_lp_s, lis_t), 1)
         spk = torch.cat((spk_lp_s, spk_t.gather(1, sel)), 1); ln = torch.cat((len_s, tree['depth'].float()[sel]), 1)
+        if audience:                                                                 # the others judge every candidate
+            kc = C.shape[1]; step = max(1, top_rows // kc); per = []
+            for ls in audience:
+                o = torch.empty(e, kc, device=dev)
+                for a in range(0, e, step):
+                    b = min(e, a + step); li = lis_in[a:b]
+                    o[a:b] = ls(li[:, None].expand(-1, kc, -1, -1).reshape((b - a) * kc, *li.shape[1:]), C[a:b].reshape((b - a) * kc, L))[0] \
+                        .log_softmax(-1).view(b - a, kc, -1).gather(2, tidx[a:b, None, None].expand(-1, kc, 1)).squeeze(2)
+                per.append(o)
+            per = torch.stack(per)
+            lis = per.mean(0) if audience_rule == 'mean' else per.min(0).values
     else:
         T = tree['tok']
         lis_t = listener_logp_all(agent.listener, lis_in, tidx, T, half=half) if mode != 'random_phrase' else None
@@ -195,6 +219,7 @@ def think(agent, ep, tree, mode='think', beta=0.1, k=32, idx=None, len_cost=1e-3
         score = spk - (-u.log()).log()
     else:
         score = lis + beta * spk - len_cost * ln
+        if fam is not None: score = score + fw * fam.score(kinds, C)       # C is set whenever familiar is (top > 0)
         if anchor is not None and anchor[1] != 0:                                    # M1h: what the slow store says the words were about
             store, gamma = anchor; tf = spk_in[:, :store.gm.shape[0]]                   # the speaker knows the target's features
             an = store.anchor(C, tf) if C is not None else torch.cat((store.anchor(S, tf), store.anchor(tree['tok'], tf)), 1)

@@ -155,3 +155,134 @@ EXPERIMENTS['M1G'] = dict(
 # bias against new nouns.
 EXPERIMENTS['M1H'] = dict(
     memory_speaker_anchor=dict(EXPERIMENTS['M1G']['memory_speaker'], anchor=0.1))
+# 10 Dec: G1, the grid (grid.py).  M1H's community (memory listener, thinking speaker with the slow store's anchor), but the
+# listener now fetches the object by walking a 15 x 15 grid with a 5 x 5 view.  Two settings change, both chosen offline
+# on M1H's saved agents: the cheaper thought (the network's 64 likeliest phrases: on arrival 0.02-0.08 less understood,
+# nothing else changed) and a thought word cost of 0.05 (bare noun for typical objects 0.00 -> 1.00, departures
+# unchanged).  6,000 updates: after the last naming and modelling (3,700-3,900) the adults never return, so the run
+# ends with ~2,100 updates without them (the persistence test, single run).
+EXPERIMENTS['G1'] = dict(
+    grid_memory=dict(EXPERIMENTS['M1H']['memory_speaker_anchor'], grid=True, think_top=64, think_cost=0.05, updates=6000))
+# 10 Dec: G1P, the control for G1's drift.  G1 lost most value words within ~500 updates whenever the adults were away
+# (M1H kept 15/15).  G1 changed three things from M1H: the grid, the cheaper thought and the thought word cost.  G1P is
+# G1 without the grid, to update 2,000 (which covers the first long adult-free stretch, 1,000-1,600): if the value words
+# survive, the grid is the cause; if they collapse, the thought settings are.
+EXPERIMENTS['G1P'] = dict(
+    pick_memory=dict(EXPERIMENTS['G1']['grid_memory'], grid=False, updates=2000))
+# 10 Dec: N1, the newcomer check.  G1's agents drifted into a code of their own after the adults left (value words
+# 3-5/15, agreement ~0.5).  Is that code a language that can be passed on?  Carry on from G1's last checkpoint (6,000)
+# with slot 0 replaced by a newborn; nothing else changes (the grid, the thought settings).  The newborn learns from
+# the four G1 agents alone (it imitates their messages and plays with them); its forager starts at radius 2 by its age.
+# 1,500 updates: the newborn is adult at age 1,300 (nursery 900 + school 400).  Read: does the newborn speak the
+# elders' code (match to their modal lexicon, plain and thinking), and do the elders understand it (and it them)?
+EXPERIMENTS['N1'] = dict(
+    newborn=dict(EXPERIMENTS['G1']['grid_memory'], resume='results/pick/G1/grid_memory_s0', newborn_slots=[0], updates=7500))
+# 10 Dec: G1Q, which of G1's two thought settings broke the shared phrases?  With G1P (top-64 and cost 0.05, no grid) and
+# M1H (full thought, cost 0.001) these make the 2 x 2: full thought with cost 0.05, and top-64 with cost 0.001.
+EXPERIMENTS['G1Q'] = dict(
+    full_cost=dict(EXPERIMENTS['G1P']['pick_memory'], think_top=0),
+    top_nocost=dict(EXPERIMENTS['G1P']['pick_memory'], think_cost=1e-3))
+# 10 Dec: G2, generations on the grid.  G1Q: the thought word cost 0.05 broke the shared phrases (agreement 0.58 at 1,400
+# with the full thought); the cheaper thought with the old cost (0.001) held them.  So G1 with think_cost 0.001, and a
+# life cycle once every noun has arrived (the last naming and modelling end at 3,900): from 4,000 the oldest agent is
+# replaced by a newborn every 450 updates (an agent lives 2,250; adult at 1,300).  The founders are gone by 5,800 and by
+# 9,000 every agent is a newborn's newborn or later.  Newborns learn from adult agents only (the scripted adults never
+# return); a newborn's forager starts at radius 2 by its age.  Known flaw kept: no bare noun for typical objects.
+EXPERIMENTS['G2'] = dict(
+    generations=dict(EXPERIMENTS['G1']['grid_memory'], think_cost=1e-3, turnover=450, turnover_from=4000, updates=9000))
+# 11 Dec: E5M, emergence with today's agents (E5 redone; the old E5 used the plain speaker and found a shared code with
+# no reusable words).  G2's community in the pick game (no grid): memory listener, thinking speaker (top-64, word cost
+# 0.001) with the slow store's anchor, a life cycle (an agent replaced every 450 updates from 1,300, when the founders
+# are adults) and a bottleneck (a newborn's nursery is about every typical kind and half the others).  Nobody ever
+# says "shape + part + value":
+#   holistic       the first adults say a random 3-symbol name per kind, no shared parts; they also name the late nouns
+#   no_adults      no adults at all: the founders start silent, and the late nouns just appear (is a word coined?)
+#   holistic_plain the control: holistic without the thought, its phrase memory or the anchor (the old E5's speaker)
+# Read: agreement between the agents' spoken phrases; never-met objects understood; whether a symbol stands for a
+# shape, a part or a value across kinds, by generation.  9,000 updates: the founders are gone by 3,100.
+E5M = dict(EXPERIMENTS['G1P']['pick_memory'], think_cost=1e-3, turnover=450, bottleneck=0.5, updates=9000)
+EXPERIMENTS['E5M'] = dict(
+    holistic=dict(E5M, adults='holistic'),
+    no_adults=dict(E5M, adults='none'),
+    holistic_plain=dict(E5M, adults='holistic', think='none', think_share=0.25, think_top=0, think_chunk=0, anchor=0.0,
+                        habit=0.0, battery_think=False))
+# 11 Dec: B1, the bare noun in training.  Offline (scratch aud_check.py) a thought judged by the other agents' listeners
+# (mean log P) with word cost 0.05 said the bare noun for every typical object whose noun was known (G2 agents 1.00, G1Q
+# agents 0.90 with one noun not yet learned) and kept the full phrase for departures.  The same cost with the own listener
+# looked as good offline but broke the shared phrases in training (G1Q full_cost, G1P).  B1 is G1Q top_nocost with the
+# audience and cost 0.05, to 2,000: does agreement hold (>= 0.9) while typical objects get a bare noun?
+EXPERIMENTS['B1'] = dict(
+    audience=dict(EXPERIMENTS['G1Q']['top_nocost'], think_cost=0.05, think_audience='mean'))
+# 11 Dec: E6A, emergence with a price on dialects.  E5M (stopped at ~2,150) showed agents that understand each other (0.93
+# on never-met objects in no_adults) while each speaks its own phrases (agreement 0.05-0.11): a listener's store holds every
+# dialect, so babbling cost nothing.  Here a thought is scored by how well the OTHER agents' listeners would understand it
+# (the mean of their log P, as in B1) instead of the speaker's own: the speaker cannot know who listens, so only a phrase
+# everyone gets scores well.  One change from E5M (word cost stays 0.001).
+EXPERIMENTS['E6A'] = dict(
+    no_adults=dict(EXPERIMENTS['E5M']['no_adults'], think_audience='mean'),
+    holistic=dict(EXPERIMENTS['E5M']['holistic'], think_audience='mean'))
+# 11 Dec: E6B, emergence with empathy and imitation (foraging/pick/empathy.py).  E6A's audience (the other agents'
+# listeners judging a thought) was unnatural and 2-4x slower; stopped.  Here each agent judges a thought with its own
+# model of a partner: a copy of its own listener made at adulthood ("the other is like me"), corrected by what partners
+# actually pick, used on the partner's view.  The tree's phrases are ranked, and scored, also by how often the agent
+# heard each phrase for the target's kind (weight 0.25 on log(1 + count)): say it the way it was said to you.  Word
+# cost 0.02 (a short form survives only where the partner model says partners get it), top-16 phrases (speed).
+# No adults (the founders start silent); life cycle and bottleneck as E5M; 3,000 updates.  Read: agreement,
+# never-met structure by generation, calibration (cal_partner vs cal_self: does the partner model predict partners'
+# picks better than the own listener?), bare noun on typical objects, seconds per update.
+EXPERIMENTS['E6B'] = dict(
+    no_adults=dict(EXPERIMENTS['E5M']['no_adults'], empathy=True, familiar_w=0.25, think_cost=0.02, think_top=16, updates=3000))
+# 11 Dec: E6C, empathy towards a specific listener.  E6B's one partner model stood for "a partner" and never parted from
+# the agent's own listener (cal_partner = cal_self = 0.996): every partner it met spoke the same code.  Here each agent
+# keeps one model per other agent, copied from its own listener at adulthood (and again whenever that slot gets a
+# newborn: "a new person, assume they are like me"), corrected only by that agent's picks, and a thought is judged by
+# the model of the listener it is for.  Towards a newborn short or rare forms should fail and fuller, commoner phrases
+# win; towards an elder short forms should survive.  Scenes: a typical target without the same-shape contrast (half of
+# them, contrast 0.5) now has no other object of its shape, so the noun alone is enough there and not in the other half.
+# Otherwise E6B.  Read: cal_partner_young / cal_self_young (do models of newborns part from the self?), len_young vs
+# len_adult, bare_alone vs bare_contrast (and by listener), newborn match to elders by age (E6B: ~0.6 until age ~1,000),
+# agreement, never-met structure, seconds per update.
+EXPERIMENTS['E6C'] = dict(
+    no_adults=dict(EXPERIMENTS['E6B']['no_adults'], empathy_each=True, partner_from='school',
+                   world=dict(EXPERIMENTS['E6B']['no_adults'].get('world', {}), typical_alone=True)))
+# 11 Dec, 23:19, E6C restarted (first try stopped at 1,200: results/pick/E6C_v1_stopped1200).  The review found that in
+# E6B a newborn understands the elders within ~50 updates, but speaks like them only from age ~1,000: the slow part is
+# speaking, which starts at age 900, while models came only at adulthood (1,300).  Now an agent gets its models when it
+# starts speaking (partner_from='school').  The battery thinks each episode to one other agent in turn, judged by the
+# model of that agent (as in training; before, the battery judged with the own listener, so it could not show what the
+# models do), and reports alone_bare_think: the bare noun for typical objects in scenes where the noun alone is enough
+# (the lexicon pools always have the same-shape contrast).
+# 12 Dec: E7, limited capacity (notes/progress.md, "design E7").  Private codes win the game; people share a code because
+# keeping track of everyone's words costs memory and processing.  In E5M the listeners' memories were full of clashes
+# (one symbol, different shapes for different speakers) and still understood 0.97: the scene, redundant phrases, a
+# network retrained on these scenes every update and a tiny community made confusion free.  Two limits:
+#   critical period: at adulthood (1,300) a listener's network stops learning; its store keeps working, so adults still
+#     learn words through memory but not new ways of reading tangled memories;
+#   10 agents (turnover 225: a life of 2,250 updates; 3,550 updates so that every founder is replaced, 10 newborns).
+# No helpers: E5M no_adults (no familiarity, no partner models, thoughts judged by the own listener) with E6B's speed
+# settings (top-16, word cost 0.02) and the noun-alone scenes (world.typical_alone).  Compare with E5M no_adults
+# (agreement 0.05-0.11).  Read: spoken agreement, community clash_all / clash_elders, right by listener age, newborn
+# match by age, never-met structure, alone_bare_think, seconds per update.
+EXPERIMENTS['E7'] = dict(
+    limits=dict(EXPERIMENTS['E5M']['no_adults'], think_top=16, think_cost=0.02, updates=3550, agents=10, turnover=225,
+                critical_period=True, world=dict(EXPERIMENTS['E5M']['no_adults'].get('world', {}), typical_alone=True)))
+# 12 Dec: E7 limits gave one shared noun per shape, unchanged from 1,800 to 3,550 through a full turnover; it changed five
+# things at once.  Two controls, each removing one limit:
+#   no_critical: listeners keep learning all life (the critical period off);
+#   five: 5 agents (turnover 450: the same 2,250-update life, the same share of newborns, a full turnover by 3,550).
+EXPERIMENTS['E7']['no_critical'] = dict(EXPERIMENTS['E7']['limits'], critical_period=False)
+EXPERIMENTS['E7']['five'] = dict(EXPERIMENTS['E7']['limits'], agents=5, turnover=450)
+# 12 Dec: E7 controls.  no_critical kept E7's language exactly (one noun per shape, 0 clashes, the same 8 words, stable
+# through a full turnover); five gave 1.9-2.25 names per shape and wobbling words.  The agent count matters, the critical
+# period does not (the nouns were set before the first freeze).  E8: does it hold on the grid?  E7 no_critical with the
+# listener fetching the object on the 15 x 15 grid (G1's grid, radius ramp 2 -> 6 over 400 updates; a newborn's forager
+# starts fresh, its radius by its age), 12 agents, turnover 188 (a life of 2,256), 3,560 updates (a full turnover by 3,556).
+# The critical period is left out: it changed nothing and the grid does not support it.
+EXPERIMENTS['E8'] = dict(
+    grid12=dict(EXPERIMENTS['E7']['no_critical'], grid=True, grid_intent=True, agents=12, turnover=188, updates=3560))
+# (12 Dec, 22:40: the first E8, without grid_intent, sat at chance for 1,525 updates: the forager learned to grab the nearest
+# object since the wordless listener's beliefs said nothing, so the message never mattered.  results/pick/E8/grid12_v1_deadlock.)
+# 12 Dec: E7 five agreed 0.87 (E5M no_adults 0.05-0.11, also 5 agents).  Which of E7's other changes closed the gap?
+#   cost: the thought's symbol cost back to E5M's 0.001;  top: the thought's candidates back to E5M's 64.
+EXPERIMENTS['E7']['five_cost'] = dict(EXPERIMENTS['E7']['five'], think_cost=1e-3)
+EXPERIMENTS['E7']['five_top'] = dict(EXPERIMENTS['E7']['five'], think_top=64)

@@ -31,7 +31,7 @@ Listening (per agent as speaker, the others as listeners), on maps with every fo
   the part word, of the shape foil the noun; for relations a pick of the landmark means word order was not
   heard, of the twin the relation.  `heard_value` = right / (right + value-foil picks), and so on.
 """
-import itertools
+import collections, itertools
 import numpy as np
 import torch
 from .world import (World, R_OTHER, NV, NPART, TYP, TRAIN, HELD, RELEASE, REQ_KIND, REQ_CAT, REQ_REL, ROLE_NAMES,
@@ -40,7 +40,7 @@ from .adults import Adults
 
 
 LATE_POOLS = tuple(f'late{j}' for j in range(12))                  # M1d: the one-part variants of each late noun
-THINK_POOLS = ('train1', 'held1', 'train2', 'held2', 'fresh2', 'newnoun1', 'newnoun_met', 'newnoun_held') + LATE_POOLS
+THINK_POOLS = ('typical', 'train1', 'held1', 'train2', 'held2', 'fresh2', 'newnoun1', 'newnoun_met', 'newnoun_held') + LATE_POOLS
 NOUN_POOLS = ('newnoun1', 'newnoun_met', 'newnoun_held') + LATE_POOLS
 # names added later get their own seeds, so the older pools keep their maps
 LATER_NAMES = ('newnoun_met', 'newnoun_held', 'lex_newnoun_met', 'lex_newnoun_held', 'noun_words') + LATE_POOLS + tuple('lex_' + k for k in LATE_POOLS)
@@ -68,6 +68,32 @@ def find_words(msgs, member):
         j = int(np.argmax(p_in - p_out - 1e-6 * np.array([len(g) for g in vocab])))     # ties: the shorter word
         out.append((vocab[j], float(p_in[j]), float(p_out[j])))
     return out
+
+
+def clashes(lex, agents, pools=('typical', 'train1', 'held1'), min_n=3):
+    """E7: how tangled the agents' codes are.  For each agent, each first symbol's shape (the majority over the objects
+    it starts a message for, if it starts at least min_n); messages are what is spoken (`said_think` where measured,
+    else `said`).  Returns shared (first symbols with a shape for more than one of `agents`), clash (of those, the ones
+    whose shape differs between agents: A says X for cups, B for spoons), names (mean number of different first
+    symbols per shape across agents) and many (shapes with more than one)."""
+    own = {i: collections.defaultdict(collections.Counter) for i in agents}
+    for p in pools:
+        if p not in lex: continue
+        S = lex[p].get('said_think', lex[p]['said'])
+        for k, o in enumerate(lex[p]['objs']):
+            for i in agents:
+                m = S[i][k]
+                if len(m): own[i][m[0]][o[0]] += 1
+    maps = {i: {s: c.most_common(1)[0][0] for s, c in own[i].items() if sum(c.values()) >= min_n} for i in agents}
+    syms = set().union(*[set(m) for m in maps.values()]) if maps else set()
+    users = {s: [maps[i][s] for i in agents if s in maps[i]] for s in syms}
+    shared = [s for s, u in users.items() if len(u) > 1]
+    names = collections.defaultdict(set)
+    for m in maps.values():
+        for s, sh in m.items(): names[sh].add(s)
+    return dict(shared=len(shared), clash=sum(len(set(users[s])) > 1 for s in shared),
+                names=round(float(np.mean([len(v) for v in names.values()])), 3) if names else None,
+                many=sum(len(v) > 1 for v in names.values()))
 
 
 def spearman(a, b):
@@ -159,7 +185,9 @@ class Battery:
           switched   of the borrowed messages: share that use the late noun once the lookalike is there
           name       share of speakers whose message for the late noun's typical object is the adults' name for it
         A noun's word is what the speaker says for the typical object, if that is one or two symbols (and, for the
-        late noun, not also its word for an old noun).
+        late noun, not also its word for an old noun).  If it says three or more (a speaker that describes even the
+        typical object, M1h), the word is its first symbol: the head of the phrase.  (Before 10 Dec a longer phrase
+        gave no word, so own_noun and borrowed read 0 whatever was said.)
         M1d: pools = {pool: its late noun's shape}; the 'old' nouns are then every other noun that has arrived."""
         d, N, S = self.device, len(agents), self.cfg.n_shapes; proto = self.w.proto; n = self.cfg.n_obj
         if pools is None: pools = dict(newnoun_met=S - 1, newnoun_held=S - 1)
@@ -167,7 +195,7 @@ class Battery:
         arrived = list(range(S - L)) + [S - L + j for j in range(L) if states[j] != 'locked']
         typ = torch.cat((torch.arange(S, device=d)[:, None], proto, torch.zeros(S, 1, dtype=torch.long, device=d)), 1)
         epw = self.build('noun_words', typ, S, released, 'free')
-        words = [[m if 1 <= len(m) <= 2 else None for m in strip(agents[i].speak(epw, greedy=True)[0], self.STOP)] for i in range(N)]
+        words = [[m if 1 <= len(m) <= 2 else (m[:1] if len(m) > 2 else None) for m in strip(agents[i].speak(epw, greedy=True)[0], self.STOP)] for i in range(N)]
         g = torch.Generator().manual_seed(77 + self.seed)
         def hear(spk, ep, tok):
             B = len(tok); others = [j for j in range(N) if j != spk and j in elders] or [j for j in range(N) if j != spk]
@@ -246,6 +274,15 @@ class Battery:
                              said=[strip(agents[i].speak(ep, greedy=True)[0], self.STOP) for i in range(N)])
             if think is not None and name in THINK_POOLS:
                 lex[name]['said_think'] = [strip(think(i, ep)[0], self.STOP) for i in range(N)]
+        alone_think = None
+        if think is not None and getattr(self.cfg, 'typical_alone', False) and 'typical' in P:
+            # E6C: the typical objects in scenes where the noun alone is enough (no contrast, no other object of the shape).
+            # Not a lexicon pool: the other pools, their maps and every other measure stay as before.
+            self.w.set_state(released, noun); self.w.g.manual_seed(100003 * 300 + self.seed)
+            O = P['typical']
+            ep = self.w.episode(len(O), self.cfg.dev, self.cfg.two_part, 1.0, req=torch.full((len(O),), REQ_KIND, device=self.device),
+                                targets=O, all_foils=True, no_contrast=True)
+            alone_think = [strip(think(i, ep)[0], self.STOP) for i in range(N)]
         if cfg.p_category > 0:
             q = torch.arange(NPART * NV, device=self.device) // NV; v = torch.arange(NPART * NV, device=self.device) % NV
             ep = self.build('lex_category', None, NPART * NV, released, noun, req=REQ_CAT, qv=(q, v))
@@ -306,6 +343,11 @@ class Battery:
                                                   for (q, v), m in zip(vals, lex['category']['said'][i])]))
             typ = lex['typical']['said'][i]
             sp['typical_bare'] = r3(np.mean([len(m) == 1 for m in typ]))
+            if 'said_think' in lex['typical']:                                   # E6C: the bare noun in what the agents actually say
+                sp['typical_bare_think'] = r3(np.mean([len(m) == 1 for m in lex['typical']['said_think'][i]]))   # (all foils: the contrast is always there)
+            if alone_think is not None:                                          # E6C: typical objects with no other of their shape
+                sp['alone_bare_think'] = r3(np.mean([len(m) == 1 for m in alone_think[i]]))
+                sp['alone_len_think'] = r3(np.mean([len(m) for m in alone_think[i]]))
             key = [m for k in ('typical', 'train1') for m in lex[k]['said'][i]]; core.append(key)
             if i in self.prev and len(self.prev[i]) == len(key): sp['stable'] = r3(np.mean([a == b for a, b in zip(self.prev[i], key)]))
             first = {m[0] for m in key if m}; rest = {t for m in key for t in m[1:]}
@@ -323,6 +365,8 @@ class Battery:
             row['community']['retained'] = r3(np.mean([a == b for a, b in zip(self.founders, modal_lex)]))
             row['community']['match_founders'] = [r3(np.mean([a == b for a, b in zip(core[i], self.founders)])) for i in range(N)]
         self.modal_lex = modal_lex
+        row['community']['clash_all'] = clashes(lex, list(range(N)))                    # E7: tangles between codes
+        if len(elders) > 1: row['community']['clash_elders'] = clashes(lex, elders)
         # ------------------------------------------------------------ what is heard
         tests = [(k, self.build(k, O, self.n, released, noun)) for k, O in P.items() if k != 'frequent']
         if cfg.number > 0:
@@ -370,7 +414,7 @@ class Battery:
             xs = [xs[i] for i in elders if xs[i] is not None]
             return r3(np.mean(xs)) if xs else None
         S = dict(consistency=mean([s['consistency'] for s in speaking]), value_words=mean([s['value_words'] for s in speaking]),
-                 nouns=mean([s['nouns'] for s in speaking]), typical_bare=mean([s['typical_bare'] for s in speaking]),
+                 nouns=mean([s['nouns'] for s in speaking]), typical_bare=mean([s['typical_bare'] for s in speaking]), typical_bare_think=mean([s.get('typical_bare_think') for s in speaking]), alone_bare_think=mean([s.get('alone_bare_think') for s in speaking]), alone_len_think=mean([s.get('alone_len_think') for s in speaking]),
                  stable=mean([s.get('stable') for s in speaking]), agreement=row['community']['agreement'],
                  gain=mean([l['trainlike']['gain'] for l in listening]))
         for name, _ in tests:
@@ -395,7 +439,7 @@ class Battery:
 def summary_line(row):
     S = row['mean']; g = lambda k: '  -  ' if S.get(k) is None else f'{S[k]:.2f}'
     s = (f"u {row['update']:5d} | words: consistency {g('consistency')} value-words {g('value_words')}/15 nouns {g('nouns')} | "
-         f"own-word held1 {g('own_word_held1')} | bare typical {g('typical_bare')} | agree {g('agreement')} stable {g('stable')} | "
+         f"own-word held1 {g('own_word_held1')} | bare typical {g('typical_bare')} (thought {g('typical_bare_think')}, noun alone enough {g('alone_bare_think')}) | agree {g('agreement')} stable {g('stable')} | "
          f"train1 L/A/B {g('train1_learned')}/{g('train1_adults')}/{g('train1_blocked')} | held1 L/A/B {g('held1_learned')}/{g('held1_adults')}/{g('held1_blocked')} | "
          f"heard value {g('held1_heard_value_adults')} part {g('held1_heard_part_adults')} noun {g('held1_heard_noun_adults')} (held1, adults)")
     for k, label in (('fresh2', 'fresh2'), ('held2', 'held2'), ('newnoun1', 'new noun'), ('category', 'category'), ('category_held', 'cat held'), ('relation', 'relation'), ('plural', 'plural')):

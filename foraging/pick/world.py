@@ -43,6 +43,7 @@ class WorldCfg:
     dev: float = 0.3            # final share of objects that depart
     two_part: float = 0.0       # final share of departures that are in two parts
     contrast: float = 0.5       # chance of the same-shape contrast
+    typical_alone: bool = False # E6C: a typical target without the contrast has no other object of its shape (the noun alone is enough)
     odd0: float = 0.3           # chance of each foil in the nursery
     odd1: float = 0.9           # ... after school
     value_foil: bool = True
@@ -298,7 +299,7 @@ class World:
         i, has = self._pick(valid)
         return C[r, i], has
 
-    def build_kind(self, T, dev, two, odd, all_foils=False):
+    def build_kind(self, T, dev, two, odd, all_foils=False, no_contrast=False):
         """Maps for kind requests.  T [B, 5] targets.  Returns objs [B, n, 5], roles [B, n] (slot 0 is the target;
         not yet shuffled)."""
         cfg, B, d, n = self.cfg, len(T), self.device, self.cfg.n_obj
@@ -317,7 +318,8 @@ class World:
         C_dep[:, 4] = cnt
         isdep = (C_dep[:, 1:4] != self.proto[s]).any(1)
         C = torch.where((nd == 0)[:, None], C_dep, self._typical(s, cnt))
-        put(1, C, use(cfg.contrast) & ((nd > 0) | (isdep & (dev > 0))), R_CONTRAST)      # no departures before the learner meets them
+        put(1, C, use(cfg.contrast) & ((nd > 0) | (isdep & (dev > 0))) & ~((nd == 0) & no_contrast), R_CONTRAST)      # no departures before the learner meets them
+        # (no_contrast, E6C battery: a typical target gets no contrast; with typical_alone the noun alone is then enough)
         dep = nd > 0
         # 2 shape foil: another shape departing the same way
         base = self.proto[None].expand(B, self.S, NPART).clone()
@@ -375,6 +377,15 @@ class World:
             alt = self._typical(self._other_shape(s[:, None]))[:, None].expand(-1, n - 1, -1)
             objs[:, 1:] = torch.where(same[..., None], alt, objs[:, 1:])
             roles[:, 1:] = torch.where(same, torch.full_like(roles[:, 1:], R_OTHER), roles[:, 1:])
+        if cfg.typical_alone:                                          # E6C: two kinds of typical scene, half each (contrast 0.5):
+            alone = (nd == 0) & (roles[:, 1] != R_CONTRAST)            # with the same shape departing, or with no other of its shape
+            for k in range(1, n):
+                bad = alone & (objs[:, k, 0] == s)
+                for _ in range(30):
+                    if not bad.any(): break
+                    R = self.sample(dev, two)
+                    objs[:, k] = torch.where(bad[:, None], R, objs[:, k]); bad = bad & (objs[:, k, 0] == s)
+                if bad.any(): objs[:, k] = torch.where(bad[:, None], self._typical(self._other_shape(s[:, None])), objs[:, k])
         return objs, roles
 
     def build_category(self, B, dev, two, odd, all_foils=False, carrier='allowed', qv=None):
@@ -437,7 +448,7 @@ class World:
         return torch.stack(objs, 1), roles, X, Y
 
     # ------------------------------------------------------------------ episodes
-    def episode(self, B, dev, two, odd, req=None, targets=None, pool=None, all_foils=False, carrier='allowed', qv=None):
+    def episode(self, B, dev, two, odd, req=None, targets=None, pool=None, all_foils=False, carrier='allowed', qv=None, no_contrast=False):
         """A batch of episodes.  dev, two, odd: per-episode tensors [B] (or floats).  req [B]: request types
         (drawn from the config's shares if None).  targets [B, 5]: kind-request targets (analysis; they need not
         be allowed).  qv: (parts [B], values [B]) for category requests (analysis).  pool [B, NK]: kinds a kind-request target may be (the learning bottleneck).
@@ -461,7 +472,7 @@ class World:
                 Tf = torch.cat((self.K.parts_of(self.frequent[self._randint(len(self.frequent), (B,))]), torch.zeros(B, 1, dtype=torch.long, device=d)), 1)
                 T = torch.where(fr[:, None], Tf, T)
         else: T = targets.to(d)
-        objs, roles = self.build_kind(T, dev, two, odd, all_foils)
+        objs, roles = self.build_kind(T, dev, two, odd, all_foils, no_contrast)
         land = torch.zeros_like(T); cq = torch.zeros(B, dtype=torch.long, device=d); cv = torch.zeros_like(cq)
         valid = torch.ones(B, dtype=torch.bool, device=d)
         ring = torch.zeros(B, dtype=torch.bool, device=d)
