@@ -1,13 +1,16 @@
 """Scout and forager networks.  Each is a recurrent actor-critic that can listen
 (message encoder) and, where the stage allows, speak (word decoder).  Only the
 integer symbols they emit ever reach the other agent."""
+import os
 import torch
 from torch import nn
 import torch.nn.functional as F
 from torch.distributions import Categorical
 from .env import NCH, SIZE, NACT
 
-VOCAB, MAX_LEN = 16, 8           # symbols 0..15; STOP = 16; BOS = 17
+# symbols 0..VOCAB-1; STOP = VOCAB; BOS = VOCAB + 1.  16 unless ALKOG_VOCAB is set before import (the bigger
+# prototype world needs more symbols); every study takes STOP from here.
+VOCAB, MAX_LEN = int(os.environ.get('ALKOG_VOCAB', 16)), 8
 STOP = VOCAB
 
 

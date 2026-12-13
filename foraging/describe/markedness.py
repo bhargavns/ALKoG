@@ -29,8 +29,8 @@ import numpy as np
 import torch
 from foraging.objects.train import play, speak
 from . import analysis as A
-from .env import NP, NV, PARTS, PART_NAMES, parts, part_features, N_OBJ, FEAT
-from .prototype import ProtoWorld, PROTO, OWNER, HELD_DEP, HELD_KINDS, TYPICAL_KINDS, ALL_DEPARTURES, departure, describe_kind
+from .env import NP, NV, N_SHAPE, PARTS, PART_NAMES, parts, part_features, N_OBJ, FEAT
+from .prototype import ProtoWorld, PROTO, OWNS, HELD_DEP, HELD_KINDS, TYPICAL_KINDS, ALL_DEPARTURES, departure, describe_kind
 
 N = 4096
 TRAIN_DEPARTURES = ALL_DEPARTURES[~torch.isin(ALL_DEPARTURES, HELD_KINDS)]   # [45]
@@ -87,18 +87,18 @@ def best_word(inside, outside):
 
 
 def lexicon(K):
-    deps = [(s, q, v) for s in range(NV) for q in range(1, NP) for v in range(NV) if v != int(PROTO[s, q])]
+    deps = [(s, q, v) for s in range(N_SHAPE) for q in range(1, NP) for v in range(NV) if v != int(PROTO[s, q])]
     held = {(s, q, v) for s, q, v in HELD_DEP.nonzero().tolist()}
-    typ = dict(zip(range(NV), message_of(K, TYPICAL_KINDS.tolist())))
+    typ = dict(zip(range(N_SHAPE), message_of(K, TYPICAL_KINDS.tolist())))
     dm = dict(zip(deps, message_of(K, [int(departure(s, q, v)) for s, q, v in deps])))
     train = [d for d in deps if d not in held]
     res = dict(typical={PARTS[0][s]: ' '.join(map(str, m)) or '(silence)' for s, m in typ.items()})
     res['departures'] = {describe_kind(int(departure(*d))): ' '.join(map(str, dm[d])) or '(silence)' for d in deps}
     # nouns: specific to a shape across its typical and departing training messages
     nouns = {}
-    for s in range(NV):
+    for s in range(N_SHAPE):
         mine = [typ[s]] + [dm[d] for d in train if d[0] == s]
-        other = [typ[t] for t in range(NV) if t != s] + [dm[d] for d in train if d[0] != s]
+        other = [typ[t] for t in range(N_SHAPE) if t != s] + [dm[d] for d in train if d[0] != s]
         nouns[s] = best_word(mine, other)
     res['nouns'] = {PARTS[0][s]: {k: v for k, v in w.items() if k != 'gram'} for s, w in nouns.items()}
     res['n_nouns'] = sum(w['ok'] for w in nouns.values())
@@ -118,8 +118,9 @@ def lexicon(K):
             w = best_word(mine, other); key = f'{PART_NAMES[q]} {PARTS[q][v]}'
             vw[key] = w
             if w['gram'] is not None:
-                owner = int(OWNER[q, v])                               # the shape whose prototype has this value
-                marked[key] = dict(said_when_departing=w['present'], said_when_typical=float(w['gram'] in A.ngrams(typ[owner])))
+                owners = OWNS[:, q, v].nonzero()[:, 0].tolist()          # the shapes whose prototype has this value
+                marked[key] = dict(said_when_departing=w['present'],
+                                   said_when_typical=float(np.mean([w['gram'] in A.ngrams(typ[o]) for o in owners])))
     res['value_words'] = {k: {a: b for a, b in w.items() if a != 'gram'} for k, w in vw.items()}
     res['n_value_words'] = sum(w['ok'] for w in vw.values())
     ok = [k for k in marked if vw[k]['ok']]
@@ -156,8 +157,8 @@ def line(name, r):
     return (f"{name:14s} right {R['normal']['right']:.2f} (typical {R['normal']['typical']:.2f}, departing {R['normal']['departing']:.2f}) "
             f"blk {R['blocked']['right']:.2f} | foils {R['foils']['right']:.2f} vs blk {R['foils_blocked']['right']:.2f} | "
             f"value foils {R['value_foils']['right']:.2f} vs blk {R['value_foils_blocked']['right']:.2f} | held-out {R['held_out']['right']:.2f} vs blk {R['held_out_blocked']['right']:.2f} | "
-            f"nouns {L['n_nouns']}/5 (distinct typical {L['distinct_typical']}) | departure differs {L['departure_differs']:.2f}, "
-            f"length typical {L['length_typical']:.1f} departing {L['length_departing']:.1f}, distinct departures {L['distinct_departures']}/60, "
+            f"nouns {L['n_nouns']}/{N_SHAPE} (distinct typical {L['distinct_typical']}) | departure differs {L['departure_differs']:.2f}, "
+            f"length typical {L['length_typical']:.1f} departing {L['length_departing']:.1f}, distinct departures {L['distinct_departures']}/{len(ALL_DEPARTURES)}, "
             f"marker {L['departure_marker']['word']} ({L['departure_marker']['present']:.2f}/{L['departure_marker']['others']:.2f}) | value words {L['n_value_words']}/15, "
             f"said departing {M['word_said_when_departing']} typical {M['word_said_when_typical']} | held-out both words {L['held_out_both_words']:.2f}")
 

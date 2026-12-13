@@ -26,6 +26,11 @@ TAIL_KINDS = TRAIN_KINDS[~IS_HEAD[TRAIN_KINDS]]
 def load(run):
     cp = torch.load(Path(run) / 'checkpoint.pt', map_location=DEV, weights_only=False)
     conf = cp['config']
+    from .env import N_SHAPE
+    want = (conf.get('shapes', 5), conf.get('symbols', 16))
+    if want != (N_SHAPE, VOCAB):
+        raise ValueError(f'{run} was trained with {want[0]} shapes and {want[1]} symbols; set DESCRIBE_SHAPES={want[0]} '
+                         f'ALKOG_VOCAB={want[1]} (now {N_SHAPE} and {VOCAB})')
     K = Keeper(vocab=conf.get('vocab', 16), max_len=conf.get('max_len', 8)).to(DEV); K.load_state_dict(cp['keeper']); K.eval()
     Fos = []
     for sd in cp['foragers']:

@@ -1,0 +1,110 @@
+{
+ "listening": {
+  "trained/plain/learned/sampled": 0.553,
+  "trained/plain/learned/greedy": 0.554,
+  "trained/plain/scripted/sampled": 0.62,
+  "trained/plain/scripted/greedy": 0.62,
+  "trained/plain/blocked/sampled": 0.044,
+  "trained/plain/blocked/greedy": 0.042,
+  "trained/foils/learned/sampled": 0.381,
+  "trained/foils/learned/greedy": 0.38,
+  "trained/foils/scripted/sampled": 0.445,
+  "trained/foils/scripted/greedy": 0.447,
+  "trained/foils/blocked/sampled": 0.051,
+  "trained/foils/blocked/greedy": 0.043,
+  "held_out/plain/learned/sampled": 0.362,
+  "held_out/plain/learned/greedy": 0.35,
+  "held_out/plain/scripted/sampled": 0.453,
+  "held_out/plain/scripted/greedy": 0.445,
+  "held_out/plain/blocked/sampled": 0.068,
+  "held_out/plain/blocked/greedy": 0.064,
+  "held_out/foils/learned/sampled": 0.212,
+  "held_out/foils/learned/greedy": 0.215,
+  "held_out/foils/scripted/sampled": 0.287,
+  "held_out/foils/scripted/greedy": 0.282,
+  "held_out/foils/blocked/sampled": 0.071,
+  "held_out/foils/blocked/greedy": 0.067
+ },
+ "speaking": {
+  "summary": {
+   "trained": {
+    "noun": 1.0,
+    "marked": 1.0,
+    "part": 0.622,
+    "value": 0.533,
+    "exact": 0.378,
+    "n": 45
+   },
+   "held_out": {
+    "noun": 1.0,
+    "marked": 0.867,
+    "part": 0.4,
+    "value": 0.0,
+    "exact": 0.0,
+    "n": 15
+   }
+  },
+  "held_out": [
+   {
+    "kind": "block +leaf",
+    "message": "0 5 8"
+   },
+   {
+    "kind": "block +yellow",
+    "message": "0 7 12"
+   },
+   {
+    "kind": "block +striped",
+    "message": "0"
+   },
+   {
+    "kind": "ball +bare",
+    "message": "1 5 11"
+   },
+   {
+    "kind": "ball +green",
+    "message": "1 6 8"
+   },
+   {
+    "kind": "ball +spotted",
+    "message": "1 6 11"
+   },
+   {
+    "kind": "cone +cap",
+    "message": "2 5 11"
+   },
+   {
+    "kind": "cone +red",
+    "message": "2 7 9"
+   },
+   {
+    "kind": "cone +dotted",
+    "message": "2 7 11"
+   },
+   {
+    "kind": "ring +spike",
+    "message": "3 7 9"
+   },
+   {
+    "kind": "ring +white",
+    "message": "3 5 10"
+   },
+   {
+    "kind": "ring +checked",
+    "message": "3 7 9"
+   },
+   {
+    "kind": "cup +horn",
+    "message": "4 6 10"
+   },
+   {
+    "kind": "cup +blue",
+    "message": "4"
+   },
+   {
+    "kind": "cup +plain",
+    "message": "4 6 10"
+   }
+  ]
+ }
+}

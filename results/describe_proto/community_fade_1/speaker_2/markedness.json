@@ -1,0 +1,451 @@
+{
+ "config": {
+  "silent": false,
+  "blind": false,
+  "mode": "open",
+  "symbol_cost": 0.02,
+  "oracle": false,
+  "p_need": [
+   0.3,
+   0.4,
+   0.2,
+   0.1
+  ],
+  "category": false,
+  "confuse": 0.0,
+  "proto": "absorb",
+  "dev": 0.3,
+  "contrast": 0.5,
+  "odd": 0.3,
+  "value_foil": true,
+  "school": {
+   "nursery_extra": 300,
+   "length": 1000,
+   "wrong": 0.5,
+   "timeout": 0.5,
+   "odd": 0.9,
+   "explore": 3.0,
+   "nursery": "both",
+   "fade_retry": true
+  },
+  "head_share": 0.5,
+  "seed": 1,
+  "updates": 5000,
+  "B": 2048,
+  "lr": 0.0003,
+  "epochs": 3,
+  "chunks": 2,
+  "ent_act": 0.01,
+  "ent_talk": 0.01,
+  "foragers": 4,
+  "stage_max": 1.0,
+  "cost_ramp": 0.2,
+  "tail_gate": false,
+  "vocab": 16,
+  "max_len": 8,
+  "ramp": 1000,
+  "ramp_after": 300,
+  "community": 5,
+  "imitate": 1.0,
+  "handover": 200,
+  "resumed_from": null,
+  "speaker": 2
+ },
+ "returns": {
+  "normal": {
+   "right": 0.84,
+   "typical": 1.0,
+   "departing": 0.493
+  },
+  "blocked": {
+   "right": 0.14,
+   "typical": 0.182,
+   "departing": 0.051
+  },
+  "held_out": {
+   "right": 0.335
+  },
+  "held_out_blocked": {
+   "right": 0.063
+  },
+  "foils": {
+   "right": 0.486
+  },
+  "foils_blocked": {
+   "right": 0.047
+  },
+  "value_foils": {
+   "right": 0.381
+  },
+  "value_foils_blocked": {
+   "right": 0.051
+  }
+ },
+ "language": {
+  "typical": {
+   "block": "0",
+   "ball": "1",
+   "cone": "2",
+   "ring": "3",
+   "cup": "4"
+  },
+  "departures": {
+   "block +bare": "0 5 8",
+   "block +cap": "0 6 8",
+   "block +spike": "0 5 8",
+   "block +leaf": "0 5 8",
+   "block +red": "0 6 8",
+   "block +blue": "0 6 8",
+   "block +yellow": "0 7 12",
+   "block +white": "0 6 8",
+   "block +striped": "0",
+   "block +spotted": "0 7 8",
+   "block +checked": "0 6 8",
+   "block +dotted": "0 7 12",
+   "ball +bare": "1 5 11",
+   "ball +cap": "1 5 9",
+   "ball +leaf": "1 6 11",
+   "ball +horn": "1 5 8",
+   "ball +red": "1 6 8",
+   "ball +yellow": "1 6 8",
+   "ball +green": "1 6 8",
+   "ball +white": "1 5 11",
+   "ball +plain": "1 6 8",
+   "ball +spotted": "1 6 11",
+   "ball +checked": "1 6 11",
+   "ball +dotted": "1 6 11",
+   "cone +cap": "2 5 11",
+   "cone +spike": "2 5 11",
+   "cone +leaf": "2 5 11",
+   "cone +horn": "2 5 11",
+   "cone +red": "2 7 9",
+   "cone +blue": "2 6 11",
+   "cone +green": "2 6 11",
+   "cone +white": "2 6 11",
+   "cone +plain": "2 5 12",
+   "cone +striped": "2 7 9",
+   "cone +checked": "2 5 11",
+   "cone +dotted": "2 7 11",
+   "ring +bare": "3 5 8",
+   "ring +cap": "3 5 9",
+   "ring +spike": "3 7 9",
+   "ring +horn": "3 5 12",
+   "ring +blue": "3 5 9",
+   "ring +yellow": "3 6 10",
+   "ring +green": "3 5 9",
+   "ring +white": "3 5 10",
+   "ring +plain": "3 7 8",
+   "ring +striped": "3 7 9",
+   "ring +spotted": "3 7 10",
+   "ring +checked": "3 7 9",
+   "cup +bare": "4 6 10",
+   "cup +spike": "4 6 10",
+   "cup +leaf": "4 6 10",
+   "cup +horn": "4 6 10",
+   "cup +red": "4 6 8",
+   "cup +blue": "4",
+   "cup +yellow": "4 6 10",
+   "cup +green": "4 6 10",
+   "cup +plain": "4 6 10",
+   "cup +striped": "4 6 10",
+   "cup +spotted": "4 6 10",
+   "cup +dotted": "4 6 10"
+  },
+  "nouns": {
+   "block": {
+    "word": "0",
+    "present": 1.0,
+    "others": 0.0,
+    "ok": true
+   },
+   "ball": {
+    "word": "1",
+    "present": 1.0,
+    "others": 0.0,
+    "ok": true
+   },
+   "cone": {
+    "word": "2",
+    "present": 1.0,
+    "others": 0.0,
+    "ok": true
+   },
+   "ring": {
+    "word": "3",
+    "present": 1.0,
+    "others": 0.0,
+    "ok": true
+   },
+   "cup": {
+    "word": "4",
+    "present": 1.0,
+    "others": 0.0,
+    "ok": true
+   }
+  },
+  "n_nouns": 5,
+  "departure_differs": 1.0,
+  "length_typical": 1.0,
+  "length_departing": 3.0,
+  "distinct_typical": 5,
+  "departure_marker": {
+   "word": "6",
+   "present": 0.53,
+   "others": 0.0,
+   "ok": false
+  },
+  "distinct_departures": 26,
+  "value_words": {
+   "top bare": {
+    "word": "5 8",
+    "present": 0.67,
+    "others": 0.05,
+    "ok": false
+   },
+   "top cap": {
+    "word": "5 9",
+    "present": 0.67,
+    "others": 0.05,
+    "ok": false
+   },
+   "top spike": {
+    "word": "5",
+    "present": 0.67,
+    "others": 0.31,
+    "ok": false
+   },
+   "top leaf": {
+    "word": "11",
+    "present": 0.67,
+    "others": 0.21,
+    "ok": false
+   },
+   "top horn": {
+    "word": "5",
+    "present": 1.0,
+    "others": 0.29,
+    "ok": true
+   },
+   "colour red": {
+    "word": "6 8",
+    "present": 1.0,
+    "others": 0.14,
+    "ok": true
+   },
+   "colour blue": {
+    "word": "2 6",
+    "present": 0.33,
+    "others": 0.05,
+    "ok": false
+   },
+   "colour yellow": {
+    "word": "6",
+    "present": 1.0,
+    "others": 0.5,
+    "ok": false
+   },
+   "colour green": {
+    "word": "2 6",
+    "present": 0.33,
+    "others": 0.05,
+    "ok": false
+   },
+   "colour white": {
+    "word": "11",
+    "present": 0.67,
+    "others": 0.21,
+    "ok": false
+   },
+   "pattern plain": {
+    "word": "8",
+    "present": 0.67,
+    "others": 0.31,
+    "ok": false
+   },
+   "pattern striped": {
+    "word": "7 9",
+    "present": 0.67,
+    "others": 0.0,
+    "ok": false
+   },
+   "pattern spotted": {
+    "word": "7",
+    "present": 0.67,
+    "others": 0.1,
+    "ok": false
+   },
+   "pattern checked": {
+    "word": "11",
+    "present": 0.67,
+    "others": 0.21,
+    "ok": false
+   },
+   "pattern dotted": {
+    "word": "7 12",
+    "present": 0.33,
+    "others": 0.0,
+    "ok": false
+   }
+  },
+  "n_value_words": 2,
+  "markedness": {
+   "per_value": {
+    "top bare": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "top cap": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "top spike": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "top leaf": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "top horn": {
+     "said_when_departing": 1.0,
+     "said_when_typical": 0.0
+    },
+    "colour red": {
+     "said_when_departing": 1.0,
+     "said_when_typical": 0.0
+    },
+    "colour blue": {
+     "said_when_departing": 0.33,
+     "said_when_typical": 0.0
+    },
+    "colour yellow": {
+     "said_when_departing": 1.0,
+     "said_when_typical": 0.0
+    },
+    "colour green": {
+     "said_when_departing": 0.33,
+     "said_when_typical": 0.0
+    },
+    "colour white": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "pattern plain": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "pattern striped": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "pattern spotted": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "pattern checked": {
+     "said_when_departing": 0.67,
+     "said_when_typical": 0.0
+    },
+    "pattern dotted": {
+     "said_when_departing": 0.33,
+     "said_when_typical": 0.0
+    }
+   },
+   "word_said_when_departing": 1.0,
+   "word_said_when_typical": 0.0
+  },
+  "held_out": [
+   {
+    "kind": "block +leaf",
+    "message": "0 5 8",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "block +yellow",
+    "message": "0 7 12",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "block +striped",
+    "message": "0",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "ball +bare",
+    "message": "1 5 11",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "ball +green",
+    "message": "1 6 8",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "ball +spotted",
+    "message": "1 6 11",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "cone +cap",
+    "message": "2 5 11",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "cone +red",
+    "message": "2 7 9",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "cone +dotted",
+    "message": "2 7 11",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "ring +spike",
+    "message": "3 7 9",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "ring +white",
+    "message": "3 5 10",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "ring +checked",
+    "message": "3 7 9",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "cup +horn",
+    "message": "4 6 10",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "cup +blue",
+    "message": "4",
+    "has_noun": true,
+    "has_value_word": false
+   },
+   {
+    "kind": "cup +plain",
+    "message": "4 6 10",
+    "has_noun": true,
+    "has_value_word": false
+   }
+  ],
+  "held_out_both_words": 0.0
+ }
+}

@@ -34,15 +34,36 @@ Same grid, parts and agents as the describe world (README.md), except where obje
 `dev` is set per update by training: 0 at first ("absorb": the prototypes alone), then ramped up; or
 fixed from the start ("mixed").
 """
+import math
 import torch
-from .env import World, NP, NV, FEAT, N_OBJ, parts, part_features, PARTS, PART_NAMES
+from .env import World, NP, NV, NK, FEAT, N_OBJ, N_SHAPE, OFFSET, parts, part_features, PARTS, PART_NAMES
 
-N_SHAPE = NV
-_g = torch.Generator().manual_seed(2041)
-# PROTO[s] = the prototype's four part values; part 0 is the shape itself
-PROTO = torch.stack([torch.arange(NV)] + [torch.randperm(NV, generator=_g) for _ in range(NP - 1)], 1)   # [5, 4]
-OWNER = torch.empty(NP, NV, dtype=torch.long)                      # OWNER[q, v]: the shape whose prototype has v
-for q in range(1, NP): OWNER[q, PROTO[:, q]] = torch.arange(N_SHAPE)
+if N_SHAPE % NV: raise ValueError(f'the prototype world needs a multiple of {NV} shapes (DESCRIBE_SHAPES)')
+
+
+def _prototypes():
+    """[N_SHAPE, 4]: each shape's prototype; part 0 is the shape itself.  The first 5 shapes are the original
+    world's.  With more shapes, each further block of 5 takes every value of every part once more (so each value
+    is the prototype of N_SHAPE / 5 shapes), and no two shapes share prototype values in more than one part."""
+    g = torch.Generator().manual_seed(2041)
+    first = [torch.randperm(NV, generator=g) for _ in range(NP - 1)]
+    P = torch.stack([torch.arange(NV)] + first, 1)
+    g2 = torch.Generator().manual_seed(2043)
+    while len(P) < N_SHAPE:
+        s0 = len(P)
+        while True:
+            B = torch.stack([torch.arange(s0, s0 + NV)] + [torch.randperm(NV, generator=g2) for _ in range(NP - 1)], 1)
+            Q = torch.cat((P, B))
+            shared = (Q[:, None, 1:] == Q[None, :, 1:]).sum(-1)              # [n, n] parts with the same prototype value
+            if (shared - torch.diag(torch.diag(shared))).max() <= 1: break
+        P = Q
+    return P
+
+
+PROTO = _prototypes()                                                 # [N_SHAPE, 4]
+OWNS = torch.zeros(N_SHAPE, NP, NV, dtype=torch.bool)                # OWNS[s, q, v]: shape s's prototype has value v in part q
+for q in range(1, NP): OWNS[torch.arange(N_SHAPE), q, PROTO[:, q]] = True
+OWNER = OWNS.long().argmax(0)                                         # OWNER[q, v]: the (first) shape whose prototype has v
 _BASE = torch.tensor([NV ** (NP - 1 - i) for i in range(NP)])
 
 
@@ -50,14 +71,16 @@ def kind_of(P): return (P * _BASE.to(P.device)).sum(-1)
 
 
 def _held_departures():
-    """[5, 4, 5] bool: (shape, part, value) departures never seen in training.  For each part and value, one
-    shape other than the value's owner, chosen so that each shape loses one value per part."""
+    """[N_SHAPE, 4, 5] bool: (shape, part, value) departures never seen in training.  For each part and value, one
+    shape whose prototype does not have the value; within a part every value on a different shape, and no shape
+    loses more than its share (one value per part with 5 shapes, at most 2 in all with 10)."""
     g = torch.Generator().manual_seed(2042)
+    cap = math.ceil((NP - 1) * NV / N_SHAPE)
     H = torch.zeros(N_SHAPE, NP, NV, dtype=torch.bool)
     for q in range(1, NP):
         while True:
-            sigma = torch.randperm(N_SHAPE, generator=g)            # value v is held out on shape sigma[v]
-            if (sigma != OWNER[q]).all(): break
+            sigma = torch.randperm(N_SHAPE, generator=g)[:NV]       # value v is held out on shape sigma[v]
+            if (~OWNS[sigma, q, torch.arange(NV)]).all() and (H.sum((1, 2))[sigma] < cap).all(): break
         H[sigma, q, torch.arange(NV)] = True
     return H
 
@@ -89,10 +112,10 @@ class ProtoWorld(World):
         super().__init__(B, blind=True, **kw)
         self.dev, self.contrast, self.odd, self.value_foil = dev, contrast, odd, value_foil
         self.wrong_cost, self.timeout_cost, self.retry = wrong_cost, timeout_cost, retry
-        self.owner = OWNER.to(self.device)
+        self.owns = OWNS.to(self.device)
         d = self.device
         self.proto, self.held_dep = PROTO.to(d), HELD_DEP.to(d)
-        self.is_held = torch.zeros(NV ** NP, dtype=torch.bool, device=d); self.is_held[HELD_KINDS.to(d)] = True
+        self.is_held = torch.zeros(NK, dtype=torch.bool, device=d); self.is_held[HELD_KINDS.to(d)] = True
 
     def _sample(self, n, dev, shape=None, force_departure=False, avoid_part=None):
         """[n, 4] objects: the prototype of a random (or given) shape, departing in one part with probability dev
@@ -137,7 +160,7 @@ class ProtoWorld(World):
             if j == 1 and self.odd > 0:                            # shape foil: another shape departing the same way
                 ok = torch.ones(B, N_SHAPE, dtype=torch.bool, device=dev)
                 ok[torch.arange(B, device=dev), s] = False
-                ok[torch.arange(B, device=dev), self.owner[q_t, v_t]] = False
+                ok &= ~self.owns[:, q_t, v_t].T                        # no shape whose prototype has the value
                 ok &= ~self.held_dep[:, q_t, v_t].T
                 s2 = (self._rand(B, N_SHAPE) + ok.float()).argmax(1)
                 F = self.proto[s2].clone(); F[torch.arange(B, device=dev), q_t] = v_t
@@ -175,7 +198,7 @@ class ProtoWorld(World):
         r, c = self.obj_pos[b, i, 0] + o, self.obj_pos[b, i, 1] + o
         p = parts(self.kinds[b, i])
         m[b, 2, r, c] = 1
-        for q in range(NP): m[b, 3 + NV * q + p[:, q], r, c] = 1
+        for q in range(NP): m[b, 3 + OFFSET[q] + p[:, q], r, c] = 1
         return m
 
     def step(self, action):
@@ -204,8 +227,8 @@ class ProtoWorld(World):
         return torch.cat((part_features(self.target), torch.zeros(B, (N_OBJ - 1) * FEAT + N_OBJ - 1, device=self.device)), -1)
 
     def oracle_tokens(self):
-        """A scripted, ideal description (diagnostic, --oracle): the shape (symbol 0-4); then, only if the
-        target departs, the part that departs (5 top, 6 colour, 7 pattern) and its value (8-12); then STOP.
+        """A scripted, ideal description (diagnostic, --oracle): the shape (symbol 0 to N_SHAPE - 1); then, only if the
+        target departs, the part that departs (N_SHAPE + 0, 1, 2: top, colour, pattern; 5, 6, 7 with 5 shapes) and its value (N_SHAPE + 3 + value: 8-12 with 5 shapes); then STOP.
         A word per prototype, and a mark plus a value word for the departure."""
         from foraging.watchtower.agents import STOP, MAX_LEN
         B, dev = self.B, self.device
@@ -214,6 +237,6 @@ class ProtoWorld(World):
         tok[:, 0] = s
         departs = ~(T == self.proto[s]).all(1)
         q = (T != self.proto[s]).long().argmax(1).clamp(min=1)
-        tok[:, 1] = torch.where(departs, 4 + q, tok[:, 1])
-        tok[:, 2] = torch.where(departs, 8 + T[torch.arange(B, device=dev), q], tok[:, 2])
+        tok[:, 1] = torch.where(departs, N_SHAPE - 1 + q, tok[:, 1])
+        tok[:, 2] = torch.where(departs, N_SHAPE + 3 + T[torch.arange(B, device=dev), q], tok[:, 2])
         return tok

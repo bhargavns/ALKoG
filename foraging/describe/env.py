@@ -4,22 +4,30 @@ Kinds have four parts with five values each (625 kinds); kind id = sum of part v
 first.  A few head kinds are common; the rest of the requests are spread over a large tail.  Each map is
 built so that one specific set of the target's parts is needed to pick it out.
 """
+import os
 import torch
 from foraging.objects.env import SIZE, HOME_LO, HOME_HI, START, T_MAX, VIEW, R_RIGHT, R_WRONG, R_TICK, MOVES, \
     STAT_KEYS, UP, DOWN, LEFT, RIGHT, STAY, PICK, NACT
 
-SHAPES = ('block', 'ball', 'cone', 'ring', 'cup')
+# The number of shapes is 5 unless DESCRIBE_SHAPES is set before import (the bigger prototype world: 10).  The
+# other parts keep 5 values each.  Kind ids are mixed radix with the shape first, so with 5 shapes every id,
+# feature and channel is as before.  The E3 world (World.reset) needs 5 shapes.
+N_SHAPE = int(os.environ.get('DESCRIBE_SHAPES', 5))
+ALL_SHAPES = ('block', 'ball', 'cone', 'ring', 'cup', 'bowl', 'star', 'drum', 'bell', 'box')
+SHAPES = ALL_SHAPES[:N_SHAPE] + tuple(f'shape{i}' for i in range(len(ALL_SHAPES), N_SHAPE))
 TOPS = ('bare', 'cap', 'spike', 'leaf', 'horn')
 COLOURS = ('red', 'blue', 'yellow', 'green', 'white')
 PATTERNS = ('plain', 'striped', 'spotted', 'checked', 'dotted')
 PARTS = (SHAPES, TOPS, COLOURS, PATTERNS)
 PART_NAMES = ('shape', 'top', 'colour', 'pattern')
-NP, NV = 4, 5                                   # parts, values per part
-NK = NV ** NP                                   # 625 kinds
+NP, NV = 4, 5                                   # parts, values per part other than the shape
+SIZES = (N_SHAPE, NV, NV, NV)                   # values of each part
+OFFSET = tuple(sum(SIZES[:i]) for i in range(NP))   # where each part's one-hot starts in a feature vector
+NK = N_SHAPE * NV ** (NP - 1)                   # 625 kinds with 5 shapes
 N_OBJ = 8
 CHANNELS = ('wall', 'home', 'object') + tuple(f'{n} {v}' for n, vals in zip(PART_NAMES, PARTS) for v in vals)
-NCH = len(CHANNELS)                             # 23
-FEAT = NP * NV                                  # one-hot parts of one object
+NCH = len(CHANNELS)                             # 23 with 5 shapes
+FEAT = sum(SIZES)                               # one-hot parts of one object (20 with 5 shapes)
 N_HELD, N_HEAD = 60, 8
 P_NEED = (0.3, 0.4, 0.2, 0.1)                   # probability that 1, 2, 3 or 4 parts are needed
 _BASE = torch.tensor([NV ** (NP - 1 - i) for i in range(NP)])
@@ -30,7 +38,7 @@ def kind(*p): return int(sum(int(v) * int(b) for v, b in zip(p, _BASE)))
 
 def parts(k):
     """[..., 4] shape, top, colour, pattern of kind ids k."""
-    return torch.stack([(k // int(b)) % NV for b in _BASE], -1)
+    return torch.stack([k // int(_BASE[0])] + [(k // int(b)) % NV for b in _BASE[1:]], -1)
 
 
 def name(k):
@@ -38,9 +46,9 @@ def name(k):
 
 
 def part_features(k):
-    """[..., 20] one-hot parts."""
+    """[..., FEAT] one-hot parts (20 with 5 shapes)."""
     p = parts(k)
-    return torch.cat([torch.nn.functional.one_hot(p[..., i], NV).float() for i in range(NP)], -1)
+    return torch.cat([torch.nn.functional.one_hot(p[..., i], SIZES[i]).float() for i in range(NP)], -1)
 
 
 def _held_out():
@@ -49,7 +57,7 @@ def _held_out():
     while True:
         held = torch.randperm(NK, generator=g)[:N_HELD]
         P = parts(held)
-        if all(len(set(P[:, i].tolist())) == NV for i in range(NP)): return held.sort().values
+        if all(len(set(P[:, i].tolist())) == SIZES[i] for i in range(NP)): return held.sort().values
 
 
 HELD_KINDS = _held_out()
@@ -125,6 +133,7 @@ class World:
     def reset(self, held_out='exclude', n_obj=N_OBJ, radius=SIZE // 2 - 1, target=None, need=None):
         """n_obj objects within `radius` cells (Chebyshev) of the centre.  target [B] and need [B, 4] (bool) can be
         given (analysis); otherwise they are drawn as in training."""
+        if N_SHAPE != NV: raise ValueError('the E3 world has 5 shapes (unset DESCRIBE_SHAPES)')
         B, dev = self.B, self.device
         if target is not None: self.target = target.to(dev)
         elif held_out == 'only': self.target = HELD_KINDS.to(dev)[self._randint(N_HELD, (B,))]
@@ -202,7 +211,7 @@ class World:
         r, c = self.obj_pos[..., 0] + o, self.obj_pos[..., 1] + o
         p = parts(self.kinds)
         m[b, 2, r, c] = 1
-        for i in range(NP): m[b, 3 + NV * i + p[..., i], r, c] = 1
+        for i in range(NP): m[b, 3 + OFFSET[i] + p[..., i], r, c] = 1
         return m
 
     def view(self, full=None):

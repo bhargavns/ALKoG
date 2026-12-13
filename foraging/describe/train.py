@@ -46,6 +46,18 @@ def request_messages(K, device):
 
 
 @torch.no_grad()
+def heldout_check(K, Fos, cfg, n_obj, radius, seed, device, n=1024):
+    """Measurement only: right on held-out departures (prototype world), greedy, one wrong pick ends the episode,
+    with the current keeper and with the adults' (scripted) description, on the same maps."""
+    out = {}
+    for who in ('learned', 'adults'):
+        w = make_world(dict(cfg, retry=False), n, device, torch.Generator(device=device).manual_seed(seed))
+        w.reset('only', n_obj=n_obj, radius=radius)
+        out[who] = round(float(play(w, K, Fos, dict(cfg, oracle=who == 'adults', symbol_cost=0.0), sample=False)['stats']['right'].mean()), 3)
+    return out
+
+
+@torch.no_grad()
 def message_gain(K, Fos, cfg, n_obj, radius, seed, device, n=1024):
     """Right picks with the message minus with it blocked, on the same maps: (all targets, tail targets)."""
     out = []
@@ -58,7 +70,12 @@ def message_gain(K, Fos, cfg, n_obj, radius, seed, device, n=1024):
 
 
 def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False, oracle=False, p_need=P_NEED, head_share=0.5, vocab=16, max_len=8, category=False, confuse=0.0, proto=None, dev=0.3, contrast=0.5, odd=0.0, value_foil=False, ramp=1000, ramp_after=300, school=None, community=0, imitate=1.0, handover=200, resume=None, updates=3000, B=2048, lr=3e-4, epochs=3, chunks=2,
-        ent_act=0.01, ent_talk=0.01, symbol_cost=0.02, stage_max=0.06, cost_ramp=0.2, device='cuda', log=25):
+        ent_act=0.01, ent_talk=0.01, symbol_cost=0.02, stage_max=0.06, cost_ramp=0.2, device='cuda', log=25, heldout_every=0):
+    from .env import N_SHAPE
+    from foraging.watchtower.agents import VOCAB
+    if vocab > VOCAB: raise ValueError(f'--vocab {vocab} needs ALKOG_VOCAB >= {vocab} (now {VOCAB})')
+    if N_SHAPE != 5 and not proto: raise ValueError('DESCRIBE_SHAPES other than 5 is for the prototype world only')
+    if heldout_every and not proto: raise ValueError('--heldout-every needs --prototype')
     output = Path(output); output.mkdir(parents=True, exist_ok=True)
     K = Keeper(vocab=vocab, max_len=max_len).to(device); Fos = [Forager().to(device) for _ in range(M)]
     done = 0
@@ -82,6 +99,8 @@ def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False,
                 ent_talk=ent_talk, foragers=M, stage_max=stage_max, cost_ramp=cost_ramp, tail_gate=tail_gate,
                 vocab=vocab, max_len=max_len, ramp=ramp, ramp_after=ramp_after, community=community, imitate=imitate, handover=handover,
                 resumed_from=None if resume is None else dict(checkpoint=str(resume), updates_before=done))
+    if N_SHAPE != 5 or VOCAB != 16 or heldout_every:                    # only written when used, so old configs stay as they were
+        conf.update(shapes=N_SHAPE, symbols=VOCAB, heldout_every=heldout_every)
     (output / 'config.json').write_text(json.dumps(conf, indent=1))
     gates = Gates(symbol_cost, int(stage_max * updates), int(cost_ramp * updates))
     sl = blocks(B); curve, events = [], []; start = time.perf_counter(); gain = tail_gain = None
@@ -186,6 +205,9 @@ def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False,
                 new.append(gates.check_cost(u, tail_gain if tail_gate else gain))
         for e in new:
             if e: events.append(e); print(json.dumps(e), flush=True)
+        ho = None
+        if heldout_every and ((u + 1) % heldout_every == 0 or u == updates - 1):    # greedy, own generator: training is not disturbed
+            ho = heldout_check(K, Fos, cfg, n_obj, radius, seed * 100003 + u + 7, device)
         if (u + 1) % log == 0 or u == updates - 1:
             st = d['stats']; ret = d['r'].sum(0)
             row = dict(update=u + 1, ret=float(ret.mean()), **{k: float(v.mean()) for k, v in st.items()},
@@ -196,7 +218,8 @@ def run(output, silent=False, blind=False, mode='open', seed=0, tail_gate=False,
                        seconds=round(time.perf_counter() - start, 1), **(lumps or {}),
                        **(dict(dev=round(cfg['dev_now'], 3)) if proto else {}),
                        **(dict(wrong_cost=round(wc, 3), timeout_cost=round(tc, 3), odd=round(odd_now, 3), explore=ent_mult, retry=round(float(retry_now), 3)) if school else {}),
-                       **(dict(speaker=spk, adult=adult) if agents else {}))
+                       **(dict(speaker=spk, adult=adult) if agents else {}),
+                       **(dict(heldout=ho) if ho is not None else {}))
             curve.append(row); print(json.dumps(row), flush=True)
             if agents: torch.save(dict(agents=[a.state_dict() for a in agents], config=conf, update=u + 1), output / 'checkpoint_partial.pt')
             else: torch.save(dict(keeper=K.state_dict(), foragers=[f.state_dict() for f in Fos], config=conf, update=u + 1),
@@ -260,6 +283,7 @@ if __name__ == '__main__':
     p.add_argument('--ramp-after', type=int, default=300, help='absorb: updates at 8 objects before departures begin')
     p.add_argument('--vocab', type=int, default=16, help='symbols the keeper may use')
     p.add_argument('--max-len', type=int, default=8, help='most symbols per message')
+    p.add_argument('--heldout-every', type=int, default=0, help='prototype world: every this many updates, log right on held-out departures with the current keeper and with the adults (measurement only)')
     p.add_argument('--symbol-cost', type=float, default=0.02)
     p.add_argument('--stage-max', type=float, default=0.06, help='longest a curriculum stage may last, as a share of training')
     p.add_argument('--cost-ramp', type=float, default=0.2, help='share of training over which the cost per symbol rises')
@@ -272,4 +296,4 @@ if __name__ == '__main__':
     run(a.output, a.silent, a.blind, 'closed' if a.closed else 'open', a.seed, a.tail_gate, a.oracle, tuple(float(x) for x in a.p_need.split(',')), a.head_share, a.vocab, a.max_len, a.category, a.confuse, a.prototype, a.dev, a.contrast, a.odd, a.value_foil, a.ramp, a.ramp_after,
         dict(nursery_extra=a.nursery_extra, length=a.school_len, wrong=a.school_wrong, timeout=a.school_timeout, odd=a.school_odd,
              explore=a.nursery_explore, nursery=a.nursery, fade_retry=a.fade_retry) if a.school else None, a.community, a.imitate, a.handover, a.resume, a.updates, a.B, a.lr,
-        symbol_cost=a.symbol_cost, stage_max=a.stage_max, cost_ramp=a.cost_ramp, device=a.device, log=a.log)
+        symbol_cost=a.symbol_cost, stage_max=a.stage_max, cost_ramp=a.cost_ramp, device=a.device, log=a.log, heldout_every=a.heldout_every)

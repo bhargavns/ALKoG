@@ -1,0 +1,110 @@
+{
+ "listening": {
+  "trained/plain/learned/sampled": 0.597,
+  "trained/plain/learned/greedy": 0.602,
+  "trained/plain/scripted/sampled": 0.586,
+  "trained/plain/scripted/greedy": 0.583,
+  "trained/plain/blocked/sampled": 0.017,
+  "trained/plain/blocked/greedy": 0.015,
+  "trained/foils/learned/sampled": 0.432,
+  "trained/foils/learned/greedy": 0.434,
+  "trained/foils/scripted/sampled": 0.432,
+  "trained/foils/scripted/greedy": 0.433,
+  "trained/foils/blocked/sampled": 0.016,
+  "trained/foils/blocked/greedy": 0.016,
+  "held_out/plain/learned/sampled": 0.421,
+  "held_out/plain/learned/greedy": 0.428,
+  "held_out/plain/scripted/sampled": 0.48,
+  "held_out/plain/scripted/greedy": 0.477,
+  "held_out/plain/blocked/sampled": 0.019,
+  "held_out/plain/blocked/greedy": 0.019,
+  "held_out/foils/learned/sampled": 0.292,
+  "held_out/foils/learned/greedy": 0.295,
+  "held_out/foils/scripted/sampled": 0.326,
+  "held_out/foils/scripted/greedy": 0.332,
+  "held_out/foils/blocked/sampled": 0.023,
+  "held_out/foils/blocked/greedy": 0.021
+ },
+ "speaking": {
+  "summary": {
+   "trained": {
+    "noun": 1.0,
+    "marked": 0.99,
+    "part": 0.733,
+    "value": 0.657,
+    "exact": 0.524,
+    "n": 105
+   },
+   "held_out": {
+    "noun": 0.933,
+    "marked": 0.933,
+    "part": 0.4,
+    "value": 0.267,
+    "exact": 0.067,
+    "n": 15
+   }
+  },
+  "held_out": [
+   {
+    "kind": "block +spike",
+    "message": "0 11 13"
+   },
+   {
+    "kind": "block +yellow",
+    "message": "2 11 16"
+   },
+   {
+    "kind": "ball +green",
+    "message": "1 11 16"
+   },
+   {
+    "kind": "cone +horn",
+    "message": "2 10 16"
+   },
+   {
+    "kind": "cone +dotted",
+    "message": "2 10 13"
+   },
+   {
+    "kind": "ring +spotted",
+    "message": "3 10 13"
+   },
+   {
+    "kind": "cup +red",
+    "message": "4"
+   },
+   {
+    "kind": "bowl +leaf",
+    "message": "5 12 16"
+   },
+   {
+    "kind": "bowl +blue",
+    "message": "5 12 14"
+   },
+   {
+    "kind": "star +cap",
+    "message": "6 10 16"
+   },
+   {
+    "kind": "star +striped",
+    "message": "6 11 16"
+   },
+   {
+    "kind": "drum +plain",
+    "message": "7 12 14"
+   },
+   {
+    "kind": "bell +white",
+    "message": "8 12 15"
+   },
+   {
+    "kind": "bell +checked",
+    "message": "8 10 16"
+   },
+   {
+    "kind": "box +bare",
+    "message": "9 10 14"
+   }
+  ]
+ }
+}

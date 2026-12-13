@@ -1,0 +1,67 @@
+[
+ {
+  "update": 37,
+  "event": "world grows",
+  "objects": 3,
+  "radius": 3,
+  "reason": "mastered"
+ },
+ {
+  "update": 47,
+  "event": "world grows",
+  "objects": 4,
+  "radius": 3,
+  "reason": "mastered"
+ },
+ {
+  "update": 57,
+  "event": "world grows",
+  "objects": 5,
+  "radius": 4,
+  "reason": "mastered"
+ },
+ {
+  "update": 67,
+  "event": "world grows",
+  "objects": 6,
+  "radius": 5,
+  "reason": "mastered"
+ },
+ {
+  "update": 77,
+  "event": "world grows",
+  "objects": 7,
+  "radius": 5,
+  "reason": "mastered"
+ },
+ {
+  "update": 87,
+  "event": "world grows",
+  "objects": 8,
+  "radius": 6,
+  "reason": "mastered"
+ },
+ {
+  "update": 87,
+  "event": "school scheduled",
+  "school_begins": 1687
+ },
+ {
+  "update": 100,
+  "event": "speaking starts to cost",
+  "message_gain": 0.238
+ },
+ {
+  "update": 387,
+  "event": "departures begin",
+  "dev": 0.3
+ },
+ {
+  "update": 1687,
+  "event": "school begins"
+ },
+ {
+  "update": 1887,
+  "event": "adults leave"
+ }
+]
