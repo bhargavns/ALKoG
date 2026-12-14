@@ -237,7 +237,11 @@ def test_presets_are_valid():
                 if base in NOT_WITH.get((e, c), ()):
                     with pytest.raises(ValueError): make(e, c, 0, base)
                     continue
-                cfg = make(e, c, 0, base); World(cfg.world)
+                cfg = make(e, c, 0, base)
+                if cfg.world.values != NV:                                  # E9 B: 8 values per part needs its own process
+                    with pytest.raises(ValueError): World(cfg.world)
+                    continue
+                World(cfg.world)
                 # a full turnover fits; E6B and E6C were run shorter on purpose (speed, 11 Dec: 4 of 5 founders replaced)
                 if cfg.turnover and (e, c) not in (('E6B', 'no_adults'), ('E6C', 'no_adults')):
                     assert cfg.updates >= cfg.nursery_len + cfg.school_len + cfg.agents * cfg.turnover
@@ -1239,3 +1243,140 @@ def test_e8_grid_intent(tmp_path, monkeypatch):
     assert all(0 <= e['fetched'] <= 1 and not e.get('skipped') for e in tr)
     assert any(e.get('event') == 'newborn' for e in map(json.loads, (out / 'train.jsonl').read_text().splitlines()))
     assert (out / 'done').exists()
+
+
+def test_e9_free_parts(tmp_path):
+    """E9 A: every part departs on its own; two- and three-part kinds are trained or never met; a kind map has a foil
+    for every departing part; the battery has multi-part pools; a small run goes end to end.  The one-part world is
+    untouched (three-part kinds stay invalid there)."""
+    from foraging.pick.world import INVALID
+    c = make('E9', 'A', 0); c.validate()
+    assert (c.agents, c.turnover, c.updates, c.anchor_half_life, c.world.free_parts, c.world.shape_foils, c.world.n_vocab()) == (20, 113, 3560, 250, True, 2, 32)
+    W = World(c.world, 'cpu', torch.Generator().manual_seed(3)); st, nd = W.K.status, W.K.ndep
+    assert (st[nd == 3] != INVALID).all() and ((st == HELD) & (nd == 3)).any() and ((st == TRAIN) & (nd == 3)).any()
+    assert (World(make('E7', 'no_critical', 0).world).K.status[nd == 3] == INVALID).all()
+    with pytest.raises(ValueError): World(WorldCfg(free_parts=True, two_part=0.3))
+    W.set_state(0, 'free')
+    ep = W.episode(1500, 0.3, 0.0, 1.0, all_foils=True); T, objs = ep['T'], ep['objs']
+    ndT = (T[:, 1:4] != W.proto[T[:, 0]]).sum(1)
+    assert (ndT == 2).any() and (ndT == 3).any()
+    for b in range(len(T)):
+        t = T[b]
+        assert int(((objs[b, :, :4] == t[:4]).all(-1)).sum()) == 1                      # one copy of the target
+        for q in range(NPART):
+            if t[1 + q] == W.proto[t[0], q]: continue
+            diff = (objs[b, :, :4] != t[:4]).sum(1)
+            assert ((diff == 1) & (objs[b, :, 1 + q] != t[1 + q])).any()               # a foil for every departing part
+    from foraging.pick.measure import Battery
+    assert {'train2', 'held2', 'train3', 'held3'} <= set(Battery(c.world, 0, 'cpu', 32).pools(0, 'free'))
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=14, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T_ = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=2, reader='memory', typical_alone=True, free_parts=True, vocab=32)
+    out = run(tmp_path / 'E9' / 'A_s0', TrainCfg(world=w2, **base, **T_, adults='none', think_cost=0.02, anchor_half_life=250), 'cpu', quiet=True)
+    lang = [json.loads(l) for l in (out / 'language.jsonl').read_text().splitlines()]
+    assert {'train2', 'held2', 'train3', 'held3'} <= set(lang[-1]['lexicon']) and 'said_think' in lang[-1]['lexicon']['held3']
+    assert (out / 'done').exists()
+
+
+def test_e9_b_eight_values(tmp_path):
+    """E9 B: 8 values per part, in a process started with ALKOG_PICK_NV=8 (the constant is read at import).  The world,
+    the foils for every departing part, the battery's pools and a small run; and a process with 5 values refuses B."""
+    import os, subprocess, sys, textwrap
+    code = textwrap.dedent(f"""
+        import json, torch
+        from foraging.pick.world import World, WorldCfg, NV, NPART, HELD, TRAIN
+        from foraging.pick.experiments import make
+        from foraging.pick.measure import Battery
+        from foraging.pick.train import TrainCfg, run
+        c = make('E9', 'B', 0); W = World(c.world, 'cpu', torch.Generator().manual_seed(3)); st, nd = W.K.status, W.K.ndep
+        W.set_state(0, 'free'); ep = W.episode(600, 0.3, 0.0, 1.0, all_foils=True); T, objs = ep['T'], ep['objs']
+        bad = 0
+        for b in range(len(T)):
+            t = T[b]
+            for q in range(NPART):
+                if t[1 + q] == W.proto[t[0], q]: continue
+                diff = (objs[b, :, :4] != t[:4]).sum(1)
+                bad += int(not ((diff == 1) & (objs[b, :, 1 + q] != t[1 + q])).any())
+        pools = sorted(Battery(c.world, 0, 'cpu', 32).pools(0, 'free'))
+        torch.set_num_threads(2)
+        base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                    new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=10, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+        T_ = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+        w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=2, reader='memory', typical_alone=True, free_parts=True, values=8, vocab=40)
+        out = run(r'{tmp_path}/E9/B_s0', TrainCfg(world=w2, **base, **T_, adults='none', think_cost=0.02, anchor_half_life=250), 'cpu', quiet=True)
+        print(json.dumps(dict(NV=NV, NK=W.K.NK, vocab=c.world.n_vocab(), held1=int(((st == HELD) & (nd == 1)).sum()), three=int(((st == TRAIN) & (nd == 3)).sum()),
+                              bad=bad, pools=pools, done=(out / 'done').exists(), proto_max=int(W.proto.max()))))
+    """)
+    env = dict(os.environ, ALKOG_PICK_NV='8', CUDA_VISIBLE_DEVICES='', PYTHONPATH='.')
+    r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr[-2000:]
+    d = json.loads(r.stdout.strip().splitlines()[-1])
+    assert d['NV'] == 8 and d['NK'] == 14 * 8 ** 3 and d['vocab'] == 40 and d['held1'] == 24 and d['three'] > 0
+    assert d['bad'] == 0 and {'train2', 'held2', 'train3', 'held3'} <= set(d['pools']) and d['done'] and d['proto_max'] == 7
+
+
+def test_e10_arapaho(tmp_path):
+    """E10: Arapaho nouns with number marking.  Objects are one or more than one; the count foil is the other number;
+    the adults say the stem, plus the noun's own plural ending for more than one, and that picks out the target; the
+    wug nouns are never more than one while the world's plural is closed; a small run goes end to end and plural.py
+    reads it."""
+    from foraging.pick.arapaho import NOUNS, PLURAL_OF, WUG, N_NOUNS
+    from foraging.pick import plural
+    c = make('E10', 'arapaho', 0)
+    assert (c.adults, c.world.grammar, c.world.n_shapes, c.world.plural, c.world.dev, c.world.n_vocab(), c.agents, c.turnover) == ('grammar', 'arapaho', 12, True, 0.0, 20, 10, 225)
+    W = World(c.world, 'cpu', torch.Generator().manual_seed(1)); A = Adults(W)
+    ep = W.episode(1200, 0.0, 0.0, 1.0, all_foils=True); T, objs = ep['T'], ep['objs']
+    assert set(T[:, 4].tolist()) == {0, 1, 2}
+    other = (objs[:, :, :4] == T[:, None, :4]).all(-1) & ((objs[:, :, 4] > 0) != (T[:, None, 4] > 0))
+    same = (objs[:, :, :4] == T[:, None, :4]).all(-1) & ((objs[:, :, 4] > 0) == (T[:, None, 4] > 0))
+    assert other.any(1).all() and (same.sum(1) == 1).all()                          # the other number is there; the target once
+    m = A.messages(ep)
+    for b in range(200):
+        words = [t for t in m[b].tolist() if t != A.STOP]; s, n = int(T[b, 0]), int(T[b, 4])
+        assert words == ([s] if n == 0 else [s, N_NOUNS + PLURAL_OF[s]])
+    assert (A.interpret(m, ep) == ep['tidx']).all()
+    W.plural_open = False
+    ep = W.episode(2000, 0.0, 0.0, 1.0, all_foils=True)
+    assert not (torch.isin(ep['objs'][:, :, 0], torch.tensor(WUG)) & (ep['objs'][:, :, 4] > 0)).any()
+    with pytest.raises(ValueError): World(WorldCfg(n_shapes=12, grammar='arapaho', number=0.5, plural=True, dev=0.3))
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                updates=16, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T_ = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    w2 = WorldCfg(**{k: v for k, v in vars(c.world).items()})
+    out = run(tmp_path / 'E10' / 'arapaho_s0', TrainCfg(world=w2, **base, **T_, adults='grammar', think_cost=0.02), 'cpu', quiet=True)
+    rows = [json.loads(l) for l in (out / 'language.jsonl').read_text().splitlines()]
+    assert 'said_think' in rows[-1]['lexicon']['typical_many'] and rows[-1]['lexicon']['typical_many']['ref'][0][1] == N_NOUNS + PLURAL_OF[0]
+    r = plural.check(rows[-1], nursery=6)
+    assert 0 <= r['marked'] <= 1 and set(r['wug']) == set(WUG) and (out / 'done').exists()
+
+
+def test_e11_english(tmp_path):
+    """E11: English nouns.  The adults say the stem for one; for more than one: stem + -s / -es, the irregular plural word
+    alone (men), or the stem again (sheep, which then picks out the least marked object: the one); a small run goes end
+    to end and plural.py reads it."""
+    from foraging.pick import english as EN, plural
+    c = make('E11', 'english', 0)
+    assert (c.world.grammar, c.world.n_shapes, c.world.n_vocab(), c.world.held_plural) == ('english', 12, 23, EN.WUG)
+    assert EN.PLURAL_FORMS[0] == (0, 18) and EN.PLURAL_FORMS[3] == (3, 19) and EN.PLURAL_FORMS[5] == (12,) and EN.PLURAL_FORMS[10] == (10,)
+    names = EN.symbol_names(23); assert [names[t] for t in EN.PLURAL_FORMS[6]] == ['children'] and names[18] == '-s'
+    W = World(c.world, 'cpu', torch.Generator().manual_seed(1)); A = Adults(W)
+    ep = W.episode(1200, 0.0, 0.0, 1.0, all_foils=True); T = ep['T']
+    m = A.messages(ep); got = A.interpret(m, ep)
+    for b in range(300):
+        words = [t for t in m[b].tolist() if t != A.STOP]; s, n = int(T[b, 0]), int(T[b, 4])
+        assert tuple(words) == ((s,) if n == 0 else EN.PLURAL_FORMS[s])
+        if not (s == 10 and n > 0): assert got[b] == ep['tidx'][b]           # all but "sheep" for more than one
+    sheep_many = (T[:, 0] == 10) & (T[:, 4] > 0)
+    assert sheep_many.any() and (got[sheep_many] != ep['tidx'][sheep_many]).all()  # read as one sheep
+    torch.set_num_threads(2)
+    base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                updates=16, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+    T_ = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+    out = run(tmp_path / 'E11' / 'english_s0', TrainCfg(world=WorldCfg(**vars(c.world)), **base, **T_, adults='grammar', think_cost=0.02), 'cpu', quiet=True)
+    rows = [json.loads(l) for l in (out / 'language.jsonl').read_text().splitlines()]
+    plural.use('english'); r = plural.check(rows[-1], nursery=6)
+    assert 0 <= r['marked'] <= 1 and set(r['wug']) == set(EN.WUG) and (out / 'done').exists()
+    plural.use('arapaho')

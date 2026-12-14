@@ -1,0 +1,57 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Scripts\python.exe
+rootdir: C:\Users\Bhargav\Desktop\Projects\ALKoG-fade
+configfile: pytest.ini
+collecting ... collected 75 items / 73 deselected / 2 selected
+
+tests/test_pick.py::test_presets_are_valid PASSED                        [ 50%]
+tests/test_pick.py::test_e9_b_eight_values FAILED                        [100%]
+
+================================== FAILURES ===================================
+___________________________ test_e9_b_eight_values ____________________________
+
+tmp_path = WindowsPath('C:/Users/Bhargav/AppData/Local/Temp/pytest-of-Bhargav/pytest-118/test_e9_b_eight_values0')
+
+    def test_e9_b_eight_values(tmp_path):
+        """E9 B: 8 values per part, in a process started with ALKOG_PICK_NV=8 (the constant is read at import).  The world,
+        the foils for every departing part, the battery's pools and a small run; and a process with 5 values refuses B."""
+        import os, subprocess, sys, textwrap
+        code = textwrap.dedent(f"""
+            import json, torch
+            from foraging.pick.world import World, WorldCfg, NV, NPART, HELD, TRAIN
+            from foraging.pick.experiments import make
+            from foraging.pick.measure import Battery
+            from foraging.pick.train import TrainCfg, run
+            c = make('E9', 'B', 0); W = World(c.world); st, nd = W.K.status, W.K.ndep
+            W.set_state(0, 'free'); W.g.manual_seed(3); ep = W.episode(600, 0.3, 0.0, 1.0, all_foils=True); T, objs = ep['T'], ep['objs']
+            bad = 0
+            for b in range(len(T)):
+                t = T[b]
+                for q in range(NPART):
+                    if t[1 + q] == W.proto[t[0], q]: continue
+                    diff = (objs[b, :, :4] != t[:4]).sum(1)
+                    bad += int(not ((diff == 1) & (objs[b, :, 1 + q] != t[1 + q])).any())
+            pools = sorted(Battery(c.world, 0, 'cpu', 32).pools(0, 'free'))
+            torch.set_num_threads(2)
+            base = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,
+                        new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=10, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)
+            T_ = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)
+            w2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=2, reader='memory', typical_alone=True, free_parts=True, values=8, vocab=40)
+            out = run(r'{tmp_path}/E9/B_s0', TrainCfg(world=w2, **base, **T_, adults='none', think_cost=0.02, anchor_half_life=250), 'cpu', quiet=True)
+            print(json.dumps(dict(NV=NV, NK=W.K.NK, vocab=c.world.n_vocab(), held1=int(((st == HELD) & (nd == 1)).sum()), three=int(((st == TRAIN) & (nd == 3)).sum()),
+                                  bad=bad, pools=pools, done=(out / 'done').exists(), proto_max=int(W.proto.max()))))
+        """)
+        env = dict(os.environ, ALKOG_PICK_NV='8', CUDA_VISIBLE_DEVICES='', PYTHONPATH='.')
+        r = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, env=env)
+>       assert r.returncode == 0, r.stderr[-2000:]
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E         AttributeError: 'NoneType' object has no attribute 'manual_seed'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Users\\Bhargav\\Desktop\\Projects\\ALKoG\\.venv-event\\Scripts\\python.exe', '-c', "\nimport json, torch\nfrom foraging.pick.world import World, WorldCfg, NV, NPART, HELD, TRAIN\nfrom foraging.pick.experiments import make\nfrom foraging.pick.measure import Battery\nfrom foraging.pick.train import TrainCfg, run\nc = make('E9', 'B', 0); W = World(c.world); st, nd = W.K.status, W.K.ndep\nW.set_state(0, 'free'); W.g.manual_seed(3); ep = W.episode(600, 0.3, 0.0, 1.0, all_foils=True); T, objs = ep['T'], ep['objs']\nbad = 0\nfor b in range(len(T)):\n    t = T[b]\n    for q in range(NPART):\n        if t[1 + q] == W.proto[t[0], q]: continue\n        diff = (objs[b, :, :4] != t[:4]).sum(1)\n        bad += int(not ((diff == 1) & (objs[b, :, 1 + q] != t[1 + q])).any())\npools = sorted(Battery(c.world, 0, 'cpu', 32).pools(0, 'free'))\ntorch.set_num_threads(2)\nbase = dict(B=240, proto_only=2, ramp=3, nursery_extra=1, school_len=3, handover=2, check_every=2, eval_n=40, log=2, think_k=4, think_refresh=2,\n            new_noun_at=8, naming_len=2, noun_cycle=6, noun_model_len=2, updates=10, agents=6, turnover=3, bottleneck=0.5, recall_half_life=20, recall_keep=0.05)\nT_ = dict(think='think', habit=1.0, think_open=True, think_beta=0.0, think_len=3, think_share=1.0, think_chunk=50, anchor=0.1, anchor_keep=0.2, think_top=8)\nw2 = WorldCfg(n_shapes=14, late_nouns=2, sees_map=True, odd1=0.6, shape_foils=2, reader='memory', typical_alone=True, free_parts=True, values=8, vocab=40)\nout = run(r'C:\\Users\\Bhargav\\AppData\\Local\\Temp\\pytest-of-Bhargav\\pytest-118\\test_e9_b_eight_values0/E9/B_s0', TrainCfg(world=w2, **base, **T_, adults='none', think_cost=0.02, anchor_half_life=250), 'cpu', quiet=True)\nprint(json.dumps(dict(NV=NV, NK=W.K.NK, vocab=c.world.n_vocab(), held1=int(((st == HELD) & (nd == 1)).sum()), three=int(((st == TRAIN) & (nd == 3)).sum()),\n                      bad=bad, pools=pools, done=(out / 'done').exists(), proto_max=int(W.proto.max()))))\n"], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 8, in <module>\nAttributeError: \'NoneType\' object has no attribute \'manual_seed\'\n').returncode
+
+tests\test_pick.py:1314: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_pick.py::test_e9_b_eight_values - AssertionError: Traceback...
+================= 1 failed, 1 passed, 73 deselected in 8.45s ==================

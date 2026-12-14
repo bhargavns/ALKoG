@@ -1,0 +1,40 @@
+== nouns: unit in nearly every message of the shape, rarely in others
+  block  (usual knob red spotted    ) [3] 0.74 vs 0.12   [3 3] 0.32 vs 0.02   [36 36] 0.24 vs 0.05
+  ball   (usual spike purple starred) [17 17] 0.82 vs 0.08   [17] 1.00 vs 0.36   [17 8] 0.39 vs 0.09
+  cone   (usual horn orange checked ) [19] 0.99 vs 0.25   [19 19] 0.75 vs 0.11   [19 17] 0.50 vs 0.13
+  ring   (usual cap blue zigzag     ) [35] 0.92 vs 0.15   [35 35] 0.65 vs 0.03   [36 35] 0.29 vs 0.06
+  cup    (usual ring green striped  ) [12] 0.99 vs 0.25   [12 12] 0.72 vs 0.08   [18 12] 0.32 vs 0.07
+  bowl   (usual leaf yellow wavy    ) [18] 0.96 vs 0.24   [18 18] 0.57 vs 0.06   [23 18] 0.20 vs 0.01
+  star   (usual bare white dotted   ) [37] 0.95 vs 0.11   [0 37] 0.55 vs 0.02   [0] 0.62 vs 0.18
+  drum   (usual fin black plain     ) [34 34] 0.81 vs 0.08   [34] 0.99 vs 0.31   [34 8] 0.35 vs 0.05
+  bell   (usual spike black checked ) [17 34] 0.96 vs 0.10   [34] 0.97 vs 0.34   [17] 1.00 vs 0.39
+  box    (usual bare blue plain     ) [0 34] 0.99 vs 0.02   [0] 1.00 vs 0.20   [34] 1.00 vs 0.34
+  vase   (usual cap purple dotted   ) [8 21] 1.00 vs 0.03   [21] 1.00 vs 0.08   [8] 1.00 vs 0.21
+  coin   (usual leaf red zigzag     ) [23 36] 0.95 vs 0.03   [23] 0.97 vs 0.12   [36] 1.00 vs 0.19
+  shape12 (usual bare yellow striped ) [0 18] 1.00 vs 0.02   [0] 1.00 vs 0.20   [18] 1.00 vs 0.28
+
+== part values: unit present when the part has this value vs same shapes with another value
+  top     bare     [0] 0.96 vs 0.10 (departs 0.93, usual 0.99)   [0 37] 0.28 vs 0.04 (departs 0.14, usual 0.38)   [0 18] 0.25 vs 0.02 (departs 0.18, usual 0.30)
+  top     cap      [8] 0.63 vs 0.18 (departs 0.71, usual 0.53)   [21] 0.38 vs 0.07 (departs 0.32, usual 0.45)   [8 21] 0.29 vs 0.02 (departs 0.19, usual 0.41)
+  top     spike    [17] 0.99 vs 0.32 (departs 0.98, usual 1.00)   [17 34] 0.62 vs 0.05 (departs 0.64, usual 0.60)   [34] 0.64 vs 0.32 (departs 0.67, usual 0.61)
+  top     leaf     [23] 0.86 vs 0.06 (departs 0.91, usual 0.81)   [23 36] 0.37 vs 0.02 (departs 0.26, usual 0.50)   [36] 0.43 vs 0.19 (departs 0.30, usual 0.58)
+  top     horn     [19] 0.99 vs 0.25 (departs 0.99, usual 1.00)   [19 19] 0.80 vs 0.10 (departs 0.72, usual 0.96)   [19 17] 0.35 vs 0.14 (departs 0.25, usual 0.52)
+  top     fin      [34 34] 0.86 vs 0.05 (departs 0.78, usual 0.99)   [34] 1.00 vs 0.29 (departs 1.00, usual 1.00)   [12 34] 0.16 vs 0.02 (departs 0.19, usual 0.12)
+  top     knob     [3] 0.93 vs 0.07 (departs 0.91, usual 1.00)   [3 3] 0.31 vs 0.01 (departs 0.16, usual 0.67)   [12 3] 0.13 vs 0.01 (departs 0.17, usual 0.04)
+  top     ring     [12] 1.00 vs 0.25 (departs 1.00, usual 1.00)   [12 12] 0.75 vs 0.08 (departs 0.59, usual 0.98)   [12 19] 0.21 vs 0.04 (departs 0.22, usual 0.21)
+  colour  red      [36] 0.75 vs 0.15 (departs 0.78, usual 0.73)   [23] 0.49 vs 0.11 (departs 0.32, usual 0.62)   [23 36] 0.30 vs 0.03 (departs 0.16, usual 0.42)
+  colour  blue     [35] 0.72 vs 0.16 (departs 0.76, usual 0.67)   [35 35] 0.42 vs 0.05 (departs 0.30, usual 0.56)   [0 34] 0.28 vs 0.02 (departs 0.17, usual 0.41)
+  colour  yellow   [18] 0.98 vs 0.21 (departs 0.96, usual 1.00)   [0 18] 0.26 vs 0.02 (departs 0.11, usual 0.45)   [18 18] 0.30 vs 0.08 (departs 0.16, usual 0.46)
+  colour  green    [12] 1.00 vs 0.23 (departs 1.00, usual 1.00)   [12 12] 0.57 vs 0.09 (departs 0.42, usual 0.98)   [18 12] 0.23 vs 0.08 (departs 0.18, usual 0.37)
+  colour  white    [37] 0.94 vs 0.09 (departs 0.91, usual 1.00)   [0 37] 0.34 vs 0.03 (departs 0.13, usual 0.78)   [0] 0.41 vs 0.20 (departs 0.24, usual 0.78)
+  colour  black    [34] 1.00 vs 0.29 (departs 0.99, usual 1.00)   [17 34] 0.46 vs 0.09 (departs 0.39, usual 0.54)   [34 34] 0.47 vs 0.10 (departs 0.37, usual 0.56)
+  colour  orange   [19] 0.99 vs 0.24 (departs 0.99, usual 1.00)   [19 19] 0.74 vs 0.10 (departs 0.65, usual 0.92)   [19 17] 0.38 vs 0.14 (departs 0.30, usual 0.53)
+  colour  purple   [17 8] 0.83 vs 0.02 (departs 0.78, usual 0.88)   [8] 0.94 vs 0.15 (departs 0.90, usual 0.98)   [17] 0.92 vs 0.34 (departs 0.90, usual 0.95)
+  pattern plain    [34] 1.00 vs 0.28 (departs 0.99, usual 1.00)   [34 8] 0.55 vs 0.01 (departs 0.61, usual 0.50)   [8] 0.59 vs 0.20 (departs 0.65, usual 0.53)
+  pattern striped  [12] 0.90 vs 0.24 (departs 0.92, usual 0.88)   [18 12] 0.55 vs 0.03 (departs 0.42, usual 0.69)   [18] 0.65 vs 0.26 (departs 0.49, usual 0.81)
+  pattern spotted  [36 36] 0.55 vs 0.01 (departs 0.60, usual 0.44)   [36] 0.66 vs 0.17 (departs 0.71, usual 0.57)   [3] 0.42 vs 0.15 (departs 0.33, usual 0.60)
+  pattern checked  [19 17] 0.87 vs 0.04 (departs 0.81, usual 0.93)   [19] 0.99 vs 0.21 (departs 0.98, usual 1.00)   [17] 0.88 vs 0.33 (departs 0.82, usual 0.94)
+  pattern dotted   [21] 0.56 vs 0.04 (departs 0.65, usual 0.45)   [37] 0.46 vs 0.16 (departs 0.34, usual 0.61)   [8 21] 0.28 vs 0.03 (departs 0.16, usual 0.42)
+  pattern wavy     [18 18] 0.76 vs 0.03 (departs 0.70, usual 0.88)   [18] 0.94 vs 0.23 (departs 0.92, usual 0.99)   [18 19] 0.17 vs 0.02 (departs 0.17, usual 0.16)
+  pattern zigzag   [35] 0.90 vs 0.13 (departs 0.85, usual 0.94)   [36 35] 0.57 vs 0.01 (departs 0.41, usual 0.72)   [36] 0.66 vs 0.15 (departs 0.52, usual 0.79)
+  pattern starred  [17 17] 0.92 vs 0.05 (departs 0.87, usual 1.00)   [17] 1.00 vs 0.35 (departs 0.99, usual 1.00)   [17 8] 0.27 vs 0.10 (departs 0.20, usual 0.40)

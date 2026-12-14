@@ -1,0 +1,16 @@
+tests/test_pick.py::test_arrival_measures_on_scripted_agents
+tests/test_pick.py::test_cheaper_thought_with_every_phrase_is_the_full_thought
+tests/test_pick.py::test_e6b_familiarity_and_partner
+tests/test_pick.py::test_e7_clashes
+tests/test_pick.py::test_frequent_kinds_and_bottleneck_pool
+tests/test_pick.py::test_imagined_map
+tests/test_pick.py::test_m1d_runs_end_to_end
+tests/test_pick.py::test_m1h_config_and_an_anchored_run
+tests/test_pick.py::test_met_variants_and_lookalikes
+tests/test_pick.py::test_noun_use_on_scripted_agents
+tests/test_pick.py::test_presets_are_valid
+tests/test_pick.py::test_remember_update_stores_only_understood_episodes
+tests/test_pick.py::test_speaker_inputs
+tests/test_pick.py::test_thought_scores_are_exact
+tests/test_pick.py::test_e9_free_parts
+tests/test_pick.py::test_e11_english

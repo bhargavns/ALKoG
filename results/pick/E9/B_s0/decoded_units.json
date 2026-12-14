@@ -1,0 +1,43 @@
+{
+ "noun": {
+  "block": "3",
+  "ball": "17 17",
+  "cone": "19",
+  "ring": "35",
+  "cup": "12",
+  "bowl": "18",
+  "star": "37",
+  "drum": "34 34",
+  "bell": "17 34",
+  "box": "0 34",
+  "vase": "8 21",
+  "coin": "23 36",
+  "shape12": "0 18"
+ },
+ "values": {
+  "top=bare": "0",
+  "top=cap": "8",
+  "top=spike": "17",
+  "top=leaf": "23",
+  "top=horn": "19",
+  "top=fin": "34 34",
+  "top=knob": "3",
+  "top=ring": "12",
+  "colour=red": "36",
+  "colour=blue": "35",
+  "colour=yellow": "18",
+  "colour=green": "12",
+  "colour=white": "37",
+  "colour=black": "34",
+  "colour=orange": "19",
+  "colour=purple": "17 8",
+  "pattern=plain": "34",
+  "pattern=striped": "12",
+  "pattern=spotted": "36 36",
+  "pattern=checked": "19 17",
+  "pattern=dotted": "21",
+  "pattern=wavy": "18 18",
+  "pattern=zigzag": "35",
+  "pattern=starred": "17 17"
+ }
+}

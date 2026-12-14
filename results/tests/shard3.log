@@ -1,0 +1,45 @@
+shard 3 start Sun Dec 13 12:24:40 MST 2026
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Scripts\python.exe
+rootdir: C:\Users\Bhargav\Desktop\Projects\ALKoG-fade
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 16 items
+
+tests/test_pick.py::test_b1_audience_in_training PASSED                  [  6%]
+tests/test_pick.py::test_clip_loss_survives_an_impossible_action PASSED  [ 12%]
+tests/test_pick.py::test_e6b_runs PASSED                                 [ 18%]
+tests/test_pick.py::test_e7_runs PASSED                                  [ 25%]
+tests/test_pick.py::test_g1_config_and_a_grid_run PASSED                 [ 31%]
+tests/test_pick.py::test_kind_tables PASSED                              [ 37%]
+tests/test_pick.py::test_m1e_runs_end_to_end PASSED                      [ 43%]
+tests/test_pick.py::test_memory_reader_never_sees_which_symbol_or_shape PASSED [ 50%]
+tests/test_pick.py::test_minimal_descriptions_are_shorter_and_full_ones_exact PASSED [ 56%]
+tests/test_pick.py::test_open_memory PASSED                              [ 62%]
+tests/test_pick.py::test_readers_ignore_what_follows_stop_and_hear_silence PASSED [ 68%]
+tests/test_pick.py::test_runs_end_to_end PASSED                          [ 75%]
+tests/test_pick.py::test_think_audience PASSED                           [ 81%]
+tests/test_pick.py::test_training_step_teaches_the_adults_words PASSED   [ 87%]
+tests/test_pick.py::test_e8_grid_intent PASSED                           [ 93%]
+tests/test_pick.py::test_e10_arapaho PASSED                              [100%]
+
+============================== slowest durations ==============================
+381.76s call     tests/test_pick.py::test_e6b_runs
+345.75s call     tests/test_pick.py::test_e7_runs
+241.64s call     tests/test_pick.py::test_m1e_runs_end_to_end
+60.43s call     tests/test_pick.py::test_runs_end_to_end
+55.29s call     tests/test_pick.py::test_b1_audience_in_training
+48.37s call     tests/test_pick.py::test_training_step_teaches_the_adults_words
+42.58s call     tests/test_pick.py::test_e8_grid_intent
+38.92s call     tests/test_pick.py::test_e10_arapaho
+14.41s call     tests/test_pick.py::test_g1_config_and_a_grid_run
+0.16s call     tests/test_pick.py::test_memory_reader_never_sees_which_symbol_or_shape
+0.14s call     tests/test_pick.py::test_think_audience
+0.14s call     tests/test_pick.py::test_minimal_descriptions_are_shorter_and_full_ones_exact
+0.13s call     tests/test_pick.py::test_kind_tables
+0.03s call     tests/test_pick.py::test_readers_ignore_what_follows_stop_and_hear_silence
+0.01s setup    tests/test_pick.py::test_b1_audience_in_training
+
+(33 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================= 16 passed in 1231.77s (0:20:31) =======================
+shard 3 exit 0 Sun Dec 13 12:45:13 MST 2026

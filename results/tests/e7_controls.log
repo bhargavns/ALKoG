@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Bhargav\Desktop\Projects\ALKoG-fade
+configfile: pytest.ini
+collecting ... collected 72 items / 69 deselected / 3 selected
+
+tests/test_pick.py::test_presets_are_valid PASSED                        [ 33%]
+tests/test_pick.py::test_e7_clashes PASSED                               [ 66%]
+tests/test_pick.py::test_e7_runs PASSED                                  [100%]
+
+================ 3 passed, 69 deselected in 258.40s (0:04:18) =================

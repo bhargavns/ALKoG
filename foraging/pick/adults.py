@@ -21,7 +21,7 @@ Holistic adults (emergence runs): a random 3-symbol name per kind and per catego
 parts.
 """
 import torch
-from .world import NV, NPART, NCOUNT, REQ_KIND, REQ_CAT, REQ_REL, kind_id
+from .world import NV, NPART, NCOUNT, REQ_KIND, REQ_CAT, REQ_REL, kind_id, NOUN_GRAMMARS
 
 
 class Adults:
@@ -101,9 +101,21 @@ class Adults:
         rel = torch.where(m, self.W['rel'], -1)
         return self._compact(self._cols(X, m, dx, False) + [rel] + self._cols(Y, m, dy, False))
 
+    def noun_message(self, ep):
+        """E10/E11: the noun's stem for one; its plural form for more than one (arapaho.py: stem + ending; english.py:
+        stem + -s / -es, its own word (men), or the stem again (sheep))."""
+        from .world import noun_grammar
+        G = noun_grammar(self.cfg.grammar); T = ep['T']
+        F = torch.full((G.N_NOUNS, 2), -1, dtype=torch.long, device=T.device)
+        for s_, f in enumerate(G.PLURAL_FORMS): F[s_, :len(f)] = torch.tensor(f)
+        many = T[:, 4] > 0; pf = F[T[:, 0]]
+        cols = [torch.where(many, pf[:, 0], T[:, 0]), torch.where(many, pf[:, 1], torch.full_like(T[:, 0], -1))]
+        return self._compact(cols)
+
     def messages(self, ep):
         """[B, L] what the adults say for every episode of a batch."""
         req = ep['req']
+        if self.cfg.grammar in NOUN_GRAMMARS and self.kind == 'grammar': return self.noun_message(ep)
         if self.kind == 'holistic':
             idx = torch.where(req == REQ_CAT, self.w.K.NK + NV * ep['cq'] + ep['cv'], kind_id(ep['T']))
             tok = torch.full((len(req), self.L), self.STOP, dtype=torch.long, device=req.device)
@@ -118,6 +130,15 @@ class Adults:
     def _parse(self, words):
         """A description -> (shape or None, {part: value}, count or None), or None if it is not one."""
         W, S = self.W, self.cfg.n_shapes
+        if self.cfg.grammar in NOUN_GRAMMARS:                        # E10/E11: a stem (one) or a noun's plural form
+            from .world import noun_grammar
+            G = noun_grammar(self.cfg.grammar); w = tuple(words)
+            many = [s_ for s_, f in enumerate(G.PLURAL_FORMS) if f == w]
+            one = [w[0]] if len(w) == 1 and w[0] < S else []
+            if one and many: return one[0], {}, None                 # sheep: either number (the least marked wins)
+            if one: return one[0], {}, 0
+            if many: return many[0], {}, 'many'
+            return None
         shape, parts, count, i = None, {}, None, 0
         if i < len(words) and words[i] < S: shape = words[i]; i += 1
         while i < len(words):
@@ -145,6 +166,7 @@ class Adults:
             marked = [sum(o[1 + q] != proto[o[0]][q] for q in range(NPART)) + (o[4] > 0) for o in objs]
             def fits(o, d):
                 shape, parts, count = d
+                if count == 'many': return o[0] == shape and o[4] > 0         # E10: the plural ending, any number above one
                 return (shape is None or o[0] == shape) and all(o[1 + q] == v for q, v in parts.items()) and (count is None or o[4] == count)
             def exact(o, d):                                           # the kind the description names, nothing more
                 shape, parts, count = d

@@ -137,6 +137,8 @@ class TrainCfg:
                                      # forager sees the listener's beliefs and is paid for the right object (G1, G2), which
                                      # deadlocks when nobody has words yet (E8 v1: chance for 1,525 updates)
     resume: str = ''                 # 10 Dec, N1: a run folder; carry on from its agents.pt (to `updates`, counted from 0)
+    ent_updates: int = 0             # 13 Dec, E9 A_more: the speaker's entropy bonus fades over this many updates (0: `updates`),
+                                     # so a resumed run keeps the fade of the run it carries on
     newborn_slots: list = field(default_factory=list)   # N1: slots replaced by newborns at the first update (a life cycle)
     gpu_mem_gb: float = 6.0          # cap on this run's GPU memory (0: none).  Without it the allocator's cache grows
                                      # with the thoughts' changing shapes and Windows spills it into RAM (8 Dec freeze)
@@ -442,6 +444,7 @@ def run(output, cfg, device='cuda', quiet=False):
         pupil_b = torch.tensor([stage[j] < 2 for j in listeners], device=device)[owner]
         released, noun = sch.released(u, world.K.n_release), sch.noun(u)
         world.set_state(released, noun)
+        world.plural_open = not cfg.world.held_plural or sch.p_adult(u) <= 0      # E10: the wug nouns' plurals appear once the adults are gone
         late = sch.late(u)                                                  # M1d: the noun of the moment
         if late is not None: new_shape = cfg.world.n_shapes - cfg.world.late_nouns + late[0]
         world.focus = (new_shape, cfg.noun_focus) if (late is not None and cfg.noun_focus > 0) else None
@@ -525,7 +528,7 @@ def run(output, cfg, device='cuda', quiet=False):
                 advF = G.gae(gd['r'], gd['v'], gd['alive']); retF = advF + gd['v']
                 for m in range(M):
                     sl = owner == m; advF[:, sl] = norm(advF[:, sl], gd['alive'][:, sl], cfg.norm_adv)
-        frac = u / cfg.updates
+        frac = u / (cfg.ent_updates or cfg.updates)
         kt = cfg.ent_speak * max(0.1, 1 - frac)
         w_im = [sch.imitate(age[i], cycling) for i in range(N)]
         tkind = kind_id(ep['T'])

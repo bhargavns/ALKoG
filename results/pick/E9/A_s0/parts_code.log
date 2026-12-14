@@ -1,0 +1,102 @@
+== results/pick/E9/A_s0 update 3560  messages: thinking speaker
+   5460 messages, 13 agents, 420 objects, 11 symbols used, mean length 4.46
+  part top: 3497 messages where it departs;  chance 0.25, most common value 0.23
+    value    across shapes : shape 0.10  symbols 0.47  positions 0.29  bigrams 0.51  pairs 0.43
+    value    within shape  : shape 0.20  symbols 0.61  positions 0.62  bigrams 0.65  pairs 0.58
+    value    across agents : shape 0.32  symbols 0.61  positions 0.60  bigrams 0.74  pairs 0.63
+    relative across shapes : shape 0.22  symbols 0.11  positions 0.13  bigrams 0.12  pairs 0.11
+    relative within shape  : shape 0.20  symbols 0.61  positions 0.62  bigrams 0.65  pairs 0.58
+    relative across agents : shape 0.32  symbols 0.34  positions 0.39  bigrams 0.44  pairs 0.45
+    strongest positions:
+        slot0:13 -> cap     P(value | feature) 0.68, carried by 0.29 of cap objects (n 298)
+         slot5:0 -> spike   P(value | feature) 0.61, carried by 0.22 of spike objects (n 262)
+         slot6:0 -> spike   P(value | feature) 0.58, carried by 0.03 of spike objects (n 38)
+    strongest pairs:
+            0+28 -> spike   P(value | feature) 0.65, carried by 0.71 of spike objects (n 814)
+            0+30 -> spike   P(value | feature) 0.56, carried by 0.11 of spike objects (n 144)
+           13+30 -> cap     P(value | feature) 0.55, carried by 0.26 of cap objects (n 331)
+  part colour: 3393 messages where it departs;  chance 0.25, most common value 0.23
+    value    across shapes : shape 0.13  symbols 0.54  positions 0.47  bigrams 0.54  pairs 0.53
+    value    within shape  : shape 0.20  symbols 0.62  positions 0.64  bigrams 0.70  pairs 0.59
+    value    across agents : shape 0.32  symbols 0.65  positions 0.69  bigrams 0.76  pairs 0.68
+    relative across shapes : shape 0.30  symbols 0.10  positions 0.19  bigrams 0.14  pairs 0.12
+    relative within shape  : shape 0.17  symbols 0.62  positions 0.64  bigrams 0.70  pairs 0.59
+    relative across agents : shape 0.32  symbols 0.32  positions 0.40  bigrams 0.47  pairs 0.47
+    strongest positions:
+        slot5:23 -> red     P(value | feature) 0.83, carried by 0.02 of red objects (n 23)
+        slot0:30 -> blue    P(value | feature) 0.71, carried by 0.23 of blue objects (n 231)
+        slot3:30 -> blue    P(value | feature) 0.63, carried by 0.22 of blue objects (n 243)
+    strongest pairs:
+            0+30 -> blue    P(value | feature) 0.81, carried by 0.14 of blue objects (n 122)
+           28+30 -> blue    P(value | feature) 0.72, carried by 0.33 of blue objects (n 316)
+           29+30 -> blue    P(value | feature) 0.70, carried by 0.39 of blue objects (n 398)
+  part pattern: 3458 messages where it departs;  chance 0.25, most common value 0.24
+    value    across shapes : shape 0.08  symbols 0.32  positions 0.26  bigrams 0.51  pairs 0.31
+    value    within shape  : shape 0.17  symbols 0.52  positions 0.58  bigrams 0.65  pairs 0.53
+    value    across agents : shape 0.32  symbols 0.53  positions 0.52  bigrams 0.74  pairs 0.59
+    relative across shapes : shape 0.19  symbols 0.16  positions 0.17  bigrams 0.13  pairs 0.14
+    relative within shape  : shape 0.16  symbols 0.52  positions 0.58  bigrams 0.65  pairs 0.53
+    relative across agents : shape 0.32  symbols 0.35  positions 0.40  bigrams 0.44  pairs 0.42
+    strongest positions:
+        slot4:29 -> plain   P(value | feature) 0.53, carried by 0.11 of plain objects (n 164)
+         slot2:6 -> spotted P(value | feature) 0.53, carried by 0.28 of spotted objects (n 390)
+         slot0:0 -> striped P(value | feature) 0.52, carried by 0.34 of striped objects (n 459)
+    strongest pairs:
+            6+13 -> spotted P(value | feature) 0.53, carried by 0.55 of spotted objects (n 757)
+           16+29 -> plain   P(value | feature) 0.52, carried by 0.59 of plain objects (n 922)
+           28+30 -> dotted  P(value | feature) 0.49, carried by 0.22 of dotted objects (n 288)
+  which parts depart (yes / no), all objects:
+    top      across shapes (majority 0.64): symbols 0.64  positions 0.62  pairs 0.60
+    colour   across shapes (majority 0.62): symbols 0.60  positions 0.58  pairs 0.57
+    pattern  across shapes (majority 0.63): symbols 0.63  positions 0.63  pairs 0.59
+== results/pick/E9/A_s0 update 3560  messages: learned speaker
+   5460 messages, 13 agents, 420 objects, 8 symbols used, mean length 4.39
+  part top: 3497 messages where it departs;  chance 0.25, most common value 0.23
+    value    across shapes : shape 0.10  symbols 0.51  positions 0.43  bigrams 0.54  pairs 0.48
+    value    within shape  : shape 0.20  symbols 0.61  positions 0.61  bigrams 0.60  pairs 0.57
+    value    across agents : shape 0.32  symbols 0.62  positions 0.64  bigrams 0.69  pairs 0.65
+    relative across shapes : shape 0.22  symbols 0.12  positions 0.15  bigrams 0.13  pairs 0.11
+    relative within shape  : shape 0.20  symbols 0.61  positions 0.61  bigrams 0.60  pairs 0.57
+    relative across agents : shape 0.32  symbols 0.34  positions 0.42  bigrams 0.43  pairs 0.42
+    strongest positions:
+        slot5:30 -> horn    P(value | feature) 0.73, carried by 0.03 of horn objects (n 26)
+        slot0:13 -> cap     P(value | feature) 0.72, carried by 0.28 of cap objects (n 275)
+         slot5:0 -> spike   P(value | feature) 0.70, carried by 0.18 of spike objects (n 189)
+    strongest pairs:
+            0+28 -> spike   P(value | feature) 0.68, carried by 0.79 of spike objects (n 870)
+            0+30 -> spike   P(value | feature) 0.57, carried by 0.11 of spike objects (n 143)
+            6+16 -> bare    P(value | feature) 0.54, carried by 0.58 of bare objects (n 865)
+  part colour: 3393 messages where it departs;  chance 0.25, most common value 0.23
+    value    across shapes : shape 0.13  symbols 0.48  positions 0.45  bigrams 0.50  pairs 0.51
+    value    within shape  : shape 0.20  symbols 0.58  positions 0.59  bigrams 0.61  pairs 0.57
+    value    across agents : shape 0.32  symbols 0.60  positions 0.66  bigrams 0.69  pairs 0.63
+    relative across shapes : shape 0.30  symbols 0.17  positions 0.21  bigrams 0.15  pairs 0.16
+    relative within shape  : shape 0.17  symbols 0.58  positions 0.59  bigrams 0.61  pairs 0.57
+    relative across agents : shape 0.32  symbols 0.35  positions 0.39  bigrams 0.44  pairs 0.47
+    strongest positions:
+        slot4:23 -> red     P(value | feature) 0.68, carried by 0.12 of red objects (n 135)
+        slot4:16 -> red     P(value | feature) 0.67, carried by 0.12 of red objects (n 145)
+        slot5:30 -> blue    P(value | feature) 0.65, carried by 0.03 of blue objects (n 31)
+    strongest pairs:
+            0+30 -> blue    P(value | feature) 0.73, carried by 0.11 of blue objects (n 108)
+           29+30 -> blue    P(value | feature) 0.58, carried by 0.37 of blue objects (n 450)
+            6+30 -> blue    P(value | feature) 0.56, carried by 0.34 of blue objects (n 433)
+  part pattern: 3458 messages where it departs;  chance 0.25, most common value 0.24
+    value    across shapes : shape 0.08  symbols 0.37  positions 0.31  bigrams 0.41  pairs 0.37
+    value    within shape  : shape 0.17  symbols 0.52  positions 0.52  bigrams 0.54  pairs 0.50
+    value    across agents : shape 0.32  symbols 0.55  positions 0.54  bigrams 0.62  pairs 0.58
+    relative across shapes : shape 0.19  symbols 0.16  positions 0.16  bigrams 0.16  pairs 0.15
+    relative within shape  : shape 0.16  symbols 0.52  positions 0.52  bigrams 0.54  pairs 0.50
+    relative across agents : shape 0.32  symbols 0.36  positions 0.38  bigrams 0.41  pairs 0.41
+    strongest positions:
+        slot1:28 -> dotted  P(value | feature) 0.58, carried by 0.07 of dotted objects (n 76)
+         slot0:0 -> striped P(value | feature) 0.57, carried by 0.30 of striped objects (n 364)
+        slot5:30 -> spotted P(value | feature) 0.56, carried by 0.02 of spotted objects (n 25)
+    strongest pairs:
+            6+13 -> spotted P(value | feature) 0.53, carried by 0.55 of spotted objects (n 747)
+           16+29 -> plain   P(value | feature) 0.53, carried by 0.59 of plain objects (n 915)
+           29+30 -> plain   P(value | feature) 0.52, carried by 0.24 of plain objects (n 381)
+  which parts depart (yes / no), all objects:
+    top      across shapes (majority 0.64): symbols 0.63  positions 0.61  pairs 0.58
+    colour   across shapes (majority 0.62): symbols 0.61  positions 0.59  pairs 0.57
+    pattern  across shapes (majority 0.63): symbols 0.62  positions 0.61  pairs 0.60

@@ -1,0 +1,14 @@
+tests/test_pick.py::test_battery_on_scripted_agents
+tests/test_pick.py::test_e5m_emergence_runs
+tests/test_pick.py::test_e6c_runs
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it
+tests/test_pick.py::test_g2_generations_from_a_late_start
+tests/test_pick.py::test_late_nouns_world
+tests/test_pick.py::test_m1f_runs_end_to_end
+tests/test_pick.py::test_memory_reader_scores_candidates_exactly
+tests/test_pick.py::test_n1_resume_with_a_newborn
+tests/test_pick.py::test_pair_reader_reads_a_modifier_the_same_after_any_noun
+tests/test_pick.py::test_readers_score_candidates_exactly
+tests/test_pick.py::test_schedule_and_validation
+tests/test_pick.py::test_think_top_config
+tests/test_pick.py::test_two_part_maps_need_both_modifiers

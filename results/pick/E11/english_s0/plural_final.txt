@@ -1,0 +1,16 @@
+u  3500  marked 1.00  own plural 0.20  adult form 0.12  agree 1.00  | wug: bird -s (6/6), goose -s (6/6)  | drifted: frequent ['man', 'child', 'foot'] rare ['box', 'fox', 'tooth', 'mouse', 'sheep']
+u  3550  marked 1.00  own plural 0.20  adult form 0.12  agree 1.00  | wug: bird -s (7/7), goose -s (7/7)  | drifted: frequent ['man', 'child', 'foot'] rare ['box', 'fox', 'tooth', 'mouse', 'sheep']
+
+last check, per noun: taught plural -> the community phrases for one and for more than one (agents):
+  dog       taught dogs       | one: dog child                (7/7)  more: dog -s                   (7/7)  (frequent)
+  cat       taught cats       | one: cat foot                 (7/7)  more: cat -s                   (7/7)
+  bird      taught birds      | one: bird foot                (7/7)  more: bird -s                  (7/7)  (wug)
+  box       taught boxes      | one: box foot                 (7/7)  more: box -s                   (7/7)
+  fox       taught foxes      | one: fox foot                 (7/7)  more: fox -s                   (7/7)
+  man       taught men        | one: men foot                 (7/7)  more: men -s                   (7/7)  (frequent)
+  child     taught children   | one: children child           (7/7)  more: children -s              (7/7)  (frequent)
+  foot      taught feet       | one: feet foot                (7/7)  more: feet -s                  (7/7)  (frequent)
+  tooth     taught teeth      | one: tooth foot               (7/7)  more: tooth -s                 (7/7)
+  mouse     taught mice       | one: mice foot                (7/7)  more: mice -s                  (7/7)
+  sheep     taught sheep      | one: sheep foot               (7/7)  more: sheep -s                 (7/7)
+  goose     taught geese      | one: goose foot               (7/7)  more: goose -s                 (7/7)  (wug)

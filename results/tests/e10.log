@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Scripts\python.exe
+rootdir: C:\Users\Bhargav\Desktop\Projects\ALKoG-fade
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 76 items / 72 deselected / 4 selected
+
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[base10] PASSED [ 25%]
+tests/test_pick.py::test_battery_on_scripted_agents[base10] PASSED       [ 50%]
+tests/test_pick.py::test_presets_are_valid PASSED                        [ 75%]
+tests/test_pick.py::test_e10_arapaho PASSED                              [100%]
+
+====================== 4 passed, 72 deselected in 36.50s ======================

@@ -1,0 +1,71 @@
+shard 0 start Sun Dec 13 12:24:40 MST 2026
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Scripts\python.exe
+rootdir: C:\Users\Bhargav\Desktop\Projects\ALKoG-fade
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 29 items
+
+tests/test_pick.py::test_battery_on_scripted_agents[base10] PASSED       [  3%]
+tests/test_pick.py::test_battery_on_scripted_agents[everything] PASSED   [  6%]
+tests/test_pick.py::test_battery_on_scripted_agents[new_noun] PASSED     [ 10%]
+tests/test_pick.py::test_battery_on_scripted_agents[two] PASSED          [ 13%]
+tests/test_pick.py::test_e5m_emergence_runs PASSED                       [ 17%]
+tests/test_pick.py::test_e6c_runs PASSED                                 [ 20%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[base5] PASSED [ 24%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[base10] PASSED [ 27%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[category] PASSED [ 31%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[minimal] PASSED [ 34%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[both] PASSED [ 37%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[two] PASSED [ 41%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[two_minimal] PASSED [ 44%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[relation] PASSED [ 48%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[number] PASSED [ 51%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[everything] PASSED [ 55%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[value_grammar] PASSED [ 58%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[new_noun] PASSED [ 62%]
+tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[shapes20] PASSED [ 65%]
+tests/test_pick.py::test_g2_generations_from_a_late_start PASSED         [ 68%]
+tests/test_pick.py::test_late_nouns_world PASSED                         [ 72%]
+tests/test_pick.py::test_m1f_runs_end_to_end PASSED                      [ 75%]
+tests/test_pick.py::test_memory_reader_scores_candidates_exactly PASSED  [ 79%]
+tests/test_pick.py::test_n1_resume_with_a_newborn PASSED                 [ 82%]
+tests/test_pick.py::test_pair_reader_reads_a_modifier_the_same_after_any_noun PASSED [ 86%]
+tests/test_pick.py::test_readers_score_candidates_exactly PASSED         [ 89%]
+tests/test_pick.py::test_schedule_and_validation PASSED                  [ 93%]
+tests/test_pick.py::test_think_top_config PASSED                         [ 96%]
+tests/test_pick.py::test_two_part_maps_need_both_modifiers PASSED        [100%]
+
+============================== slowest durations ==============================
+1436.41s call     tests/test_pick.py::test_m1f_runs_end_to_end
+597.53s call     tests/test_pick.py::test_e5m_emergence_runs
+300.28s call     tests/test_pick.py::test_e6c_runs
+29.60s call     tests/test_pick.py::test_g2_generations_from_a_late_start
+23.27s call     tests/test_pick.py::test_n1_resume_with_a_newborn
+1.44s call     tests/test_pick.py::test_battery_on_scripted_agents[everything]
+1.14s call     tests/test_pick.py::test_battery_on_scripted_agents[two]
+1.11s call     tests/test_pick.py::test_battery_on_scripted_agents[new_noun]
+0.64s call     tests/test_pick.py::test_memory_reader_scores_candidates_exactly
+0.55s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[value_grammar]
+0.52s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[shapes20]
+0.52s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[everything]
+0.48s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[two_minimal]
+0.42s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[category]
+0.42s call     tests/test_pick.py::test_battery_on_scripted_agents[base10]
+0.41s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[relation]
+0.40s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[both]
+0.38s call     tests/test_pick.py::test_late_nouns_world
+0.32s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[base5]
+0.32s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[new_noun]
+0.31s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[two]
+0.30s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[number]
+0.29s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[minimal]
+0.27s call     tests/test_pick.py::test_every_map_has_one_answer_and_the_adults_name_it[base10]
+0.22s call     tests/test_pick.py::test_readers_score_candidates_exactly
+0.09s call     tests/test_pick.py::test_two_part_maps_need_both_modifiers
+0.01s call     tests/test_pick.py::test_pair_reader_reads_a_modifier_the_same_after_any_noun
+0.01s setup    tests/test_pick.py::test_e5m_emergence_runs
+
+(59 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================= 29 passed in 2399.71s (0:39:59) =======================
+shard 0 exit 0 Sun Dec 13 13:04:41 MST 2026

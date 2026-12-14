@@ -1,0 +1,132 @@
+target: dog | scene: ['foot x3 (other)', 'box (other)', 'sheep (other)', 'child (other)', 'goose x2 (other)', 'child x3 (other)', 'dog x3 (count_foil)', 'dog (target)']
+target: man x2 | scene: ['dog x3 (other)', 'man x2 (target)', 'man (other)', 'foot x2 (other)', 'foot x2 (other)', 'man (count_foil)', 'sheep (other)', 'bird x2 (other)']
+target: sheep x3 | scene: ['sheep (other)', 'foot (other)', 'sheep (count_foil)', 'dog x2 (other)', 'man x2 (other)', 'dog x2 (other)', 'sheep x3 (target)', 'cat x3 (other)']
+dog    one: dog      [0]       more than one: dog -s     [0, 18]
+cat    one: cat      [1]       more than one: cat -s     [1, 18]
+bird   one: bird     [2]       more than one: bird -s    [2, 18]
+box    one: box      [3]       more than one: box -es    [3, 19]
+fox    one: fox      [4]       more than one: fox -es    [4, 19]
+man    one: man      [5]       more than one: men        [12]
+child  one: child    [6]       more than one: children   [13]
+foot   one: foot     [7]       more than one: feet       [14]
+tooth  one: tooth    [8]       more than one: teeth      [15]
+mouse  one: mouse    [9]       more than one: mice       [16]
+sheep  one: sheep    [10]      more than one: sheep      [10]
+goose  one: goose    [11]      more than one: geese      [17]
+scripted adults speak in this share of episodes: {0: 1.0, 899: 1.0, 925: 0.75, 950: 0.5, 975: 0.25, 1000: 0.0, 2000: 0.0}
+u    5  right 0.13  length 1.2  adults speak 100%  thought 0%  ages [5, 5, 5, 5, 5]  4s
+u   10  right 0.11  length 1.2  adults speak 100%  thought 0%  ages [10, 10, 10, 10, 10]  7s
+u   15  right 0.14  length 1.2  adults speak 0%  thought 100%  ages [1, 15, 15, 15, 15]  11s
+u   20  right 0.15  length 1.0  adults speak 0%  thought 100%  ages [6, 20, 20, 20, 20]  14s
+u   25  right 0.16  length 0.8  adults speak 0%  thought 100%  ages [11, 5, 25, 25, 25]  18s
+understood: {'typical': 0.175, 'typical_many': 0.142}
+{'update': 25, 'n_agents': 5, 'marked': 0.35, 'own_plural': 0.1, 'adult_form': 0.075, 'agree': 0.133, 'wug': {'bird': (None, 5), 'goose': (None, 5)}, 'drift': {'frequent': ['dog', 'man', 'child', 'foot'], 'rare': ['cat', 'box', 'fox', 'tooth', 'mouse']}}
+  dog    taught dog   / dogs      | one: feet               (2/5)  more: feet               (2/5)  (frequent)
+  cat    taught cat   / cats      | one: (nothing)          (3/5)  more: (nothing)          (4/5)
+  bird   taught bird  / birds     | one: (nothing)          (3/5)  more: (nothing)          (3/5)  (wug)
+  box    taught box   / boxes     | one: (nothing)          (2/5)  more: (nothing)          (3/5)
+  fox    taught fox   / foxes     | one: (nothing)          (2/5)  more: (nothing)          (2/5)
+  man    taught man   / men       | one: man                (3/5)  more: (nothing)          (2/5)  (frequent)
+  child  taught child / children  | one: men                (2/5)  more: (nothing)          (3/5)  (frequent)
+  foot   taught foot  / feet      | one: feet               (3/5)  more: feet               (3/5)  (frequent)
+  tooth  taught tooth / teeth     | one: dog -s             (1/5)  more: (nothing)          (2/5)
+  mouse  taught mouse / mice      | one: dog -s             (1/5)  more: (nothing)          (2/5)
+  sheep  taught sheep / sheep     | one: goose              (2/5)  more: (nothing)          (3/5)
+  goose  taught goose / geese     | one: (nothing)          (3/5)  more: (nothing)          (3/5)  (wug)
+update   own language: one  more   |  taught English: one  more   |  agents past nursery
+   100                 0.97  0.79   |               0.97  0.85   |  10
+   300                 0.97  0.80   |               0.97  0.83   |  10
+   600                 0.97  0.80   |               0.97  0.83   |  10
+   900                 0.96  0.85   |               0.98  0.82   |  10
+  1000                 1.00  0.93   |               1.00  0.82   |  10
+  1200                 1.00  1.00   |               0.96  0.57   |  10
+  1500                 1.00  1.00   |               0.90  0.46   |  9
+  1800                 1.00  1.00   |               0.87  0.37   |  7
+  2100                 1.00  1.00   |               0.80  0.36   |  6
+  2400                 1.00  1.00   |               0.82  0.30   |  5
+  2700                 1.00  1.00   |               0.65  0.43   |  4
+  3000                 1.00  1.00   |               0.58  0.54   |  4
+  3300                 1.00  1.00   |               0.48  0.60   |  5
+  3550                 1.00  1.00   |               0.37  0.64   |  5
+u   100  marked 0.83  own plural 1.00  adult form 0.92  agree 0.88  | wug: bird none, goose none  | drifted: {'frequent': [], 'rare': []}
+u   300  marked 0.82  own plural 1.00  adult form 0.92  agree 0.90  | wug: bird none, goose none  | drifted: {'frequent': [], 'rare': []}
+u   600  marked 0.82  own plural 1.00  adult form 0.92  agree 0.90  | wug: bird none, goose none  | drifted: {'frequent': [], 'rare': []}
+u   900  marked 0.99  own plural 0.92  adult form 0.89  agree 0.79  | wug: bird -s, goose -s  | drifted: {'frequent': [], 'rare': ['sheep']}
+u  1000  marked 1.00  own plural 0.64  adult form 0.79  agree 0.76  | wug: bird -s, goose -s  | drifted: {'frequent': [], 'rare': ['box', 'fox', 'tooth', 'sheep']}
+u  1200  marked 1.00  own plural 0.00  adult form 0.24  agree 0.89  | wug: bird -s, goose -s  | drifted: {'frequent': ['dog', 'man', 'child', 'foot'], 'rare': ['cat', 'box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  1500  marked 1.00  own plural 0.07  adult form 0.12  agree 0.82  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['cat', 'box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  1800  marked 1.00  own plural 0.10  adult form 0.08  agree 0.95  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['cat', 'box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  2100  marked 1.00  own plural 0.10  adult form 0.08  agree 0.97  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['cat', 'box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  2400  marked 1.00  own plural 0.12  adult form 0.09  agree 0.95  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['cat', 'box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  2700  marked 1.00  own plural 0.20  adult form 0.12  agree 0.95  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  3000  marked 1.00  own plural 0.20  adult form 0.12  agree 1.00  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  3300  marked 1.00  own plural 0.20  adult form 0.12  agree 1.00  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['box', 'fox', 'tooth', 'mouse', 'sheep']}
+u  3550  marked 1.00  own plural 0.20  adult form 0.12  agree 1.00  | wug: bird -s, goose -s  | drifted: {'frequent': ['man', 'child', 'foot'], 'rare': ['box', 'fox', 'tooth', 'mouse', 'sheep']}
+
+== update 1000  (10 agents past their nursery)
+  dog    taught dog   / dogs      | one: dog                (10/10)  more: dog -s             (9/10)  (frequent)
+  cat    taught cat   / cats      | one: cat                (10/10)  more: cat -s             (10/10)
+  bird   taught bird  / birds     | one: bird               (10/10)  more: bird -s            (5/10)  (wug)
+  box    taught box   / boxes     | one: box                (10/10)  more: box -s             (9/10)
+  fox    taught fox   / foxes     | one: fox                (10/10)  more: fox -s             (9/10)
+  man    taught man   / men       | one: man                (10/10)  more: men                (10/10)  (frequent)
+  child  taught child / children  | one: child              (10/10)  more: children           (10/10)  (frequent)
+  foot   taught foot  / feet      | one: foot               (10/10)  more: feet               (10/10)  (frequent)
+  tooth  taught tooth / teeth     | one: tooth              (10/10)  more: teeth -es          (5/10)
+  mouse  taught mouse / mice      | one: mouse              (10/10)  more: mice               (10/10)
+  sheep  taught sheep / sheep     | one: sheep              (10/10)  more: sheep -s           (10/10)
+  goose  taught goose / geese     | one: goose              (10/10)  more: goose -s           (4/10)  (wug)
+
+== update 1300  (10 agents past their nursery)
+  dog    taught dog   / dogs      | one: dog child          (10/10)  more: dog children       (10/10)  (frequent)
+  cat    taught cat   / cats      | one: cat foot           (8/10)  more: cat children       (9/10)
+  bird   taught bird  / birds     | one: bird               (4/10)  more: bird -s            (10/10)  (wug)
+  box    taught box   / boxes     | one: box foot           (7/10)  more: box -s             (10/10)
+  fox    taught fox   / foxes     | one: fox foot           (7/10)  more: fox -s             (10/10)
+  man    taught man   / men       | one: man                (10/10)  more: men -s             (10/10)  (frequent)
+  child  taught child / children  | one: children child     (10/10)  more: dog children child (4/10)  (frequent)
+  foot   taught foot  / feet      | one: foot               (5/10)  more: feet -s            (10/10)  (frequent)
+  tooth  taught tooth / teeth     | one: tooth              (8/10)  more: teeth -s           (10/10)
+  mouse  taught mouse / mice      | one: mice foot          (7/10)  more: mice -s            (10/10)
+  sheep  taught sheep / sheep     | one: sheep foot         (7/10)  more: sheep -s           (10/10)
+  goose  taught goose / geese     | one: goose foot         (6/10)  more: goose -s           (10/10)  (wug)
+
+== update 2200  (7 agents past their nursery)
+  dog    taught dog   / dogs      | one: dog child          (7/7)  more: dog -s             (7/7)  (frequent)
+  cat    taught cat   / cats      | one: cat man            (6/7)  more: cat children       (6/7)
+  bird   taught bird  / birds     | one: bird foot          (7/7)  more: bird -s            (7/7)  (wug)
+  box    taught box   / boxes     | one: box foot           (7/7)  more: box -s             (7/7)
+  fox    taught fox   / foxes     | one: fox foot           (7/7)  more: fox -s             (7/7)
+  man    taught man   / men       | one: men foot           (7/7)  more: men -s             (7/7)  (frequent)
+  child  taught child / children  | one: children child     (7/7)  more: children -s        (7/7)  (frequent)
+  foot   taught foot  / feet      | one: feet foot          (7/7)  more: feet -s            (7/7)  (frequent)
+  tooth  taught tooth / teeth     | one: tooth foot         (7/7)  more: tooth -s           (7/7)
+  mouse  taught mouse / mice      | one: mice foot          (7/7)  more: mice -s            (7/7)
+  sheep  taught sheep / sheep     | one: sheep foot         (7/7)  more: sheep -s           (7/7)
+  goose  taught goose / geese     | one: goose foot         (7/7)  more: goose -s           (7/7)  (wug)
+
+== update 3550  (7 agents past their nursery)
+  dog    taught dog   / dogs      | one: dog child          (7/7)  more: dog -s             (7/7)  (frequent)
+  cat    taught cat   / cats      | one: cat foot           (7/7)  more: cat -s             (7/7)
+  bird   taught bird  / birds     | one: bird foot          (7/7)  more: bird -s            (7/7)  (wug)
+  box    taught box   / boxes     | one: box foot           (7/7)  more: box -s             (7/7)
+  fox    taught fox   / foxes     | one: fox foot           (7/7)  more: fox -s             (7/7)
+  man    taught man   / men       | one: men foot           (7/7)  more: men -s             (7/7)  (frequent)
+  child  taught child / children  | one: children child     (7/7)  more: children -s        (7/7)  (frequent)
+  foot   taught foot  / feet      | one: feet foot          (7/7)  more: feet -s            (7/7)  (frequent)
+  tooth  taught tooth / teeth     | one: tooth foot         (7/7)  more: tooth -s           (7/7)
+  mouse  taught mouse / mice      | one: mice foot          (7/7)  more: mice -s            (7/7)
+  sheep  taught sheep / sheep     | one: sheep foot         (7/7)  more: sheep -s           (7/7)
+  goose  taught goose / geese     | one: goose foot         (7/7)  more: goose -s           (7/7)  (wug)
+  dog    one: dog child        from  1100    more than one: dog -s           from  1500
+  cat    one: cat foot         from  2900    more than one: cat -s           from  2600
+  bird   one: bird foot        from  1400    more than one: bird -s          from   900
+  box    one: box foot         from  1300    more than one: box -s           from  1000
+  fox    one: fox foot         from  1300    more than one: fox -s           from  1000
+  man    one: men foot         from  1700    more than one: men -s           from  1100
+  child  one: children child   from  1100    more than one: children -s      from  2100
+  foot   one: feet foot        from  1400    more than one: feet -s          from  1100
+  tooth  one: tooth foot       from  1500    more than one: tooth -s         from  2000
+  mouse  one: mice foot        from  1300    more than one: mice -s          from  1100
+  sheep  one: sheep foot       from  1300    more than one: sheep -s         from   900
+  goose  one: goose foot       from  1300    more than one: goose -s         from  1000

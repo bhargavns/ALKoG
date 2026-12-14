@@ -1,0 +1,51 @@
+block  ['horn', 'green', 'plain']
+ball   ['spike', 'blue', 'striped']
+cone   ['bare', 'yellow', 'spotted']
+ring   ['leaf', 'red', 'dotted']
+cup    ['cap', 'white', 'checked']
+bowl   ['spike', 'white', 'dotted']
+star   ['horn', 'yellow', 'checked']
+drum   ['leaf', 'green', 'striped']
+target: bowl +red | scene: ['bowl +red', 'bowl', 'block +red', 'drum +red', 'shape13 +green', 'bowl +blue', 'bowl +spotted', 'cup +red']
+target: drum +horn | scene: ['drum', 'cone +horn', 'shape12 +horn', 'drum +horn', 'bowl +green', 'drum +dotted', 'drum +spike', 'coin +horn']
+target: drum +dotted | scene: ['coin +bare', 'block +dotted', 'drum', 'bell +dotted', 'drum +plain', 'drum +cap', 'cup +dotted', 'drum +dotted']
+u    5  right 0.11  length 6.9  thought 0%  ages [5, 5, 5, 5, 5]  2s
+u   10  right 0.15  length 6.8  thought 0%  ages [10, 10, 10, 10, 10]  4s
+u   15  right 0.12  length 1.5  thought 100%  ages [1, 15, 15, 15, 15]  12s
+u   20  right 0.14  length 0.7  thought 100%  ages [6, 20, 20, 20, 20]  19s
+u   25  right 0.18  length 0.1  thought 100%  ages [11, 5, 25, 25, 25]  30s
+update: 25
+ages: [11, 5, 25, 25, 25]
+understanding: {'typical': {'understood': 0.15, 'blocked': 0.15}, 'train': {'understood': 0.094, 'blocked': 0.096}, 'held': {'understood': 0.067, 'blocked': 0.067}, 'late': {'understood': 0.068, 'blocked': 0.061}}
+wrong_picks: {'picks': {'target': 0.08, 'contrast': 0.103, 'lookalike': 0.437, 'part_foil': 0.131, 'value_foil': 0.107, 'other': 0.142}, 'heard': {'shape': 0.155, 'part': 0.38, 'value': 0.429}}
+agreement_all: {'mean': 0.579, 'worst_pair': 0.214}
+agreement_elders: {'mean': 0.579, 'worst_pair': 0.214}
+match_modal: {'agent 0 (age 11)': 0.964, 'agent 1 (age 5)': 1.0, 'agent 2 (age 25)': 0.679, 'agent 3 (age 25)': 0.304, 'agent 4 (age 25)': 0.875}
+clashes: {'shared': 1, 'clash': 1, 'names_per_shape': 1.57}
+phrases_per_shape: {'block': {'phrase': '', 'agents': '4/5', 'different': 2}, 'ball': {'phrase': '', 'agents': '4/5', 'different': 2}, 'cone': {'phrase': '', 'agents': '3/5', 'different': 3}, 'ring': {'phrase': '', 'agents': '3/5', 'different': 3}, 'cup': {'phrase': '', 'agents': '4/5', 'different': 2}, 'bowl': {'phrase': '', 'agents': '4/5', 'different': 2}, 'star': {'phrase': '', 'agents': '2/5', 'different': 4}, 'drum': {'phrase': '', 'agents': '4/5', 'different': 2}}
+value_words_per_agent: 1.4
+nouns_per_agent: 0.2
+consistency: 0.201
+value_words_controlled: {}
+own_word_composition_never_met: 0.0
+topographic_similarity: 0.006
+structure_model_never_met: {'shape': 0.04, 'value': 0.013}
+class_overlap: 0.169
+persistence: {'shape_phrases_unchanged': '5/8', 'value_words_kept': {}, 'lexicon_retained': 0.643}
+update: 3550
+ages: [2250, 2025, 1800, 1575, 1350, 1125, 900, 675, 450, 225]
+agreement_all: {'mean': 0.672, 'worst_pair': 0.506}
+agreement_elders: {'mean': 0.818, 'worst_pair': 0.764}
+match_modal: {'agent 0 (age 2250)': 0.876, 'agent 1 (age 2025)': 0.899, 'agent 2 (age 1800)': 0.888, 'agent 3 (age 1575)': 0.933, 'agent 4 (age 1350)': 0.865, 'agent 5 (age 1125)': 0.854, 'agent 6 (age 900)': 0.663, 'agent 7 (age 675)': 0.674, 'agent 8 (age 450)': 0.562, 'agent 9 (age 225)': 0.596}
+clashes: {'shared': 8, 'clash': 0, 'names_per_shape': 1.0}
+phrases_per_shape: {'block': {'phrase': '16-21', 'agents': '10/10', 'different': 1}, 'ball': {'phrase': '18-18', 'agents': '10/10', 'different': 1}, 'cone': {'phrase': '23-23', 'agents': '10/10', 'different': 1}, 'ring': {'phrase': '20-20', 'agents': '10/10', 'different': 1}, 'cup': {'phrase': '27-27', 'agents': '10/10', 'different': 1}, 'bowl': {'phrase': '13-13', 'agents': '10/10', 'different': 1}, 'star': {'phrase': '22-22', 'agents': '10/10', 'different': 1}, 'drum': {'phrase': '12-16', 'agents': '10/10', 'different': 1}}
+value_words_per_agent: 6.4
+nouns_per_agent: 7.9
+consistency: 0.871
+value_words_controlled: {'cap': (27, 0.97), 'spike': (13, 0.86), 'leaf': (12, 0.84), 'red': (20, 0.88), 'blue': (18, 1.0), 'yellow': (22, 0.92), 'green': (16, 0.95), 'plain': (21, 0.92), 'spotted': (23, 0.96), 'dotted': (13, 0.83)}
+own_word_composition_never_met: 0.253
+topographic_similarity: 0.192
+structure_model_never_met: {'shape': 0.813, 'value': 0.193}
+class_overlap: 0.832
+persistence: {'shape_phrases_unchanged': '7/8', 'value_words_kept': {'cap': 27, 'red': 20, 'blue': 18, 'green': 16, 'plain': 21, 'spotted': 23}, 'lexicon_retained': 0.36}
+exit 0

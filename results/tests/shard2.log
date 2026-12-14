@@ -1,0 +1,44 @@
+shard 2 start Sun Dec 13 12:24:40 MST 2026
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Scripts\python.exe
+rootdir: C:\Users\Bhargav\Desktop\Projects\ALKoG-fade
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collecting ... collected 15 items
+
+tests/test_pick.py::test_arrival_measures_on_scripted_agents PASSED      [  6%]
+tests/test_pick.py::test_cheaper_thought_with_every_phrase_is_the_full_thought PASSED [ 13%]
+tests/test_pick.py::test_e6b_familiarity_and_partner PASSED              [ 20%]
+tests/test_pick.py::test_e7_clashes PASSED                               [ 26%]
+tests/test_pick.py::test_frequent_kinds_and_bottleneck_pool PASSED       [ 33%]
+tests/test_pick.py::test_imagined_map PASSED                             [ 40%]
+tests/test_pick.py::test_m1d_runs_end_to_end PASSED                      [ 46%]
+tests/test_pick.py::test_m1h_config_and_an_anchored_run PASSED           [ 53%]
+tests/test_pick.py::test_met_variants_and_lookalikes PASSED              [ 60%]
+tests/test_pick.py::test_noun_use_on_scripted_agents PASSED              [ 66%]
+tests/test_pick.py::test_presets_are_valid PASSED                        [ 73%]
+tests/test_pick.py::test_remember_update_stores_only_understood_episodes PASSED [ 80%]
+tests/test_pick.py::test_speaker_inputs PASSED                           [ 86%]
+tests/test_pick.py::test_thought_scores_are_exact PASSED                 [ 93%]
+tests/test_pick.py::test_e9_free_parts PASSED                            [100%]
+
+============================== slowest durations ==============================
+374.28s call     tests/test_pick.py::test_e9_free_parts
+232.36s call     tests/test_pick.py::test_m1d_runs_end_to_end
+46.19s call     tests/test_pick.py::test_m1h_config_and_an_anchored_run
+3.36s call     tests/test_pick.py::test_cheaper_thought_with_every_phrase_is_the_full_thought
+1.56s call     tests/test_pick.py::test_e6b_familiarity_and_partner
+1.32s call     tests/test_pick.py::test_arrival_measures_on_scripted_agents
+1.22s call     tests/test_pick.py::test_presets_are_valid
+0.49s call     tests/test_pick.py::test_thought_scores_are_exact
+0.48s call     tests/test_pick.py::test_noun_use_on_scripted_agents
+0.18s call     tests/test_pick.py::test_remember_update_stores_only_understood_episodes
+0.15s call     tests/test_pick.py::test_frequent_kinds_and_bottleneck_pool
+0.14s call     tests/test_pick.py::test_imagined_map
+0.06s call     tests/test_pick.py::test_speaker_inputs
+0.05s call     tests/test_pick.py::test_met_variants_and_lookalikes
+0.01s setup    tests/test_pick.py::test_m1d_runs_end_to_end
+
+(30 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================= 15 passed in 663.83s (0:11:03) ========================
+shard 2 exit 0 Sun Dec 13 12:35:45 MST 2026

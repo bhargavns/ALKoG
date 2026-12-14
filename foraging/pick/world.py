@@ -19,12 +19,13 @@ from dataclasses import dataclass
 import math
 import torch
 
-NV = 5                       # values per part
+import os
+NV = int(os.environ.get('ALKOG_PICK_NV', 5))   # values per part (13 Dec, E9 B: 8, set before import; WorldCfg.values must agree)
 NPART = 3                    # top, colour, pattern
 NCOUNT = 3                   # one, two, three
 PART_NAMES = ('top', 'colour', 'pattern')
-VALUE_NAMES = (('bare', 'cap', 'spike', 'leaf', 'horn'), ('red', 'blue', 'yellow', 'green', 'white'),
-               ('plain', 'striped', 'spotted', 'checked', 'dotted'))
+VALUE_NAMES = (('bare', 'cap', 'spike', 'leaf', 'horn', 'fin', 'knob', 'ring'), ('red', 'blue', 'yellow', 'green', 'white', 'black', 'orange', 'purple'),
+               ('plain', 'striped', 'spotted', 'checked', 'dotted', 'wavy', 'zigzag', 'starred'))     # the first NV of each are used
 SHAPE_NAMES = ('block', 'ball', 'cone', 'ring', 'cup', 'bowl', 'star', 'drum', 'bell', 'box', 'vase', 'coin') + tuple(f'shape{i}' for i in range(12, 20))
 COUNT_NAMES = ('', 'x2', 'x3')
 
@@ -36,12 +37,33 @@ ROLE_NAMES = ('target', 'contrast', 'shape_foil', 'part_foil_a', 'part_foil_b', 
               'landmark', 'twin', 'landmark_twin', 'confuser', 'shares_second')
 
 
+NOUN_GRAMMARS = ('arapaho', 'english')                       # 14 Dec: real nouns with number marking (E10, E11)
+
+
+def noun_grammar(name):
+    """The module that holds a noun grammar's nouns and forms (arapaho.py, english.py)."""
+    if name == 'arapaho':
+        from . import arapaho as G
+    elif name == 'english':
+        from . import english as G
+    else:
+        raise ValueError(name)
+    return G
+
+
 @dataclass
 class WorldCfg:
     n_shapes: int = 10
     n_obj: int = 8
     dev: float = 0.3            # final share of objects that depart
     two_part: float = 0.0       # final share of departures that are in two parts
+    plural: bool = False        # 13 Dec, E10: number is marked one vs more than one: the count foil is the same object
+                                # in the other number, and no scene holds the target again in another plural count
+    shape_weights: tuple = ()   # E10: relative frequency of each shape (empty: all alike)
+    held_plural: tuple = ()     # E10: shapes never met as more than one while the world's plural_open is False
+    values: int = 5             # 13 Dec, E9 B: values per part; must equal world.NV (environment ALKOG_PICK_NV, read at import)
+    free_parts: bool = False    # 13 Dec, E9: every part departs on its own with probability dev (so objects depart in 0-3
+                                # parts); multi-part kinds are trained, except a held2 share never met (no release stream)
     contrast: float = 0.5       # chance of the same-shape contrast
     typical_alone: bool = False # E6C: a typical target without the contrast has no other object of its shape (the noun alone is enough)
     odd0: float = 0.3           # chance of each foil in the nursery
@@ -78,6 +100,9 @@ class WorldCfg:
     def words(self):
         """Symbol layout of the adults' grammar."""
         S = self.n_shapes
+        if self.grammar in NOUN_GRAMMARS:                      # E10/E11: stems, then the plural forms (arapaho.py, english.py)
+            G = noun_grammar(self.grammar)
+            return dict(part=None, value=None, rel=None, count=None, ending=S, needed=S + G.N_EXTRA)
         if self.grammar == 'part_value': d = dict(part=S, value=S + NPART, rel=S + NPART + NV)
         elif self.grammar == 'value': d = dict(part=None, value=S, rel=S + NPART * NV)
         else: raise ValueError(f'unknown grammar {self.grammar}')
@@ -141,9 +166,14 @@ class Kinds:
         st[nd == 0] = TYP
         st[nd == 1] = TRAIN
         st[(nd == 2)] = TRAIN
-        st[(nd == 2) & (u < cfg.held2 + cfg.release2)] = RELEASE
-        st[(nd == 2) & (u < cfg.held2)] = HELD
-        st[(nd >= 1) & (nd <= 2) & held_part] = HELD
+        if cfg.free_parts:                                         # E9: two- and three-part kinds, a held2 share never met
+            st[nd == 3] = TRAIN
+            st[(nd >= 2) & (u < cfg.held2)] = HELD
+            st[(nd >= 1) & held_part] = HELD
+        else:
+            st[(nd == 2) & (u < cfg.held2 + cfg.release2)] = RELEASE
+            st[(nd == 2) & (u < cfg.held2)] = HELD
+            st[(nd >= 1) & (nd <= 2) & held_part] = HELD
         self.status, self.ndep = st, nd
         rel = (st == RELEASE).nonzero()[:, 0]
         order = torch.full((self.NK,), -1)
@@ -192,6 +222,18 @@ class World:
             raise ValueError("reader: 'last', 'attention', 'pair_sum', 'memory' or 'memory_raw'")
         if cfg.reader.startswith('memory') and cfg.p_relation > 0: raise ValueError('memory readers see one object at a time: no relation requests')
         if cfg.shape_foils > 1 and (cfg.two_part > 0 or cfg.number > 0): raise ValueError('shape_foils > 1 needs a one-part world without number (slots 5 and 6)')
+        if cfg.values != NV:
+            raise ValueError(f'world.values = {cfg.values} but this process was started with {NV} values per part: '
+                             f'set ALKOG_PICK_NV={cfg.values} before Python starts')
+        if NV > len(VALUE_NAMES[0]): raise ValueError(f'at most {len(VALUE_NAMES[0])} values per part')
+        if cfg.grammar in NOUN_GRAMMARS:
+            N_NOUNS = noun_grammar(cfg.grammar).N_NOUNS
+            if cfg.n_shapes != N_NOUNS or not cfg.plural or cfg.number <= 0 or cfg.dev > 0 or cfg.p_category > 0 or cfg.p_relation > 0:
+                raise ValueError(f'{cfg.grammar}: {N_NOUNS} shapes, plural with number > 0, no departures, kind requests only')
+        if cfg.shape_weights and len(cfg.shape_weights) != cfg.n_shapes: raise ValueError('shape_weights: one per shape')
+        if (cfg.plural or cfg.held_plural) and cfg.number <= 0: raise ValueError('plural / held_plural need number > 0')
+        if cfg.free_parts and (cfg.two_part > 0 or cfg.number > 0 or cfg.p_category > 0 or cfg.p_relation > 0 or cfg.shape_foils > 2 or cfg.speaker_map != 'real'):
+            raise ValueError('free_parts: kind requests only, no two_part or number, shape_foils 1 or 2 (slots 2 and 6)')
         self.K = Kinds(cfg); d = device
         self.S = cfg.n_shapes
         self.proto, self.owns, self.status = self.K.proto.to(d), self.K.owns.to(d), self.K.status.to(d)
@@ -200,6 +242,10 @@ class World:
         self.F = cfg.feat
         self.neighbours = cfg.p_relation > 0
         self.focus = None                                          # M1d: (shape, share): that share of kind requests are about that shape's variants
+        self.plural_open = True                                    # E10: training closes it while the adults speak (held_plural)
+        self.weights = torch.tensor(cfg.shape_weights, dtype=torch.float, device=device) if cfg.shape_weights else None
+        self.held_plural = torch.zeros(cfg.n_shapes, dtype=torch.bool, device=device)
+        if cfg.held_plural: self.held_plural[list(cfg.held_plural)] = True
         self.set_state()
 
     # ------------------------------------------------------------------ what may appear
@@ -236,6 +282,12 @@ class World:
         """Whether objects P [..., >=4] are kinds that may appear now."""
         return self.allowed[kind_id(P)]
 
+    def _shape(self, n):
+        """n random shapes that may appear (E10: by shape_weights)."""
+        if self.weights is None: return self._pick(self.shape_ok[None].expand(n, -1))[0]
+        w = self.weights * self.shape_ok.float()
+        return torch.multinomial(w[None].expand(n, -1), 1, replacement=True, generator=self.g).squeeze(1)
+
     def _typical(self, s, count=None):
         O = torch.cat((s[:, None], self.proto[s], torch.zeros(len(s), 1, dtype=torch.long, device=self.device)), 1)
         if count is not None: O[:, 4] = count
@@ -254,8 +306,13 @@ class World:
         n, d = len(dev), self.device
         r = torch.arange(n, device=d)
         def draw():
-            s = self._pick(self.shape_ok[None].expand(n, -1))[0] if shape is None else shape
+            s = self._shape(n) if shape is None else shape
             O = self._typical(s)
+            if self.cfg.free_parts and max_dep >= 2:                   # E9: every part departs on its own with probability dev
+                for q in range(NPART):
+                    vq = (self.proto[s, q] + 1 + self._randint(NV - 1, (n,))) % NV
+                    O[:, 1 + q] = torch.where(self._rand(n) < dev, vq, O[:, 1 + q])
+                return O
             go = self._rand(n) < dev
             q1 = self._randint(NPART, (n,)); q2 = (q1 + 1 + self._randint(NPART - 1, (n,))) % NPART
             v1 = (self.proto[s, q1] + 1 + self._randint(NV - 1, (n,))) % NV
@@ -275,11 +332,12 @@ class World:
             O = torch.where(bad[:, None], draw(), O)
         bad = ~good(O)
         if bad.any():
-            s = O[:, 0] if shape is not None else self._pick(self.shape_ok[None].expand(n, -1))[0]
+            s = O[:, 0] if shape is not None else self._shape(n)
             O = torch.where(bad[:, None], self._typical(s), O)
         if self.cfg.number > 0:
             many = self._rand(n) < self.cfg.number
             O[:, 4] = torch.where(many, 1 + self._randint(NCOUNT - 1, (n,)), O[:, 4])
+            if not self.plural_open: O[:, 4] = torch.where(self.held_plural[O[:, 0]], 0, O[:, 4])   # E10: not yet met as many
         return O
 
     # ------------------------------------------------------------------ features
@@ -321,6 +379,8 @@ class World:
         put(1, C, use(cfg.contrast) & ((nd > 0) | (isdep & (dev > 0))) & ~((nd == 0) & no_contrast), R_CONTRAST)      # no departures before the learner meets them
         # (no_contrast, E6C battery: a typical target gets no contrast; with typical_alone the noun alone is then enough)
         dep = nd > 0
+        if cfg.free_parts:
+            return self._free_foils(T, objs, roles, put, use, odd, dev, two, s, Tp, dq, nd, q1, cnt)
         # 2 shape foil: another shape departing the same way
         base = self.proto[None].expand(B, self.S, NPART).clone()
         base = torch.where(dq[:, None, :], Tp[:, None, :], base)
@@ -369,10 +429,20 @@ class World:
         # 6 count foil: the same object, another count
         if cfg.number > 0:
             Cf = T.clone(); Cf[:, 4] = (cnt + 1 + self._randint(NCOUNT - 1, (B,))) % NCOUNT
-            put(6, Cf, use(odd), R_COUNT)
+            on = use(odd)
+            if cfg.plural:                                             # E10: the other number (one <-> more than one)
+                Cf[:, 4] = torch.where(cnt > 0, 0, 1 + self._randint(NCOUNT - 1, (B,)))
+                if not self.plural_open: on = on & ~((cnt == 0) & self.held_plural[s])
+            put(6, Cf, on, R_COUNT)
+        return self._finish(T, objs, roles, dev, two, s, nd)
+
+    def _finish(self, T, objs, roles, dev, two, s, nd):
+        """The end of a kind map: no second copy of the target; typical_alone."""
+        cfg, B, n = self.cfg, len(T), self.cfg.n_obj
         objs = torch.stack(objs, 1); roles = torch.stack(roles, 1)
-        # never a second copy of the target
+        # never a second copy of the target (E10 plural: nor the target in another plural count)
         same = (objs[:, 1:] == T[:, None]).all(-1)
+        if cfg.plural: same = (objs[:, 1:, :4] == T[:, None, :4]).all(-1) & ((objs[:, 1:, 4] > 0) == (T[:, None, 4] > 0))
         if same.any():
             alt = self._typical(self._other_shape(s[:, None]))[:, None].expand(-1, n - 1, -1)
             objs[:, 1:] = torch.where(same[..., None], alt, objs[:, 1:])
@@ -387,6 +457,42 @@ class World:
                     objs[:, k] = torch.where(bad[:, None], R, objs[:, k]); bad = bad & (objs[:, k, 0] == s)
                 if bad.any(): objs[:, k] = torch.where(bad[:, None], self._typical(self._other_shape(s[:, None])), objs[:, k])
         return objs, roles
+
+    def _free_foils(self, T, objs, roles, put, use, odd, dev, two, s, Tp, dq, nd, q1, cnt):
+        """E9 (free_parts) maps after the contrast (slot 1): lookalikes in slots 2 (and 6 with shape_foils 2): other shapes
+        with every departure of the target; one-part target: the shape departing in another part (3) and the value foil
+        (4), as in the one-part world; multi-part target: for each departing part, in slots 3, 4, 5 in part order, the
+        target with that part changed: half the time to another unusual value (value foil), half back to the usual value
+        (part foil), so every departing value must be said."""
+        cfg, B, d, n = self.cfg, len(T), self.device, self.cfg.n_obj
+        r = torch.arange(B, device=d); dep = nd > 0
+        base = torch.where(dq[:, None, :], Tp[:, None, :], self.proto[None].expand(B, self.S, NPART))
+        differs = ((self.proto[None] != Tp[:, None, :]) | ~dq[:, None, :]).all(-1)
+        FS = torch.cat((torch.arange(self.S, device=d)[None, :, None].expand(B, -1, 1), base, cnt[:, None, None].expand(B, self.S, 1)), -1)
+        valid = differs & self._ok(FS) & (torch.arange(self.S, device=d)[None] != s[:, None])
+        for slot in (2, 6)[:cfg.shape_foils]:
+            i, has = self._pick(valid); put(slot, FS[r, i], dep & has & use(odd), R_SHAPE); valid = valid.clone(); valid[r, i] = False
+        one = nd == 1
+        cand = self._typical(s, cnt)[:, None, None].expand(B, NPART, NV, 5).clone()
+        qs = torch.arange(NPART, device=d)[None, :, None]; vs = torch.arange(NV, device=d)[None, None, :]
+        for q in range(NPART): cand[:, q, :, 1 + q] = torch.arange(NV, device=d)[None]
+        ok = (qs != q1[:, None, None]) & (vs != self.proto[s][:, :, None]) & self._ok(cand)
+        i, has_o = self._pick(ok.flatten(1))
+        put(3, cand.flatten(1, 2)[r, i], one & has_o & use(odd), R_PARTA)
+        vf, has_v = self._value_foil(T, q1)
+        put(4, vf, one & has_v & cfg.value_foil & use(odd), R_VALUE)
+        for q in range(NPART):                                         # multi-part targets: a foil per departing part
+            rank = dq[:, :q].sum(1); slot_on = (nd >= 2) & dq[:, q]
+            vfq, has_vq = self._value_foil(T, torch.full((B,), q, device=d))
+            back = T.clone(); back[:, 1 + q] = self.proto[s, q]; has_b = self._ok(back)
+            coin = self._rand(B) < 0.5
+            use_v = has_vq & cfg.value_foil & (coin | ~has_b)          # the value foil, or it when going back is not allowed
+            Fq = torch.where(use_v[:, None], vfq, back); ok_q = use_v | has_b
+            want_v = use_v
+            role = torch.where(want_v, torch.full((B,), R_VALUE, device=d), torch.full((B,), R_PARTA, device=d))
+            for k_, slot in enumerate((3, 4, 5)):
+                put(slot, Fq, slot_on & (rank == k_) & ok_q & use(odd), role)
+        return self._finish(T, objs, roles, dev, two, s, nd)
 
     def build_category(self, B, dev, two, odd, all_foils=False, carrier='allowed', qv=None):
         """Maps for category requests: exactly one object has value v in part q.  carrier: which kinds may carry the

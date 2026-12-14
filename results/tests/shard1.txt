@@ -1,0 +1,16 @@
+tests/test_pick.py::test_adults_are_right_with_lookalikes
+tests/test_pick.py::test_battery_sees_a_deaf_listener_and_a_lumping_speaker
+tests/test_pick.py::test_e6a_audience_emergence
+tests/test_pick.py::test_e6c_typical_alone
+tests/test_pick.py::test_find_words
+tests/test_pick.py::test_grid_world_and_forager
+tests/test_pick.py::test_m1c_runs_end_to_end
+tests/test_pick.py::test_m1g_config_and_a_speaker_that_always_thinks
+tests/test_pick.py::test_memory_store_arithmetic
+tests/test_pick.py::test_noun_stream_schedule
+tests/test_pick.py::test_phrase_memory_and_tree
+tests/test_pick.py::test_remember_update_keeps_a_sample
+tests/test_pick.py::test_slow_store_anchor
+tests/test_pick.py::test_thinking_runs_end_to_end
+tests/test_pick.py::test_what_may_appear
+tests/test_pick.py::test_e9_b_eight_values

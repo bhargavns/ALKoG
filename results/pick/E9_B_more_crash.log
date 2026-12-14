@@ -1,0 +1,39 @@
+E9 B_more start Sun Dec 13 23:17:58 MST 2026
+=== results\pick\E9\B_more_s0  (23:18:00)
+u  3600 | words: consistency 0.86 value-words 5.38/15 nouns 3.88 | own-word held1 0.10 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.57 stable   -   | train1 L/A/B 0.94/0.07/0.05 | held1 L/A/B 0.81/0.08/0.05 | heard value 0.41 part 0.36 noun 0.22 (held1, adults) | held2 L/A 0.79/0.08 | THINK train1 0.98 held1 0.98 (own 1.00) own-word 0.13 held2 0.98 train2 0.98 | LATE4 L/A 0.98/0.18; learned: own-noun 0.75 right 0.98 lookalike drop 0.00; thinking: own-noun 0.74 right 0.99 lookalike drop 0.00
+u  3700 | words: consistency 0.85 value-words 6.50/15 nouns 3.38 | own-word held1 0.07 | bare typical 0.00 (thought 0.00, noun alone enough 0.00) | agree 0.62 stable 0.75 | train1 L/A/B 0.94/0.05/0.06 | held1 L/A/B 0.81/0.07/0.07 | heard value 0.39 part 0.35 noun 0.18 (held1, adults) | held2 L/A 0.80/0.07 | THINK train1 0.98 held1 0.98 (own 1.00) own-word 0.10 held2 0.97 train2 0.97 | LATE5 L/A 0.68/0.09; learned: own-noun 0.15 right 0.68 lookalike drop 0.18; thinking: own-noun 0.64 right 0.94 lookalike drop 0.04
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\run.py", line 41, in <module>
+    run(out, cfg, a.device)
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\train.py", line 472, in run
+    tok[c] = think_fn(agents[spk], ep, tree_of(spk, u), cfg.think, cfg.think_beta, cfg.think_k, idx=c, top=cfg.think_top, anchor=anchor_of(spk), len_cost=cfg.think_cost, **audience_of(spk), **empathy_of(spk, j))[0]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\think.py", line 182, in think
+    spk_lp_s = sp(ctx[:, None].expand(-1, K1, -1).reshape(e * K1, -1), forced=S.view(e * K1, L))[1].view(e, K1)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG-fade\foraging\pick\agents.py", line 50, in forward
+    dist = Categorical(logits=self.out(h))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\distributions\categorical.py", line 85, in __init__
+    super().__init__(batch_shape, validate_args=validate_args)
+  File "C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Lib\site-packages\torch\distributions\distribution.py", line 76, in __init__
+    if not torch._is_all_true(valid):
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamSynchronize
+
+

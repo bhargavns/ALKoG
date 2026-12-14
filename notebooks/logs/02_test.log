@@ -1,0 +1,41 @@
+block  ['horn', 'green', 'plain']
+ball   ['spike', 'blue', 'striped']
+cone   ['bare', 'yellow', 'spotted']
+ring   ['leaf', 'red', 'dotted']
+cup    ['cap', 'white', 'checked']
+bowl   ['spike', 'white', 'dotted']
+star   ['horn', 'yellow', 'checked']
+drum   ['leaf', 'green', 'striped']
+target: bowl +red | scene: ['bowl +red', 'bowl', 'block +red', 'drum +red', 'shape13 +green', 'bowl +blue', 'bowl +spotted', 'cup +red']
+target: drum +horn | scene: ['drum', 'cone +horn', 'shape12 +horn', 'drum +horn', 'bowl +green', 'drum +dotted', 'drum +spike', 'coin +horn']
+target: drum +dotted | scene: ['coin +bare', 'block +dotted', 'drum', 'bell +dotted', 'drum +plain', 'drum +cap', 'cup +dotted', 'drum +dotted']
+u    5  right 0.07  chosen right 0.16  fetched 0.03  nothing picked 0.61  length 7.0  ages [5, 5, 5, 5]  5s
+u   10  right 0.04  chosen right 0.16  fetched 0.02  nothing picked 0.68  length 6.3  ages [10, 10, 10, 10]  9s
+u   15  right 0.03  chosen right 0.13  fetched 0.03  nothing picked 0.59  length 0.0  ages [1, 15, 15, 15]  16s
+u   20  right 0.06  chosen right 0.10  fetched 0.07  nothing picked 0.65  length 0.0  ages [6, 20, 20, 20]  23s
+u   25  right 0.05  chosen right 0.14  fetched 0.04  nothing picked 0.66  length 0.3  ages [11, 3, 25, 25]  30s
+u   100  fetched 0.948  chosen right 0.142  right 0.138  phrase length 6.83
+u   200  fetched 0.997  chosen right 0.151  right 0.151  phrase length 6.89
+u   500  fetched 0.989  chosen right 0.162  right 0.160  phrase length 7.27
+u  1000  fetched 1.000  chosen right 0.869  right 0.869  phrase length 2.47
+u  1500  fetched 0.960  chosen right 0.970  right 0.953  phrase length 2.26
+u  2000  fetched 0.996  chosen right 0.994  right 0.991  phrase length 2.41
+u  2500  fetched 0.922  chosen right 0.992  right 0.915  phrase length 2.35
+u  3000  fetched 0.972  chosen right 0.965  right 0.962  phrase length 2.57
+u  3500  fetched 0.997  chosen right 0.994  right 0.991  phrase length 2.54
+update: 3560
+ages: [4, 2072, 1884, 1696, 1508, 1320, 1132, 944, 756, 568, 380, 192]
+agreement_all: {'mean': 0.519, 'worst_pair': 0.0}
+agreement_elders: {'mean': 0.743, 'worst_pair': 0.708}
+match_modal: {'agent 0 (age 4)': 0.0, 'agent 1 (age 2072)': 0.865, 'agent 2 (age 1884)': 0.843, 'agent 3 (age 1696)': 0.831, 'agent 4 (age 1508)': 0.876, 'agent 5 (age 1320)': 0.809, 'agent 6 (age 1132)': 0.798, 'agent 7 (age 944)': 0.73, 'agent 8 (age 756)': 0.719, 'agent 9 (age 568)': 0.618, 'agent 10 (age 380)': 0.506, 'agent 11 (age 192)': 0.472}
+clashes: {'shared': 6, 'clash': 3, 'names_per_shape': 1.75}
+phrases_per_shape: {'block': {'phrase': '27-24', 'agents': '11/12', 'different': 2}, 'ball': {'phrase': '14-14', 'agents': '11/12', 'different': 2}, 'cone': {'phrase': '3-3-24', 'agents': '8/12', 'different': 3}, 'ring': {'phrase': '26-11', 'agents': '11/12', 'different': 2}, 'cup': {'phrase': '27-26', 'agents': '11/12', 'different': 2}, 'bowl': {'phrase': '26-26', 'agents': '11/12', 'different': 2}, 'star': {'phrase': '27-27', 'agents': '11/12', 'different': 2}, 'drum': {'phrase': '11-26', 'agents': '6/12', 'different': 4}}
+value_words_per_agent: 1.917
+nouns_per_agent: 6.75
+consistency: 0.761
+value_words_controlled: {'bare': (3, 0.89), 'leaf': (11, 0.9), 'blue': (14, 0.83), 'plain': (24, 0.84), 'spotted': (3, 0.9), 'dotted': (26, 0.81)}
+own_word_composition_never_met: 0.011
+topographic_similarity: 0.127
+structure_model_never_met: {'shape': 0.461, 'value': 0.25}
+class_overlap: 0.983
+persistence: {'shape_phrases_unchanged': '6/8', 'value_words_kept': {'leaf': 11, 'spotted': 3}, 'lexicon_retained': 0.326}

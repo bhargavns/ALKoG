@@ -40,10 +40,12 @@ from .adults import Adults
 
 
 LATE_POOLS = tuple(f'late{j}' for j in range(12))                  # M1d: the one-part variants of each late noun
-THINK_POOLS = ('typical', 'train1', 'held1', 'train2', 'held2', 'fresh2', 'newnoun1', 'newnoun_met', 'newnoun_held') + LATE_POOLS
+THINK_POOLS = ('typical', 'train1', 'held1', 'train2', 'held2', 'fresh2', 'newnoun1', 'newnoun_met', 'newnoun_held') + LATE_POOLS + ('train3', 'held3', 'typical_many')
 NOUN_POOLS = ('newnoun1', 'newnoun_met', 'newnoun_held') + LATE_POOLS
 # names added later get their own seeds, so the older pools keep their maps
-LATER_NAMES = ('newnoun_met', 'newnoun_held', 'lex_newnoun_met', 'lex_newnoun_held', 'noun_words') + LATE_POOLS + tuple('lex_' + k for k in LATE_POOLS)
+LATER_NAMES = ('newnoun_met', 'newnoun_held', 'lex_newnoun_met', 'lex_newnoun_held', 'noun_words') + LATE_POOLS + tuple('lex_' + k for k in LATE_POOLS) \
+    + ('train3', 'held3', 'lex_train3', 'lex_held3') \
+    + ('typical_many', 'lex_typical_many')      # E9 (free_parts), E10 (plural); appended so earlier maps keep their seeds
 
 
 def strip(tok, stop):
@@ -117,6 +119,9 @@ class Battery:
         if wcfg.two_part > 0:
             self.pool_ids.update(train2=ids((st == TRAIN) & (nd == 2) & main, 200), held2=ids((st == HELD) & (nd == 2) & main, 200),
                                  frequent=K.frequent.clone())
+        if getattr(wcfg, 'free_parts', False):                       # E9: two- and three-part kinds, trained and never met
+            self.pool_ids.update(train2=ids((st == TRAIN) & (nd == 2) & main, 64), held2=ids((st == HELD) & (nd == 2) & main, 64),
+                                 train3=ids((st == TRAIN) & (nd == 3) & main, 64), held3=ids((st == HELD) & (nd == 3) & main, 64))
         if wcfg.new_noun: self.pool_ids['newnoun1'] = ids((nd == 1) & ~main)
         if wcfg.new_noun and wcfg.noun_met:                               # M1c: the late noun's variants met in use, and never met
             self.pool_ids['newnoun_met'] = ids((nd == 1) & ~main & K.noun_met)
@@ -132,6 +137,8 @@ class Battery:
         """A late noun's pool is there once the noun has arrived (M1d)."""
         here = lambda k: k not in self.late_shape or isinstance(noun, str) or noun[LATE_POOLS.index(k)] != 'locked'
         P = {k: self.objs(v) for k, v in self.pool_ids.items() if here(k)}
+        if getattr(self.cfg, 'plural', False) and 'typical' in P:      # E10: every noun as more than one (two)
+            O = P['typical'].clone(); O[:, 4] = 1; P['typical_many'] = O
         if self.cfg.two_part > 0:
             K = self.w.K
             fresh = ((K.status == RELEASE) & (K.release_order >= released) & self.main).nonzero()[:, 0][:200]
@@ -290,7 +297,7 @@ class Battery:
                                    said=[strip(agents[i].speak(ep, greedy=True)[0], self.STOP) for i in range(N)])
         proto = self.w.K.proto.tolist()
         def departs(o): return [(q, o[1 + q]) for q in range(NPART) if o[1 + q] != proto[o[0]][q]]
-        base = [k for k in ('typical', 'train1', 'train2') if k in lex]            # where words are looked for
+        base = [k for k in ('typical', 'train1', 'train2', 'train3') if k in lex]  # where words are looked for
         base_objs = [o for k in base for o in lex[k]['objs']]
         vals = [(q, v) for q in range(NPART) for v in range(NV)]
         mem_v = np.array([[(q, v) in departs(o) for o in base_objs] for q, v in vals])
@@ -331,7 +338,7 @@ class Battery:
                 said = L['said'][i]
                 sp['exact'][k] = r3(np.mean([a == b for a, b in zip(said, L['ref'])]))
                 sp['length'][k] = r3(np.mean([len(m) for m in said]))
-                if k in ('held1', 'held2', 'fresh2', 'train1', 'train2') + NOUN_POOLS:
+                if k in ('held1', 'held2', 'fresh2', 'train1', 'train2', 'train3', 'held3') + NOUN_POOLS:
                     hit = []
                     for o, m in zip(L['objs'], said):
                         gm = grams(m)

@@ -1,0 +1,16 @@
+tests/test_pick.py::test_b1_audience_in_training
+tests/test_pick.py::test_clip_loss_survives_an_impossible_action
+tests/test_pick.py::test_e6b_runs
+tests/test_pick.py::test_e7_runs
+tests/test_pick.py::test_g1_config_and_a_grid_run
+tests/test_pick.py::test_kind_tables
+tests/test_pick.py::test_m1e_runs_end_to_end
+tests/test_pick.py::test_memory_reader_never_sees_which_symbol_or_shape
+tests/test_pick.py::test_minimal_descriptions_are_shorter_and_full_ones_exact
+tests/test_pick.py::test_open_memory
+tests/test_pick.py::test_readers_ignore_what_follows_stop_and_hear_silence
+tests/test_pick.py::test_runs_end_to_end
+tests/test_pick.py::test_think_audience
+tests/test_pick.py::test_training_step_teaches_the_adults_words
+tests/test_pick.py::test_e8_grid_intent
+tests/test_pick.py::test_e10_arapaho

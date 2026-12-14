@@ -1,0 +1,447 @@
+adults 13 objects 420
+
+### shape 0 block  usual: horn green plain
+  BARE RED STRIPED           6 16 16 29 16 30     2/13   | 6 16 16 29 30 2
+  BARE RED DOTTED            6 16 29 29 28        1/13   | 6 16 29 29 28 28 1
+  BARE BLUE DOTTED           6 16 29 30 28 0      2/13   | 6 29 30 28 1
+  BARE YELLOW CHECKED        6 23 29              3/13   | 23 29 23 6 16 2
+  BARE YELLOW DOTTED         29 6 28              2/13   | 28 6 29 23 6 2
+  BARE green plain           6 16 29 29           10/13   | 16 29 29 6 2
+  BARE green SPOTTED         29 29 6 6 13         4/13   | 29 29 6 13 3
+  BARE green DOTTED          6 29 29 28 13 29     2/13   | 29 29 28 6 2
+  BARE WHITE plain           6 29 29 13 28        8/13   | 6 16 29 29 13 28 3
+  BARE WHITE CHECKED         6 29 23 13 28        3/13   | 6 16 29 23 13 28 2
+  BARE WHITE DOTTED          29 29 28 13 28 6     3/13   | 6 16 29 13 28 28 3
+  CAP RED STRIPED            13 16 30 29          1/13   | 13 0 16 29 1
+  CAP BLUE plain             29 29 13 30          9/13   | 13 30 29 29 2
+  CAP BLUE STRIPED           0 13 29 29           2/13   | 13 0 29 29 2
+  CAP YELLOW DOTTED          28 13 29 23 6        3/13   | 29 23 28 13 23 1
+  CAP green plain            13 29 29             7/13   | 13 29 29 13 2
+  CAP green STRIPED          0 13 29 29           8/13   | 0 13 29 2
+  SPIKE RED CHECKED          29 23 16 28 0        1/13   | 16 29 23 13 28 1
+  SPIKE BLUE SPOTTED         29 29 30 6 28        2/13   | 29 29 30 28 0 6 2
+  SPIKE YELLOW plain         23 29 29 28 0        9/13   | 29 29 23 6 28 0 2
+  SPIKE YELLOW STRIPED       28 0 29 23 6         6/13   | 0 0 29 23 6 2
+  SPIKE YELLOW SPOTTED       29 29 23 6 13 28 0   3/13   | 29 29 6 6 28 0 2
+  SPIKE green plain          16 29 29 28 0        6/13   | 29 29 28 0 5
+  SPIKE green STRIPED        28 0 29 29           12/13   | 0 0 29 29 1
+  SPIKE green DOTTED         29 29 28 28 0        6/13   | 28 0 29 29 4
+  SPIKE WHITE plain          29 29 13 28 0        13/13
+  SPIKE WHITE CHECKED        29 29 23 13 28 0     5/13   | 29 29 23 13 28 28 0 3
+  LEAF BLUE plain            30 16 29 29          11/13   | 30 16 29 29 16 2
+  LEAF BLUE STRIPED          29 16 30             7/13   | 0 29 29 4
+  LEAF BLUE SPOTTED          30 16 29 29 6        3/13   | 29 29 30 6 2
+  LEAF BLUE DOTTED           30 16 29 16 28       4/13   | 30 28 16 29 2
+  LEAF YELLOW SPOTTED        23 29 16 6           4/13   | 23 29 29 16 6 1
+  LEAF YELLOW DOTTED         28 16 29 23 23       2/13   | 28 16 29 23 6 2
+  LEAF green plain           16 29 29 16          9/13   | 29 29 16 3
+  LEAF green STRIPED         0 29 29              9/13   | 29 29 16 30 2
+  LEAF green CHECKED         29 29 16 23          8/13   | 29 29 16 23 13 3
+  LEAF green DOTTED          29 29 16 28          10/13   | 28 16 29 29 2
+  horn RED plain             16 16 29 29 23       11/13   | 16 16 29 29 2
+  horn RED STRIPED           16 16 29 29 23 0     3/13   | 29 29 16 0 1
+  horn RED SPOTTED           6 16 29 29 23        6/13   | 16 16 29 29 23 6 2
+  horn BLUE plain            29 29 30             4/13   | 29 29 23 30 4
+  horn BLUE DOTTED           29 29 23 28 0        2/13   | 29 29 28 13 30 28 1
+  horn YELLOW plain          16 29 29 23 6        7/13   | 29 29 23 6 4
+  horn YELLOW DOTTED         28 29 29 23 6        3/13   | 29 29 23 6 28 13 2
+  horn green plain           16 29 29 23          9/13   | 29 29 23 2
+  horn green STRIPED         0 29 29 23           8/13   | 0 29 29 5
+  horn green SPOTTED         29 29 23 6 13        6/13   | 29 29 23 6 13 29 4
+  horn green CHECKED         29 29 23 13          9/13   | 29 29 23 13 29 4
+  horn green DOTTED          29 29 23 28 13 29    3/13   | 29 29 23 28 13 3
+  horn WHITE plain           16 29 29 23 13 28    5/13   | 29 29 13 28 4
+  horn WHITE STRIPED         29 29 23 13 28 0     4/13   | 0 29 29 13 28 29 1
+  horn WHITE SPOTTED         29 29 6 13 28        3/13   | 29 29 23 6 13 28 2
+
+### shape 1 ball  usual: spike blue striped
+  BARE RED CHECKED           6 16 16 23 0         3/13   | 6 16 16 23 0 0 2
+  BARE blue PLAIN            0 0 6 16 29          3/13   | 0 0 6 29 2
+  BARE blue striped          0 0 6 16             11/13   | 6 0 0 13 1
+  BARE YELLOW striped        0 0 6 6              6/13   | 0 0 23 6 16 2
+  BARE GREEN striped         0 0 29 6             11/13   | 6 0 0 29 1
+  BARE GREEN CHECKED         0 0 29 23 6          3/13   | 29 23 6 0 0 1
+  BARE WHITE PLAIN           6 16 29 13 28 0      2/13   | 0 6 29 1
+  BARE WHITE striped         6 13 28 0 0          4/13   | 0 0 13 28 6 3
+  BARE WHITE DOTTED          6 13 28 0 0          5/13   | 13 28 28 0 6 2
+  CAP RED DOTTED             16 16 28 13 0        2/13   | 0 16 28 13 1
+  CAP blue PLAIN             29 13 0 0            4/13   | 0 0 13 23 29 2
+  CAP blue striped           0 0 13 13            4/13   | 0 0 13 23 4
+  CAP YELLOW striped         0 0 13 23 6          11/13   | 0 0 13 23 2
+  CAP GREEN PLAIN            0 29 13              2/13   | 0 13 29 29 2
+  CAP GREEN SPOTTED          6 13 29 0 0          4/13   | 6 13 29 0 2
+  CAP WHITE PLAIN            29 13 0              4/13   | 29 13 0 0 3
+  CAP WHITE DOTTED           28 13 13 28 0        4/13   | 28 13 13 0 2
+  spike RED striped          16 16 28 0 0         3/13   | 16 28 0 0 3
+  spike blue PLAIN           29 0 0               6/13   | 0 0 16 29 3
+  spike blue striped         0 0                  6/13   | 28 0 0 13 5
+  spike blue SPOTTED         0 0 6 13             7/13   | 28 0 0 6 13 6
+  spike blue CHECKED         0 0 23 13            9/13   | 28 0 0 23 13 4
+  spike blue DOTTED          16 28 0 0            8/13   | 30 28 0 2
+  spike YELLOW PLAIN         23 29 28 0 0         6/13   | 23 29 0 0 3
+  spike YELLOW striped       0 0 23 6             7/13   | 28 0 0 23 6 4
+  spike GREEN PLAIN          0 0 29 29            5/13   | 0 0 29 13 2
+  spike GREEN striped        0 0 13 29            7/13   | 28 0 0 13 29 3
+  spike GREEN SPOTTED        0 0 6 13 29          4/13   | 0 0 29 6 13 3
+  spike GREEN DOTTED         28 28 0 0 29         10/13   | 28 0 0 29 3
+  spike WHITE striped        13 28 0 0            3/13   | 0 0 13 28 3
+  spike WHITE CHECKED        23 13 28 0 0         10/13   | 0 0 23 13 28 0 1
+  LEAF RED PLAIN             28 16 29             2/13   | 28 16 29 0 1
+  LEAF RED striped           16 0 0               6/13   | 16 16 30 30 4
+  LEAF RED SPOTTED           0 16 6               4/13   | 16 16 0 6 2
+  LEAF RED CHECKED           0 16 16 23           4/13   | 0 16 23 3
+  LEAF RED DOTTED            16 16 28 0           4/13   | 16 16 28 0 0 3
+  LEAF blue striped          0 0 16               6/13   | 16 0 0 4
+  LEAF WHITE PLAIN           0 29 13 28           2/13   | 0 16 29 13 28 2
+  HORN RED PLAIN             0 16 29 23           2/13   | 0 29 23 2
+  HORN RED DOTTED            16 16 29 28 0        1/13   | 29 16 28 0 23 1
+  HORN blue striped          0 0 29 23            13/13
+  HORN blue CHECKED          0 0 29 23 13         10/13   | 29 23 23 0 0 1
+  HORN YELLOW PLAIN          23 29 23 0 0         5/13   | 23 29 29 0 0 1
+  HORN GREEN CHECKED         0 29 23 13           3/13   | 0 29 23 23 2
+  HORN WHITE PLAIN           29 29 13 28 0        2/13   | 29 29 23 13 28 0 2
+  HORN WHITE striped         0 0 29 23 13 28      7/13   | 0 0 29 23 13 13 4
+
+### shape 2 cone  usual: bare yellow spotted
+  bare RED spotted           6 6 16 16            8/13   | 16 16 6 6 5
+  bare BLUE spotted          6 6 13 30            5/13   | 30 6 6 4
+  bare yellow PLAIN          23 6 6 16 29         7/13   | 6 6 16 29 6
+  bare yellow STRIPED        23 6 6 16 30         6/13   | 6 6 16 30 5
+  bare yellow spotted        23 6 6 13            8/13   | 6 6 13 2
+  bare yellow CHECKED        23 23 6 6            9/13   | 16 23 6 6 2
+  bare yellow DOTTED         23 6 6 16 28         6/13   | 28 6 6 5
+  bare GREEN PLAIN           6 6 16 29 29         8/13   | 6 6 29 29 3
+  bare GREEN spotted         6 6 13 29            9/13   | 6 6 29 29 1
+  bare GREEN DOTTED          6 6 16 28 13 29      7/13   | 6 6 28 13 29 2
+  bare WHITE STRIPED         6 6 13 28 0          7/13   | 6 6 13 28 0 0 4
+  bare WHITE spotted         6 6 13 28            12/13   | 6 6 13 13 1
+  bare WHITE CHECKED         6 6 23 13 28         7/13   | 6 6 23 13 13 4
+  CAP BLUE PLAIN             6 13 30 16 29        4/13   | 6 6 29 13 30 2
+  CAP BLUE STRIPED           0 6 13 30            2/13   | 6 30 13 2
+  CAP BLUE spotted           6 6 13 30            13/13
+  CAP BLUE CHECKED           6 23 13 30           2/13   | 6 13 23 13 30 2
+  CAP yellow spotted         6 6 13 23            7/13   | 13 23 6 6 13 2
+  CAP yellow DOTTED          28 13 23 6 6         4/13   | 23 6 6 28 13 2
+  CAP GREEN PLAIN            6 6 29 13 29         4/13   | 6 13 29 29 2
+  CAP GREEN spotted          6 6 13 29            10/13   | 6 13 29 2
+  CAP GREEN CHECKED          6 23 13 29           4/13   | 13 23 6 13 29 2
+  CAP WHITE spotted          6 6 13 13            12/13   | 6 6 13 13 28 1
+  SPIKE BLUE spotted         6 6 13 30 28 0       9/13   | 0 0 6 6 1
+  SPIKE yellow STRIPED       0 0 6 6              5/13   | 0 6 6 2
+  SPIKE yellow spotted       23 6 6 13 28 0       7/13   | 6 6 13 28 0 5
+  SPIKE yellow CHECKED       23 23 6 6 28 0       8/13   | 23 23 6 28 0 1
+  SPIKE yellow DOTTED        6 6 28 28 0          5/13   | 23 6 6 28 28 0 3
+  SPIKE GREEN STRIPED        6 0 29               4/13   | 6 6 0 29 28 0 2
+  SPIKE WHITE DOTTED         6 6 13 28 28 0       5/13   | 6 6 13 28 0 2
+  LEAF RED CHECKED           16 16 23 6 6         6/13   | 6 16 16 23 3
+  LEAF BLUE CHECKED          30 16 23 6 6         3/13   | 30 16 23 6 2
+  LEAF BLUE DOTTED           30 16 28 6           3/13   | 30 16 28 6 6 2
+  LEAF yellow PLAIN          30 16 29 6 6         3/13   | 6 6 16 23 29 2
+  LEAF yellow STRIPED        16 30 6 6            8/13   | 6 6 16 30 4
+  LEAF yellow spotted        16 23 6 6            5/13   | 16 23 6 6 13 2
+  LEAF GREEN PLAIN           6 29 16 29           4/13   | 6 16 29 16 2
+  HORN RED PLAIN             6 16 16 29 23        5/13   | 16 16 29 23 6 6 3
+  HORN RED STRIPED           23 6 16 16 30        2/13   | 29 23 6 16 30 2
+  HORN BLUE spotted          29 23 30 6 6         4/13   | 29 23 6 6 13 30 3
+  HORN BLUE DOTTED           29 23 6 6 28 0 0     1/13   | 29 23 6 30 28 1
+  HORN yellow STRIPED        0 29 23 6 6          5/13   | 29 23 6 6 0 0 2
+  HORN yellow spotted        29 23 6 6 13         12/13   | 29 23 6 6 1
+  HORN GREEN spotted         29 23 6 6 13 29      4/13   | 29 29 6 6 13 3
+
+### shape 3 ring  usual: leaf red dotted
+  BARE red CHECKED           6 16 16 23 13        5/13   | 6 16 16 23 3
+  BARE red dotted            6 16 16 28 16        6/13   | 6 16 16 28 5
+  BARE YELLOW PLAIN          23 6 16 16 29        10/13   | 6 16 16 23 29 2
+  BARE YELLOW STRIPED        23 6 16 28 0         5/13   | 23 6 16 16 30 3
+  BARE WHITE dotted          6 16 28 13 28        5/13   | 6 16 28 13 13 3
+  CAP red PLAIN              28 16 16 29 13 23    4/13   | 28 16 16 29 13 3
+  CAP red dotted             16 16 28 13 23       5/13   | 28 16 16 28 13 23 2
+  CAP YELLOW STRIPED         28 0 23              2/13   | 28 0 13 23 6 2
+  CAP YELLOW SPOTTED         6 13 23 16 28        2/13   | 23 6 13 28 16 1
+  CAP YELLOW dotted          16 28 13 23 6        4/13   | 6 16 28 13 23 1
+  CAP GREEN PLAIN            13 29 16 28          5/13   | 13 29 16 29 2
+  CAP WHITE SPOTTED          6 13 13 28 16        8/13   | 6 13 28 16 2
+  CAP WHITE dotted           13 28 16             4/13   | 28 13 28 16 4
+  SPIKE red PLAIN            28 16 16 29 28 0     4/13   | 16 16 29 16 28 0 2
+  SPIKE red SPOTTED          28 16 16 6 28 0      4/13   | 28 16 6 3
+  SPIKE red dotted           28 16 16 28 0        7/13   | 16 16 28 0 4
+  SPIKE BLUE PLAIN           30 16 29 28 0        4/13   | 30 16 28 0 2
+  SPIKE YELLOW STRIPED       28 0 23              2/13   | 23 6 16 28 0 0 2
+  SPIKE WHITE STRIPED        0 13 28 16           3/13   | 16 28 0 13 28 3
+  SPIKE WHITE dotted         28 28 16             5/13   | 13 28 16 3
+  leaf red PLAIN             28 16 16 29          11/13   | 28 16 29 2
+  leaf red STRIPED           28 16 16 30          9/13   | 28 16 30 4
+  leaf red SPOTTED           28 16 16 6           11/13   | 28 16 6 2
+  leaf red CHECKED           28 16 16 23          9/13   | 28 16 16 23 13 3
+  leaf red dotted            16 16 28 16          6/13   | 28 16 16 5
+  leaf BLUE SPOTTED          28 16 30 6           8/13   | 30 16 16 6 1
+  leaf BLUE dotted           30 16 28 16          7/13   | 30 28 16 4
+  leaf YELLOW CHECKED        28 16 23 6           12/13   | 28 16 23 23 1
+  leaf YELLOW dotted         28 16 23 6           7/13   | 28 16 28 23 6 4
+  leaf GREEN STRIPED         0 29 16 28           3/13   | 29 16 28 0 3
+  leaf GREEN CHECKED         28 16 23 29          5/13   | 29 16 16 23 13 2
+  leaf GREEN dotted          29 16 28 16          10/13   | 29 16 28 3
+  leaf WHITE STRIPED         16 16 30 13 28       5/13   | 16 30 13 28 16 3
+  leaf WHITE SPOTTED         28 16 6              3/13   | 28 16 6 13 2
+  leaf WHITE dotted          13 28 16             6/13   | 28 28 16 4
+  HORN red PLAIN             28 16 16 29 23       7/13   | 28 16 29 23 3
+  HORN red STRIPED           28 16 30 23          2/13   | 28 16 29 23 0 1
+  HORN red SPOTTED           6 16 16 23 23        2/13   | 6 16 16 23 28 16 2
+  HORN red dotted            28 16 16 29 23       5/13   | 28 16 29 23 2
+  HORN YELLOW PLAIN          16 16 29 23 6        3/13   | 23 29 23 6 16 28 2
+  HORN YELLOW SPOTTED        23 23 6 16 28        4/13   | 16 23 23 6 6 2
+  HORN GREEN STRIPED         29 16 30             3/13   | 0 29 16 23 2
+  HORN WHITE dotted          13 28 16 29 23       3/13   | 29 23 13 28 16 2
+
+### shape 4 cup  usual: cap white checked
+  BARE RED checked           6 16 16 23 13        6/13   | 6 16 23 13 13 3
+  BARE BLUE PLAIN            6 29 13 30           2/13   | 6 13 16 29 16 30 1
+  BARE YELLOW checked        23 13 23 6           2/13   | 6 23 13 23 6 2
+  BARE GREEN PLAIN           6 16 29 13 13        2/13   | 6 29 13 13 2
+  BARE GREEN STRIPED         0 13 29 6            2/13   | 0 29 13 1
+  BARE GREEN DOTTED          28 13 29 6           4/13   | 28 13 6 1
+  BARE white STRIPED         6 13 13 28 0         4/13   | 0 6 13 13 2
+  BARE white checked         23 13 28 6           4/13   | 6 23 13 13 3
+  cap RED STRIPED            0 13 13 16 16        5/13   | 0 13 13 16 3
+  cap RED SPOTTED            6 13 13 16 16        8/13   | 6 13 13 16 3
+  cap RED checked            23 13 13 16 16       10/13   | 23 13 13 16 1
+  cap BLUE SPOTTED           6 13 13 30           9/13   | 13 13 30 3
+  cap BLUE checked           23 13 13 30          7/13   | 23 13 30 6
+  cap YELLOW checked         23 13 23 6           8/13   | 23 13 13 23 6 3
+  cap GREEN checked          23 13 13 29          11/13   | 23 13 29 1
+  cap white PLAIN            29 13 13             13/13
+  cap white STRIPED          0 13 13              13/13
+  cap white SPOTTED          6 13 13              13/13
+  cap white checked          23 13 13             11/13   | 13 13 1
+  cap white DOTTED           28 13 13             13/13
+  SPIKE RED PLAIN            13 28 16 29 13 28 0  1/13   | 13 13 16 16 29 16 28 1
+  SPIKE RED checked          16 16 23 13 28 0     2/13   | 16 16 23 13 28 2
+  SPIKE BLUE SPOTTED         0 6 13               4/13   | 6 13 13 28 0 2
+  SPIKE BLUE DOTTED          28 13 30 28 0        2/13   | 13 28 0 2
+  SPIKE YELLOW checked       23 23 13 28 0        6/13   | 0 23 13 3
+  SPIKE GREEN STRIPED        0 13 29              4/13   | 0 13 13 29 2
+  SPIKE GREEN SPOTTED        6 13 29 28 0         3/13   | 6 13 29 13 28 0 2
+  SPIKE white STRIPED        0 13 13 28 0         6/13   | 28 0 13 13 3
+  SPIKE white SPOTTED        6 13 13 28 0         12/13   | 6 13 28 0 1
+  SPIKE white checked        23 13 28 0           7/13   | 23 13 13 28 0 3
+  LEAF RED STRIPED           16 16 30 13 13       6/13   | 13 16 30 2
+  LEAF RED checked           16 16 23 13          10/13   | 16 23 23 13 16 16 1
+  LEAF BLUE PLAIN            30 16 29 13 13       4/13   | 13 30 16 29 3
+  LEAF YELLOW STRIPED        23 13 16 30          2/13   | 23 30 13 2
+  LEAF GREEN STRIPED         13 29 16 30          3/13   | 0 13 29 16 3
+  LEAF GREEN SPOTTED         6 13 29 16           7/13   | 13 13 29 16 6 2
+  LEAF GREEN checked         23 13 29 16          8/13   | 13 29 16 23 13 1
+  LEAF white checked         23 13 28 16          8/13   | 23 13 13 28 16 4
+  HORN RED STRIPED           23 13 16 30          3/13   | 29 23 13 16 16 30 2
+  HORN YELLOW SPOTTED        29 23 6 13 13        4/13   | 29 23 13 6 6 2
+  HORN white PLAIN           29 29 13 13          7/13   | 29 29 23 13 13 2
+  HORN white SPOTTED         29 23 6 13 13        6/13   | 23 13 6 1
+  HORN white checked         29 23 13 13          13/13
+
+### shape 5 bowl  usual: spike white dotted
+  BARE RED SPOTTED           6 16 16 6 13 28      3/13   | 6 6 16 28 28 2
+  BARE BLUE PLAIN            6 16 29 30 28 0      7/13   | 30 16 29 6 28 1
+  BARE YELLOW SPOTTED        23 6 6 13 28         4/13   | 28 6 6 2
+  BARE GREEN STRIPED         6 28 0 29            2/13   | 28 0 29 6 2
+  BARE white PLAIN           6 16 29 13 28 28     8/13   | 6 29 13 28 28 3
+  BARE white CHECKED         23 13 28 28 6        4/13   | 6 23 13 28 28 1
+  BARE white dotted          13 28 28 6           11/13   | 28 28 6 2
+  CAP RED PLAIN              16 16 29 13 28       6/13   | 13 16 16 29 13 28 2
+  CAP RED dotted             13 28 28 16          5/13   | 13 28 16 16 2
+  CAP BLUE PLAIN             29 13 30 28          2/13   | 29 13 28 30 2
+  CAP YELLOW STRIPED         28 0 13 23 6         3/13   | 0 13 23 13 28 3
+  CAP GREEN dotted           28 13 29             3/13   | 13 28 13 29 3
+  CAP white dotted           13 13 28 28          11/13   | 28 13 13 28 1
+  spike RED dotted           16 16 28 28 0        12/13   | 28 28 16 1
+  spike BLUE dotted          30 28 28 0           9/13   | 28 28 0 0 3
+  spike YELLOW STRIPED       23 28 28 0 0         3/13   | 23 6 28 28 0 0 2
+  spike YELLOW SPOTTED       23 6 13 28 28 0      7/13   | 6 6 28 28 0 2
+  spike YELLOW dotted        23 6 28 28 0         11/13   | 28 28 0 23 6 1
+  spike GREEN dotted         28 28 0 29           12/13   | 16 28 28 0 29 1
+  spike white PLAIN          29 13 28 28 0        11/13   | 13 28 28 0 16 29 1
+  spike white STRIPED        0 13 28 28 0         7/13   | 28 28 0 13 28 2
+  spike white SPOTTED        6 13 28 28 0         13/13
+  spike white CHECKED        23 13 28 28 0        11/13   | 28 0 13 1
+  spike white dotted         13 28 28 0           10/13   | 28 28 0 3
+  LEAF BLUE SPOTTED          30 6 16 28 28        1/13   | 30 16 28 6 1
+  LEAF YELLOW PLAIN          23 29 16 28 0        3/13   | 28 16 23 29 2
+  LEAF YELLOW CHECKED        28 16 23 6           2/13   | 23 23 13 28 16 2
+  LEAF YELLOW dotted         28 28 16 23 6        7/13   | 23 6 16 28 28 13 1
+  LEAF white dotted          13 28 28 16          9/13   | 28 28 16 4
+  HORN RED PLAIN             16 16 29 23 28 28    5/13   | 16 16 29 23 28 2
+  HORN RED SPOTTED           16 16 23 6 13 28     1/13   | 23 29 16 6 13 28 1
+  HORN RED CHECKED           16 16 29 23 13 28 28 1/13   | 23 16 16 23 13 28 1
+  HORN RED dotted            16 16 29 23 28 28    5/13   | 16 16 28 28 29 23 4
+  HORN BLUE PLAIN            30 16 29 23 28 0     4/13   | 29 29 13 28 0 1
+  HORN BLUE STRIPED          23 30 28 0 0         3/13   | 28 0 23 2
+  HORN YELLOW SPOTTED        29 23 6 13 28 28     3/13   | 29 23 6 13 28 3
+  HORN GREEN PLAIN           16 29 29 23 28 28    3/13   | 29 29 13 28 2
+  HORN GREEN CHECKED         29 29 23 13 28       8/13   | 13 29 23 13 28 1
+  HORN GREEN dotted          29 23 28 28 13 29    3/13   | 29 29 28 28 13 2
+  HORN white SPOTTED         29 23 6 13 28 28     6/13   | 23 6 13 28 28 0 1
+  HORN white CHECKED         29 23 13 28 28       13/13
+  HORN white dotted          13 28 28 29 23       9/13   | 29 23 13 28 28 3
+
+### shape 6 star  usual: horn yellow checked
+  BARE RED PLAIN             6 16 16 23 23 29     3/13   | 6 16 16 29 23 2
+  BARE RED DOTTED            6 16 16 23 23 28     4/13   | 23 23 6 16 16 28 1
+  BARE BLUE DOTTED           23 6 16 28 0 0       2/13   | 23 23 16 28 0 6 2
+  BARE yellow STRIPED        23 23 6 16 30        12/13   | 23 23 6 16 0 0 1
+  BARE yellow checked        23 23 6 16           10/13   | 23 23 6 6 3
+  BARE yellow DOTTED         23 23 6 16 28        12/13   | 23 23 6 16 28 13 1
+  BARE WHITE PLAIN           6 16 29 23 13 28     1/13   | 23 6 16 29 23 13 1
+  CAP RED PLAIN              13 23 16 16 29       7/13   | 13 23 23 16 16 29 3
+  CAP BLUE DOTTED            28 13 23 30          5/13   | 28 13 23 23 30 2
+  CAP yellow checked         13 23 23 6           7/13   | 13 23 23 6
+  CAP yellow DOTTED          23 23 28 13          3/13   | 28 13 23 23 6 3
+  SPIKE RED PLAIN            23 23 16 16 29 28 0  2/13   | 23 23 29 16 28 0 2
+  SPIKE BLUE STRIPED         23 0 0               4/13   | 23 23 0 0 3
+  SPIKE BLUE checked         23 23 30 28 0        8/13   | 23 23 0 0 4
+  SPIKE yellow STRIPED       23 23 28 0 0         6/13   | 23 23 0 0 2
+  SPIKE yellow SPOTTED       23 23 6 13 28 0      9/13   | 23 23 6 6 13 28 0 3
+  SPIKE yellow checked       23 23 6 28 0         8/13   | 23 23 28 0 3
+  SPIKE GREEN STRIPED        23 0 29              5/13   | 0 29 23 3
+  SPIKE GREEN SPOTTED        29 23 6 13 28 0      2/13   | 23 6 13 29 28 0 2
+  SPIKE WHITE PLAIN          23 29 23 13 28 0     4/13   | 29 23 13 28 0 3
+  SPIKE WHITE SPOTTED        23 23 6 13 28 0      11/13   | 6 13 23 23 13 28 1
+  LEAF BLUE checked          23 23 30 16          5/13   | 16 23 23 30 2
+  LEAF BLUE DOTTED           30 16 28 23 23       4/13   | 16 16 23 30 28 1
+  LEAF yellow checked        16 23 23 6           4/13   | 29 16 23 23 6 4
+  LEAF WHITE checked         23 23 13 28 16       8/13   | 16 23 23 13 28 4
+  horn RED PLAIN             16 16 29 23 23       10/13   | 29 23 23 16 16 29 1
+  horn RED checked           29 23 23 16 16       9/13   | 16 16 23 23 3
+  horn BLUE SPOTTED          29 23 23 6 13 30     6/13   | 23 23 6 13 30 2
+  horn BLUE checked          29 23 23 30          6/13   | 29 23 23 13 30 4
+  horn BLUE DOTTED           23 23 28 0           2/13   | 29 23 23 28 0 2
+  horn yellow PLAIN          23 23 29             4/13   | 23 29 23 23 6 3
+  horn yellow STRIPED        0 29 23 23 6         9/13   | 29 23 23 6 0 0 1
+  horn yellow SPOTTED        29 23 23 6 13        12/13   | 29 23 23 6 6 1
+  horn yellow checked        29 23 23 6           10/13   | 23 23 2
+  horn yellow DOTTED         29 23 23 6 28 13     3/13   | 29 23 23 28 13 3
+  horn GREEN STRIPED         0 29 23 23           13/13
+  horn GREEN checked         29 29 23 23          9/13   | 13 29 23 23 2
+  horn WHITE PLAIN           29 23 23 29 13 28    6/13   | 29 29 23 23 13 28 4
+  horn WHITE checked         29 23 23 13 28       11/13   | 29 23 23 13 13 2
+
+### shape 7 drum  usual: leaf green striped
+  BARE RED striped           6 16 16 30           10/13   | 6 16 30 3
+  BARE RED CHECKED           6 16 23 16 30        1/13   | 29 16 23 6 16 1
+  BARE RED DOTTED            29 16 28             3/13   | 6 16 28 0 29 2
+  BARE BLUE PLAIN            6 16 30              5/13   | 30 16 29 16 6 2
+  BARE BLUE striped          6 16 30 30           9/13   | 6 16 30 3
+  BARE YELLOW PLAIN          6 29 16              3/13   | 23 29 16 6 2
+  BARE green PLAIN           6 29 16 29           3/13   | 29 16 29 2
+  BARE green striped         0 29 6               9/13   | 6 0 29 2
+  BARE green SPOTTED         0 29 6               4/13   | 29 16 6 3
+  BARE green CHECKED         29 16 23             4/13   | 0 29 23 6 4
+  BARE WHITE striped         6 16 30 13 28 0      2/13   | 0 0 6 13 28 1
+  CAP RED PLAIN              13 16 16 29 16       4/13   | 13 16 29 16 3
+  CAP RED striped            13 16 16 30          4/13   | 13 16 30 4
+  CAP RED SPOTTED            6 13 16 30           2/13   | 6 13 29 16 16 2
+  CAP RED CHECKED            13 23 16 16 30       2/13   | 23 13 16 16 30 2
+  CAP BLUE PLAIN             0 29 13              5/13   | 13 30 16 29 2
+  CAP BLUE SPOTTED           13 30 30             4/13   | 30 13 30 2
+  CAP YELLOW DOTTED          0 13 23              2/13   | 28 13 23 28 0 1
+  CAP green PLAIN            13 29 16 29          9/13   | 13 29 16 2
+  CAP green striped          13 0 29              7/13   | 30 13 29 3
+  CAP WHITE SPOTTED          13 13 30             3/13   | 6 13 13 30 2
+  SPIKE RED CHECKED          16 16 30 23 28 0     2/13   | 0 29 16 23 13 1
+  SPIKE BLUE SPOTTED         6 0 29               2/13   | 28 0 29 6 2
+  SPIKE YELLOW PLAIN         23 0 29              5/13   | 0 29 23 6 3
+  SPIKE YELLOW striped       0 0 29 23 6          2/13   | 0 0 29 23 2
+  SPIKE YELLOW CHECKED       23 0 29              5/13   | 23 23 28 0 29 2
+  SPIKE green striped        28 0 29              11/13   | 0 29 1
+  SPIKE green SPOTTED        6 0 29               5/13   | 0 29 6 3
+  SPIKE green CHECKED        28 0 29 23 13        5/13   | 0 0 29 23 13 3
+  leaf RED striped           16 16 30             11/13   | 29 16 16 30 2
+  leaf RED SPOTTED           16 16 30 6           7/13   | 6 16 30 2
+  leaf RED CHECKED           29 16 16 23          10/13   | 29 16 23 2
+  leaf RED DOTTED            28 16 30             4/13   | 28 16 16 30 3
+  leaf BLUE PLAIN            30 16 29 16          10/13   | 30 30 16 1
+  leaf BLUE striped          16 30 30             12/13   | 16 30 1
+  leaf YELLOW PLAIN          23 29 16             11/13   | 23 29 16 30 2
+  leaf YELLOW striped        16 30 23             9/13   | 16 30 23 6 2
+  leaf YELLOW SPOTTED        16 30 6 6            4/13   | 16 30 23 6 3
+  leaf YELLOW DOTTED         28 16 30 23          3/13   | 29 16 28 23 2
+  leaf green PLAIN           29 16 29             9/13   | 0 29 16 29 2
+  leaf green striped         0 29 16              8/13   | 29 16 30 5
+  leaf green SPOTTED         29 16 6              5/13   | 6 29 16 2
+  leaf green CHECKED         29 16 23 13          5/13   | 0 29 16 23 4
+  leaf green DOTTED          29 16 28             13/13
+  leaf WHITE striped         16 30 13 28          7/13   | 16 30 13 2
+  leaf WHITE CHECKED         29 16 23 13 28       11/13   | 16 30 23 13 13 1
+  HORN YELLOW striped        0 29 23 6            6/13   | 0 29 23 23 4
+  HORN green striped         0 29 23              12/13   | 0 29 29 1
+  HORN green SPOTTED         0 29 23 6            4/13   | 0 29 6 1
+  HORN green DOTTED          0 29 23 28           3/13   | 0 29 23 28 13 2
+  HORN WHITE DOTTED          0 29 23 29 28 13 28 13 1/13   | 29 16 28 23 13 29 1
+
+### shape 8 bell  usual: bare red plain
+  bare red STRIPED           6 16 16 30           13/13
+  bare red SPOTTED           6 16 16 6            10/13   | 16 16 6 16 2
+  bare red CHECKED           6 16 16 23 13        7/13   | 6 16 16 23 6
+  bare red DOTTED            6 16 16 28           13/13
+  bare BLUE plain            30 6 16 29           7/13   | 6 16 29 30 6
+  bare YELLOW plain          23 6 16 29           12/13   | 6 6 16 29 1
+  bare GREEN plain           6 16 29 29           8/13   | 6 16 29 16 5
+  bare WHITE plain           6 16 29 13 28        10/13   | 6 16 29 13 13 3
+  CAP red plain              6 16 16 29 13 23     9/13   | 6 16 16 29 13 13 2
+  SPIKE red plain            6 16 16 29 28 0      13/13
+  LEAF red plain             6 16 16 29 16        12/13   | 6 16 29 16 1
+  HORN red plain             6 16 16 29 23        13/13
+
+### shape 9 box  usual: cap blue spotted
+  BARE blue spotted          6 6 13 30            8/13   | 30 6 16 4
+  cap RED spotted            6 13 30 16 16        13/13
+  cap blue PLAIN             29 13 30             9/13   | 13 30 16 29 3
+  cap blue STRIPED           0 13 30              13/13
+  cap blue CHECKED           23 13 30             13/13
+  cap blue DOTTED            28 13 30             13/13
+  cap YELLOW spotted         23 6 13 30           12/13   | 6 13 30 23 6 1
+  cap GREEN spotted          6 13 29 13 30        7/13   | 6 13 29 2
+  cap WHITE spotted          6 13 13 30           12/13   | 6 13 28 1
+  SPIKE blue spotted         6 13 30 28 0         13/13
+  LEAF blue spotted          16 30 6              7/13   | 6 13 30 16 4
+  HORN blue spotted          29 23 6 13 30        8/13   | 29 23 30 6 3
+
+### shape 10 vase  usual: cap yellow plain
+  BARE yellow plain          23 29 6              8/13   | 6 23 29 2
+  cap RED plain              13 23 29 16 16       12/13   | 13 23 16 16 29 1
+  cap BLUE plain             13 23 29 30          7/13   | 13 30 23 29 3
+  cap yellow STRIPED         0 13 23 6            6/13   | 0 13 23 29 6
+  cap yellow SPOTTED         6 13 23 29           6/13   | 13 23 6 13 3
+  cap yellow CHECKED         23 13 23 29          7/13   | 23 13 23 6 5
+  cap yellow DOTTED          28 13 23 29          8/13   | 28 13 23 6 5
+  cap GREEN plain            13 23 29 29          7/13   | 23 29 29 2
+  cap WHITE plain            13 13 23 29          13/13
+  SPIKE yellow plain         23 29 28 0           11/13   | 0 23 29 2
+  LEAF yellow plain          23 29 16             13/13
+  HORN yellow plain          23 29 23 6           10/13   | 23 29 23 2
+
+### shape 11 coin  usual: leaf blue plain
+  BARE blue plain            30 16 29 6           9/13   | 6 30 16 29 3
+  CAP blue plain             13 30 16 29          12/13   | 13 30 16 1
+  SPIKE blue plain           30 16 29 28 0        11/13   | 30 30 16 29 28 0 1
+  leaf RED plain             30 16 16 29          9/13   | 30 16 29 16 16 2
+  leaf blue STRIPED          30 16 30             10/13   | 16 30 16 3
+  leaf blue SPOTTED          30 16 6              12/13   | 30 30 16 6 1
+  leaf blue CHECKED          30 16 23 13          7/13   | 30 16 23 5
+  leaf blue DOTTED           30 16 28             7/13   | 30 16 28 16 5
+  leaf YELLOW plain          30 16 29 23 6        12/13   | 30 16 23 29 1
+  leaf GREEN plain           30 16 29 29          6/13   | 30 16 29 16 5
+  leaf WHITE plain           30 16 29 13 28       6/13   | 30 16 29 16 13 28 3
+  HORN blue plain            30 16 29 23          12/13   | 29 29 30 1
+
+### shape 12 shape12  usual: cap green dotted
+  BARE green dotted          28 13 29 6           8/13   | 6 16 28 13 29 4
+  cap RED dotted             16 16 28 13 23       5/13   | 28 13 23 16 16 4
+  cap BLUE dotted            28 13 30             13/13
+  cap YELLOW dotted          28 13 23 6           12/13   | 28 13 23 1
+  cap green PLAIN            13 29 13             5/13   | 13 29 13 23 4
+  cap green STRIPED          0 13 29              9/13   | 0 13 13 29 3
+  cap green SPOTTED          6 13 29              10/13   | 6 13 13 29 3
+  cap green CHECKED          13 23 13 29          11/13   | 23 13 29 2
+  cap WHITE dotted           28 13 13             12/13   | 28 13 28 1
+  SPIKE green dotted         28 13 29 28 0        13/13
+  LEAF green dotted          28 13 29 16          9/13   | 29 16 28 13 29 2
+  HORN green dotted          28 13 29 23          8/13   | 29 23 28 13 29 3

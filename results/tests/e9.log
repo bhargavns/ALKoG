@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Bhargav\Desktop\Projects\ALKoG\.venv-event\Scripts\python.exe
+rootdir: C:\Users\Bhargav\Desktop\Projects\ALKoG-fade
+configfile: pytest.ini
+collecting ... collected 75 items / 73 deselected / 2 selected
+
+tests/test_pick.py::test_e9_free_parts PASSED                            [ 50%]
+tests/test_pick.py::test_e9_b_eight_values PASSED                        [100%]
+
+================ 2 passed, 73 deselected in 679.64s (0:11:19) =================

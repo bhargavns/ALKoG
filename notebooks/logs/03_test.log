@@ -1,0 +1,254 @@
+block    ['horn', 'green', 'plain'] 
+ball     ['spike', 'blue', 'striped'] 
+cone     ['bare', 'yellow', 'spotted'] 
+ring     ['leaf', 'red', 'dotted'] 
+cup      ['cap', 'white', 'checked'] 
+bowl     ['spike', 'white', 'dotted'] 
+star     ['horn', 'yellow', 'checked'] 
+drum     ['leaf', 'green', 'striped'] 
+bell     ['bare', 'red', 'plain'] (late)
+box      ['cap', 'blue', 'spotted'] (late)
+vase     ['cap', 'yellow', 'plain'] (late)
+coin     ['leaf', 'blue', 'plain'] (late)
+shape12  ['cap', 'green', 'dotted'] (late)
+shape13  ['horn', 'blue', 'dotted'] (late)
+0 unusual parts:    14 objects, never met in training    0
+1 unusual parts:   168 objects, never met in training   15
+2 unusual parts:   672 objects, never met in training  196
+3 unusual parts:   896 objects, never met in training  321
+target: block
+   scene: ['block (target)', 'drum +checked (other)', 'star +spotted (other)', 'coin (other)', 'shape12 (other)', 'block +spotted (contrast)', 'shape12 (other)', 'shape12 +bare +white +plain (other)']
+target: ring +blue
+   scene: ['ball (other)', 'cone +blue (other)', 'ring +cap (part_foil)', 'star +blue (lookalike)', 'ring +yellow (value_foil)', 'ring +blue (target)', 'ring (contrast)', 'vase +blue (lookalike)']
+target: ball +horn +spotted
+   scene: ['ball +spotted (part_foil)', 'shape12 +horn +spotted (lookalike)', 'ball (contrast)', 'ball +horn +spotted (target)', 'ball +horn (part_foil)', 'ball +cap +white +spotted (other)', 'cup +horn +spotted (lookalike)', 'bowl (other)']
+u    5  right 0.11  length 7.2  thought 0%  ages [5, 5, 5, 5, 5]  2s
+u   10  right 0.12  length 6.9  thought 0%  ages [10, 10, 10, 10, 10]  4s
+u   15  right 0.11  length 0.6  thought 100%  ages [1, 15, 15, 15, 15]  16s
+u   20  right 0.07  length 2.0  thought 100%  ages [6, 20, 20, 20, 20]  22s
+u   25  right 0.14  length 0.3  thought 100%  ages [11, 5, 25, 25, 25]  29s
+update: 25
+ages: [11, 5, 25, 25, 25]
+understanding: {'typical': {'understood': 0.1, 'blocked': 0.1}, 'train1': {'understood': 0.089, 'blocked': 0.094}, 'held1': {'understood': 0.097, 'blocked': 0.093}, 'train2': {'understood': 0.087, 'blocked': 0.091}, 'held2': {'understood': 0.087, 'blocked': 0.091}, 'train3': {'understood': 0.064, 'blocked': 0.059}, 'held3': {'understood': 0.1, 'blocked': 0.097}, 'late': {'understood': 0.074, 'blocked': 0.067}}
+wrong_picks: {'picks': {'target': 0.085, 'contrast': 0.099, 'lookalike': 0.263, 'part_foil': 0.099, 'value_foil': 0.114, 'other': 0.339}, 'heard': {'shape': 0.244, 'part': 0.46, 'value': 0.426}}
+agreement_all: {'mean': 0.432, 'worst_pair': 0.155}
+agreement_elders: {'mean': 0.432, 'worst_pair': 0.155}
+match_modal: {'agent 0 (age 11)': 0.895, 'agent 1 (age 5)': 0.995, 'agent 2 (age 25)': 0.435, 'agent 3 (age 25)': 0.72, 'agent 4 (age 25)': 0.29}
+clashes: {'shared': 12, 'clash': 12, 'names_per_shape': 4.62}
+phrases_per_shape: {'block': {'phrase': '', 'agents': '2/5', 'different': 4}, 'ball': {'phrase': '', 'agents': '2/5', 'different': 4}, 'cone': {'phrase': '', 'agents': '4/5', 'different': 2}, 'ring': {'phrase': '', 'agents': '3/5', 'different': 2}, 'cup': {'phrase': '', 'agents': '4/5', 'different': 2}, 'bowl': {'phrase': '', 'agents': '3/5', 'different': 3}, 'star': {'phrase': '', 'agents': '3/5', 'different': 3}, 'drum': {'phrase': '', 'agents': '4/5', 'different': 2}}
+value_words_per_agent: 0.2
+nouns_per_agent: 0.2
+consistency: 0.168
+value_words_controlled: {}
+own_word_composition_never_met: {'held1': 0.0, 'held2': 0.0, 'held3': 0.0}
+topographic_similarity: 0.011
+structure_model_never_met: {'shape': 0.107, 'value': 0.027}
+class_overlap: 0.362
+persistence: {'shape_phrases_unchanged': '3/8', 'value_words_kept': {}, 'lexicon_retained': 0.305}
+run      update  never met 1/2/3 (thinking)  (learned)          typical  agreement (worst pair)
+A          3560  0.94 / 0.95 / 0.88          0.56 / 0.75 / 0.56 0.99     0.60 (0.48)
+A_more     5560  0.96 / 0.97 / 0.91          0.60 / 0.74 / 0.66 0.99     0.74 (0.58)
+B          3560  0.98 / 0.98 / 0.92          0.79 / 0.79 / 0.58 0.99     0.53 (0.44)
+B_more     5560  0.99 / 0.99 / 0.96          0.83 / 0.90 / 0.78 1.00     0.69 (0.60)
+
+A, then A_more: agreement and never-met three-part objects (thinking), every 400 updates
+    400  agreement 0.00  never met, 3 parts nan
+    800  agreement 0.00  never met, 3 parts nan
+   1200  agreement 0.04  never met, 3 parts 0.07
+   1600  agreement 0.19  never met, 3 parts 0.53
+   2000  agreement 0.13  never met, 3 parts 0.67
+   2400  agreement 0.15  never met, 3 parts 0.66
+   2800  agreement 0.20  never met, 3 parts 0.79
+   3200  agreement 0.34  never met, 3 parts 0.84
+   3560  agreement 0.60  never met, 3 parts 0.88
+   3600  agreement 0.62  never met, 3 parts 0.89
+   4000  agreement 0.57  never met, 3 parts 0.88
+   4400  agreement 0.65  never met, 3 parts 0.89
+   4800  agreement 0.68  never met, 3 parts 0.91
+   5200  agreement 0.76  never met, 3 parts 0.94
+   5560  agreement 0.74  never met, 3 parts 0.91
+
+block (usual: horn green plain)
+   horn green plain             13 29 29           6/12
+   BARE green plain             13 29 29 6         11/12
+   CAP green plain              13 29 29 13        4/12
+   SPIKE green plain            13 29 29 28 0      5/12
+   LEAF green plain             13 29 29 16        7/12
+   horn RED plain               16 16 29 29 23     10/12
+   horn BLUE plain              29 29 23 30        5/12
+   horn YELLOW plain            16 29 29 23 6      6/12
+   horn green STRIPED           0 29 29            6/12
+   horn green SPOTTED           29 29 23 6 13 29   10/12
+   horn green CHECKED           29 29 23 13 29     10/12
+   horn green DOTTED            28 13 29 29 23     9/12
+
+ball (usual: spike blue striped)
+   spike blue striped           30 0 0             10/12
+   BARE blue striped            30 0 0 29 6        11/12
+   CAP blue striped             0 0 13 13          9/12
+   spike RED striped            0 0 16 28 0        3/12
+   spike blue PLAIN             29 0 0             2/12
+   spike blue SPOTTED           30 28 0 0 6 13     4/12
+   spike blue CHECKED           0 0 23 13          5/12
+   spike blue DOTTED            30 28 0 0          12/12
+   spike YELLOW striped         0 0 23 6           10/12
+   spike GREEN striped          28 0 0 13 29       8/12
+   spike WHITE striped          0 0 13 28 0        7/12
+   LEAF blue striped            0 0 29             10/12
+
+star (usual: horn yellow checked)
+   horn yellow checked          29 23 23 6         10/12
+   BARE yellow checked          23 23 6 6          9/12
+   CAP yellow checked           13 23 23 6         11/12
+   SPIKE yellow checked         0 23 23 6          11/12
+   LEAF yellow checked          29 16 23 23 6      12/12
+   horn RED checked             23 23 16           12/12
+   horn BLUE checked            23 23 30           11/12
+   horn yellow PLAIN            16 29 23 23 6      12/12
+   horn yellow STRIPED          0 29 23 23 6       11/12
+   horn yellow SPOTTED          29 23 23 6 13      11/12
+   horn yellow DOTTED           28 23 23 6         10/12
+   horn GREEN checked           13 29 23 23        12/12
+   0 (in 44% of messages): striped 0.64, spike 0.59   <- usual parts of: ball
+   6 (in 50% of messages): spotted 0.60, bare 0.60, yellow 0.46   <- usual parts of: cone
+  13 (in 56% of messages): cap 0.54, white 0.48, green 0.34   <- usual parts of: cup, shape12
+  16 (in 43% of messages): red 0.70, leaf 0.66   <- usual parts of: ring
+  23 (in 52% of messages): checked 0.57, horn 0.50, yellow 0.41   <- usual parts of: star
+  28 (in 53% of messages): dotted 0.59, white 0.54   <- usual parts of: bowl
+  29 (in 59% of messages): plain 0.52, green 0.50   <- usual parts of: block
+  30 (in 23% of messages): blue 0.88
+nouns (in the shape's messages vs in others'):
+   block    [29 29]  0.83 vs 0.02
+   ball     [0 0]  0.71 vs 0.02
+   cone     [6 6]  0.84 vs 0.03
+   ring     [16 28]  0.64 vs 0.06
+   cup      [23 13]  0.75 vs 0.07
+   bowl     [28 28]  0.71 vs 0.01
+   star     [23 23]  0.87 vs 0.02
+   drum     [0 29]  0.93 vs 0.06
+   bell     [6 16]  1.00 vs 0.01
+   box      [13 30]  1.00 vs 0.04
+   vase     [23 29]  1.00 vs 0.02
+   coin     [30 16]  0.99 vs 0.01
+   shape12  [28 13]  0.68 vs 0.06
+   shape13  [23 30]  0.60 vs 0.04
+part values (lift):
+   top      bare     [6]  0.60
+   top      cap      [13]  0.54
+   top      spike    [0]  0.59
+   top      leaf     [16]  0.66
+   top      horn     [23]  0.50
+   colour   red      [16]  0.70
+   colour   blue     [30]  0.88
+   colour   yellow   [23 6]  0.62
+   colour   green    [13 29]  0.76
+   colour   white    [13 28]  0.90
+   pattern  plain    [29]  0.52
+   pattern  striped  [0]  0.64
+   pattern  spotted  [6 13]  0.70
+   pattern  checked  [23]  0.57
+   pattern  dotted   [28]  0.59
+28 13 29 29 6        (12/12)   block [29 29]  BARE [6]  DOTTED [28]
+29 29 13 28 0        (12/12)   block [29 29]  SPIKE [0]  WHITE [13 28]
+29 29 16 28 23 6     (12/12)   block [29 29]  LEAF [16]  YELLOW [23 6]  DOTTED [28]
+28 13 29 29 16       (12/12)   block [29 29]  LEAF [16]  DOTTED [28]
+0 0 13 29 6          (12/12)   ball [0 0]  BARE [6]  GREEN [13 29]
+0 0 13 28 6          (12/12)   ball [0 0]  BARE [6]  WHITE [13 28]
+0 0 13 23 6          (12/12)   ball [0 0]  CAP [13]  YELLOW [23 6]
+0 13 23 13 16        (12/12)   cup [23 13]  RED [16]  STRIPED [0]
+23 13 29 16          (12/12)   cup [23 13]  LEAF [16]  GREEN [13 29]
+29 13 28 28 6        (12/12)   bowl [28 28]  BARE [6]  PLAIN [29]
+0 29 16 16 23        (12/12)   drum [0 29]  RED [16]  CHECKED [23]
+0 29 16 16 28        (12/12)   drum [0 29]  RED [16]  DOTTED [28]
+
+over every object with 2+ unusual parts: 830/896 meanings found in the commonest message
+  top      shape 0.32  symbols 0.57  bigrams 0.81
+  colour   shape 0.32  symbols 0.73  bigrams 0.88
+  pattern  shape 0.32  symbols 0.56  bigrams 0.79
+  (109s)
+   0   3,560: spike, striped               5,560: striped, spike
+   6   3,560: bare, spotted, yellow        5,560: spotted, bare, yellow
+  13   3,560: cap, white                   5,560: cap, white, green
+  16   3,560: red, leaf                    5,560: red, leaf
+  23   3,560: checked, yellow, horn        5,560: checked, horn, yellow
+  28   3,560: dotted, spike, white         5,560: dotted, white
+  29   3,560: plain, green, horn           5,560: plain, green
+  30   3,560: blue                         5,560: blue
+   0 (in 25% of messages): bare 0.86, white 0.39   <- usual parts of: star
+   3 (in 26% of messages): knob 0.84, red 0.66   <- usual parts of: block
+   8 (in 38% of messages): cap 0.71, purple 0.67, plain 0.55   <- usual parts of: vase
+  12 (in 33% of messages): green 0.77, ring 0.75, striped 0.70   <- usual parts of: cup
+  17 (in 47% of messages): spike 0.61, starred 0.59, purple 0.53, checked 0.40, zigzag 0.33   <- usual parts of: ball, bell
+  18 (in 34% of messages): yellow 0.75, wavy 0.74, striped 0.59   <- usual parts of: bowl, shape12
+  19 (in 27% of messages): checked 0.83, orange 0.82   <- usual parts of: cone
+  21 (in 52% of messages): yellow 0.40, horn 0.35, ring 0.30
+  23 (in 27% of messages): leaf 0.82
+  34 (in 33% of messages): plain 0.75, fin 0.75, black 0.75   <- usual parts of: drum
+  35 (in 22% of messages): blue 0.67, zigzag 0.66   <- usual parts of: ring
+  36 (in 33% of messages): spotted 0.75, horn 0.67, red 0.32   <- usual parts of: block, shape13
+  37 (in 27% of messages): white 0.83, dotted 0.64   <- usual parts of: star
+nouns (in the shape's messages vs in others'):
+   block    [3 36]  0.88 vs 0.02
+   ball     [17 17]  0.84 vs 0.07
+   cone     [19]  1.00 vs 0.19
+   ring     [8 35]  0.83 vs 0.03
+   cup      [12 12]  0.86 vs 0.04
+   bowl     [23 18]  0.92 vs 0.02
+   star     [0 37]  0.84 vs 0.04
+   drum     [23 34]  0.87 vs 0.01
+   bell     [17 34]  0.99 vs 0.05
+   box      [0 34]  1.00 vs 0.01
+   vase     [8 21]  0.99 vs 0.02
+   coin     [23 36]  1.00 vs 0.01
+   shape12  [0 18]  1.00 vs 0.01
+   shape13  [3 21]  0.66 vs 0.04
+part values (lift):
+   top      bare     [0]  0.86
+   top      cap      [8 8]  0.93
+   top      spike    [21 17]  0.71
+   top      leaf     [23]  0.82
+   top      horn     [21 36]  0.76
+   top      fin      [34 34]  0.90
+   top      knob     [3]  0.84
+   top      ring     [12]  0.75
+   colour   red      [3]  0.66
+   colour   blue     [35]  0.67
+   colour   yellow   [18 21]  0.79
+   colour   green    [12]  0.77
+   colour   white    [37]  0.83
+   colour   black    [34]  0.75
+   colour   orange   [19]  0.82
+   colour   purple   [17 8]  0.84
+   pattern  plain    [34 8]  0.84
+   pattern  striped  [18 12]  0.71
+   pattern  spotted  [36 36]  0.91
+   pattern  checked  [19]  0.83
+   pattern  dotted   [37]  0.64
+   pattern  wavy     [18 18]  0.95
+   pattern  zigzag   [35 17]  0.68
+   pattern  starred  [17 17]  0.90
+18 18 21 17 8 35 35  (12/12)   ring [8 35]  SPIKE [21 17]  WAVY [18 18]
+0 18 12 12           (12/12)   cup [12 12]  BARE [0]  YELLOW [18]
+23 18 18 17 8 8      (12/12)   bowl [23 18]  CAP [8 8]  PURPLE [17 8]
+0 37 23 18 12        (12/12)   star [0 37]  LEAF [23]  STRIPED [18 12]
+23 34 34 35 35 17    (12/12)   drum [23 34]  BLUE [35]  ZIGZAG [35 17]
+23 34 34 19 17 8     (12/12)   drum [23 34]  PURPLE [17 8]  CHECKED [19]
+0 3 36 18 18         (11/12)   block [3 36]  BARE [0]  WAVY [18 18]
+0 3 36 36 12         (11/12)   block [3 36]  BARE [0]  GREEN [12]
+
+over every object with 2+ unusual parts: 871/896 meanings found in the commonest message
+update: 5560
+agreement_all: {'mean': 0.294, 'worst_pair': 0.018}
+agreement_elders: {'mean': 0.508, 'worst_pair': 0.438}
+clashes: {'shared': 8, 'clash': 6, 'names_per_shape': 2.62}
+phrases_per_shape: {'block': {'phrase': '16-29-29', 'agents': '7/20', 'different': 5}, 'ball': {'phrase': '30-0-0', 'agents': '14/20', 'different': 3}, 'cone': {'phrase': '23-6-6-13', 'agents': '4/20', 'different': 8}, 'ring': {'phrase': '29-16-16-28', 'agents': '7/20', 'different': 7}, 'cup': {'phrase': '23-13-13-28', 'agents': '15/20', 'different': 5}, 'bowl': {'phrase': '13-28-28-0', 'agents': '6/20', 'different': 6}, 'star': {'phrase': '29-23-23-6', 'agents': '11/20', 'different': 4}, 'drum': {'phrase': '0-29-16', 'agents': '10/20', 'different': 6}}
+value_words_per_agent: 2.65
+nouns_per_agent: 3.6
+consistency: 0.882
+value_words_controlled: {'blue': (30, 0.93)}
+own_word_composition_never_met: {'held1': 0.07, 'held2': 0.002, 'held3': 0.0}
+topographic_similarity: 0.189
+structure_model_never_met: {'shape': 0.617, 'value': 0.19}
+class_overlap: 0.99
+persistence: {'shape_phrases_unchanged': '4/8', 'value_words_kept': {}, 'lexicon_retained': 0.226}
+exit 0

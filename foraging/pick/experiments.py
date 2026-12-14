@@ -286,3 +286,47 @@ EXPERIMENTS['E8'] = dict(
 #   cost: the thought's symbol cost back to E5M's 0.001;  top: the thought's candidates back to E5M's 64.
 EXPERIMENTS['E7']['five_cost'] = dict(EXPERIMENTS['E7']['five'], think_cost=1e-3)
 EXPERIMENTS['E7']['five_top'] = dict(EXPERIMENTS['E7']['five'], think_top=64)
+# 13 Dec: E9, too many wholes to name, few parts to learn (notes/progress.md, "design E9"; the user's framing: composition
+# wins when the whole is impossible to specify and the parts are easy to generalize).  E7 no_critical had words for 9-10 of
+# 15 values: objects departed in one part only (182 wholes, each met thousands of times), so naming wholes was affordable.
+#   A: every part departs on its own with probability 0.3 (world.free_parts): 1,750 wholes, 29 parts to learn; 15% of the
+#      two- and three-part kinds never met.  The user's two levers: 20 agents (turnover 113: a life of 2,260; a full
+#      turnover by 3,560) and a smaller slow store (anchor half-life 250).  4 spare symbols (vocab 32).
+#      Lookalikes 2 (slots 2 and 6; slots 3-5 hold a foil per departing part).
+E9_WORLD = dict(EXPERIMENTS['E7']['no_critical']['world'], free_parts=True, shape_foils=2, vocab=32)
+EXPERIMENTS['E9'] = dict(
+    A=dict(EXPERIMENTS['E7']['no_critical'], world=E9_WORLD, agents=20, turnover=113, updates=3560, anchor_half_life=250))
+#   B: A with 8 values per part (world.values; the process must start with ALKOG_PICK_NV=8): 7,168 wholes, 38 parts to learn;
+#      vocab 40 (one symbol per shape and per value would need 38).
+EXPERIMENTS['E9']['B'] = dict(EXPERIMENTS['E9']['A'], world=dict(E9_WORLD, values=8, vocab=40))
+# 13 Dec: A_more: A carried on from its last checkpoint (3,560) to 5,560.  At 3,560 agreement was still climbing (0.23 at
+#   3,000 -> 0.60) and messages still lengthening (chains forming).  The entropy bonus keeps A's fade (ent_updates); the
+#   sixth late noun (due at 3,600) now arrives.  Adam's moments and the phrase trees are not saved and restart.
+EXPERIMENTS['E9']['A_more'] = dict(EXPERIMENTS['E9']['A'], resume='results/pick/E9/A_s0', updates=5560, ent_updates=3560)
+# 13 Dec: B_more: B carried on the same way (3,560 -> 5,560); needs ALKOG_PICK_NV=8 like B.
+EXPERIMENTS['E9']['B_more'] = dict(EXPERIMENTS['E9']['B'], resume='results/pick/E9/B_s0', updates=5560, ent_updates=3560)
+# 14 Dec: B_more crashed at 3,775 (CUDA illegal memory access, about a minute after E10 was stopped); carry on from its
+#   last checkpoint (3,700) in B_more_crash_u3775.
+EXPERIMENTS['E9']['B_more_r'] = dict(EXPERIMENTS['E9']['B_more'], resume='results/pick/E9/B_more_crash_u3775')
+# 13 Dec: E10, seeding a real language (arapaho.py).  12 Arapaho nouns (6 animate, tree and rock among them; 6 inanimate)
+# with the plural endings the SIGMORPHON 2023 Arapaho data shows (-no', -ho', -ii, -uu, -no).  Objects are typical (no
+# departures) and come as one (half) or more than one (two or three); more than one takes the noun's plural ending,
+# whatever the number.  The count foil is the same object in the other number, so the ending is needed.  Scripted adults
+# speak in the founders' nursery and hand over (100 updates); then a life cycle as E7 no_critical (10 agents, turnover
+# 225, every founder replaced by 3,550).  Wug test: rock and shoe are never met as more than one while the adults speak.
+# Frequency: woman, cow, song and medicine 3x as common.  Read (plural.py): is the plural marked, with the noun's own
+# ending; what the wug nouns get; whether rare nouns' endings regularize over generations.
+from .arapaho import N_NOUNS, WEIGHTS, WUG
+EXPERIMENTS['E10'] = dict(
+    arapaho=dict(EXPERIMENTS['E7']['no_critical'], adults='grammar', new_noun_at=-1, noun_cycle=0,
+                 world=dict(EXPERIMENTS['E7']['no_critical']['world'], n_shapes=N_NOUNS, late_nouns=0, dev=0.0, number=0.5, plural=True,
+                            grammar='arapaho', typical_alone=False, shape_foils=1, shape_weights=WEIGHTS, held_plural=WUG)))
+# 14 Dec: E11, E10 with English nouns (english.py) in place of Arapaho.  Plurals: regular -s (dog, cat, bird), -es (box,
+# fox), irregular words of their own (men, children, feet, teeth, mice, geese) and unchanged (sheep).  An irregular plural
+# is one symbol, a regular one two: the symbol cost favours keeping "men", the pull to one rule favours "man -s".  Dog,
+# man, child and foot 3x as common.  Wug nouns: bird and goose (geese never heard).  Sheep is the same for one and many,
+# which the count foil makes ambiguous.  Everything else as E10.  Read with plural.py.
+from . import english as _EN
+EXPERIMENTS['E11'] = dict(
+    english=dict(EXPERIMENTS['E10']['arapaho'], world=dict(EXPERIMENTS['E10']['arapaho']['world'], grammar='english',
+                 n_shapes=_EN.N_NOUNS, shape_weights=_EN.WEIGHTS, held_plural=_EN.WUG)))

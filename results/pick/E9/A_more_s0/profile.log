@@ -1,0 +1,26 @@
+== what each symbol marks (lift >= 0.3)
+   0 (in 44% of messages): striped 0.64, spike 0.59   <- usual parts of: ball
+   6 (in 50% of messages): spotted 0.60, bare 0.60, yellow 0.46   <- usual parts of: cone
+  13 (in 56% of messages): cap 0.54, white 0.48, green 0.34   <- usual parts of: cup, shape12
+  16 (in 43% of messages): red 0.70, leaf 0.66   <- usual parts of: ring
+  23 (in 52% of messages): checked 0.57, horn 0.50, yellow 0.41   <- usual parts of: star
+  28 (in 53% of messages): dotted 0.59, white 0.54   <- usual parts of: bowl
+  29 (in 59% of messages): plain 0.52, green 0.50   <- usual parts of: block
+  30 (in 23% of messages): blue 0.88
+
+== each value: its best two-symbol unit, and whether both symbols mark the value on their own
+  top     bare     [28 6] lift 0.40   28 marks it alone: False   6 marks it alone: True   28 also marks: dotted, white   6 also marks: yellow, spotted
+  top     cap      [13 23] lift 0.22   13 marks it alone: True   23 marks it alone: False   13 also marks: green, white   23 also marks: checked, yellow, horn
+  top     spike    [28 0] lift 0.57   28 marks it alone: False   0 marks it alone: True   28 also marks: dotted, white   0 also marks: striped
+  top     leaf     [29 16] lift 0.59   29 marks it alone: False   16 marks it alone: True   29 also marks: green, plain   16 also marks: red
+  top     horn     [29 23] lift 0.45   29 marks it alone: False   23 marks it alone: True   29 also marks: green, plain   23 also marks: checked, yellow
+  colour  red      [16 28] lift 0.24   16 marks it alone: True   28 marks it alone: False   16 also marks: leaf   28 also marks: dotted, white
+  colour  blue     [30 28] lift 0.31   30 marks it alone: True   28 marks it alone: False   30 also marks:    28 also marks: dotted, white
+  colour  yellow   [23 6] lift 0.62   23 marks it alone: True   6 marks it alone: True   23 also marks: checked, horn   6 also marks: bare, spotted
+  colour  green    [13 29] lift 0.76   13 marks it alone: True   29 marks it alone: True   13 also marks: cap, white   29 also marks: plain
+  colour  white    [13 28] lift 0.90   13 marks it alone: True   28 marks it alone: True   13 also marks: cap, green   28 also marks: dotted
+  pattern plain    [16 29] lift 0.48   16 marks it alone: False   29 marks it alone: True   16 also marks: red, leaf   29 also marks: green
+  pattern striped  [0 13] lift 0.28   0 marks it alone: True   13 marks it alone: False   0 also marks: spike   13 also marks: cap, green, white
+  pattern spotted  [6 13] lift 0.70   6 marks it alone: True   13 marks it alone: False   6 also marks: bare, yellow   13 also marks: cap, green, white
+  pattern checked  [23 13] lift 0.43   23 marks it alone: True   13 marks it alone: False   23 also marks: yellow, horn   13 also marks: cap, green, white
+  pattern dotted   [28 13] lift 0.34   28 marks it alone: True   13 marks it alone: False   28 also marks: white   13 also marks: cap, green, white

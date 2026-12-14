@@ -1,0 +1,41 @@
+== what each symbol marks (lift >= 0.3)
+   0 (in 25% of messages): bare 0.86, white 0.39   <- usual parts of: star
+   3 (in 26% of messages): knob 0.84, red 0.66   <- usual parts of: block
+   8 (in 38% of messages): cap 0.71, purple 0.67, plain 0.55   <- usual parts of: vase
+  12 (in 33% of messages): green 0.77, ring 0.75, striped 0.70   <- usual parts of: cup
+  17 (in 47% of messages): spike 0.61, starred 0.59, purple 0.53, checked 0.40, zigzag 0.33   <- usual parts of: ball, bell
+  18 (in 34% of messages): yellow 0.75, wavy 0.74, striped 0.59   <- usual parts of: bowl, shape12
+  19 (in 27% of messages): checked 0.83, orange 0.82   <- usual parts of: cone
+  21 (in 52% of messages): yellow 0.40, horn 0.35, ring 0.30
+  23 (in 27% of messages): leaf 0.82
+  24 (in 0% of messages): 
+  34 (in 33% of messages): plain 0.75, fin 0.75, black 0.75   <- usual parts of: drum
+  35 (in 22% of messages): blue 0.67, zigzag 0.66   <- usual parts of: ring
+  36 (in 33% of messages): spotted 0.75, horn 0.67, red 0.32   <- usual parts of: block, shape13
+  37 (in 27% of messages): white 0.83, dotted 0.64   <- usual parts of: star
+
+== each value: its best two-symbol unit, and whether both symbols mark the value on their own
+  top     bare     [0 18] lift 0.22   0 marks it alone: True   18 marks it alone: False   0 also marks: white   18 also marks: yellow, wavy, striped
+  top     cap      [8 35] lift 0.26   8 marks it alone: True   35 marks it alone: False   8 also marks: purple, plain   35 also marks: blue, zigzag
+  top     spike    [21 17] lift 0.71   21 marks it alone: False   17 marks it alone: True   21 also marks: ring, yellow, horn   17 also marks: starred, checked, purple, zigzag
+  top     leaf     [23 18] lift 0.32   23 marks it alone: True   18 marks it alone: False   23 also marks:    18 also marks: yellow, wavy, striped
+  top     horn     [21 36] lift 0.76   21 marks it alone: True   36 marks it alone: True   21 also marks: ring, yellow   36 also marks: red, spotted
+  top     fin      [23 34] lift 0.37   23 marks it alone: False   34 marks it alone: True   23 also marks: leaf   34 also marks: plain, black
+  top     knob     [3 36] lift 0.32   3 marks it alone: True   36 marks it alone: False   3 also marks: red   36 also marks: red, horn, spotted
+  top     ring     [21 12] lift 0.73   21 marks it alone: True   12 marks it alone: True   21 also marks: yellow, horn   12 also marks: green, striped
+  colour  red      [3 21] lift 0.43   3 marks it alone: True   21 marks it alone: False   3 also marks: knob   21 also marks: ring, yellow, horn
+  colour  blue     [8 35] lift 0.27   8 marks it alone: False   35 marks it alone: True   8 also marks: cap, purple, plain   35 also marks: zigzag
+  colour  yellow   [18 21] lift 0.79   18 marks it alone: True   21 marks it alone: True   18 also marks: wavy, striped   21 also marks: ring, horn
+  colour  green    [36 12] lift 0.25   36 marks it alone: False   12 marks it alone: True   36 also marks: red, horn, spotted   12 also marks: ring, striped
+  colour  white    [0 37] lift 0.49   0 marks it alone: True   37 marks it alone: True   0 also marks: bare   37 also marks: dotted
+  colour  black    [17 34] lift 0.40   17 marks it alone: False   34 marks it alone: True   17 also marks: starred, checked, spike, purple, zigzag   34 also marks: plain, fin
+  colour  orange   [19 21] lift 0.68   19 marks it alone: True   21 marks it alone: False   19 also marks: checked   21 also marks: ring, yellow, horn
+  colour  purple   [17 8] lift 0.84   17 marks it alone: True   8 marks it alone: True   17 also marks: starred, checked, spike, zigzag   8 also marks: cap, plain
+  pattern plain    [34 8] lift 0.84   34 marks it alone: True   8 marks it alone: True   34 also marks: fin, black   8 also marks: cap, purple
+  pattern striped  [18 12] lift 0.71   18 marks it alone: True   12 marks it alone: True   18 also marks: yellow, wavy   12 also marks: ring, green
+  pattern spotted  [3 36] lift 0.33   3 marks it alone: False   36 marks it alone: True   3 also marks: red, knob   36 also marks: red, horn
+  pattern checked  [19 17] lift 0.71   19 marks it alone: True   17 marks it alone: True   19 also marks: orange   17 also marks: starred, spike, purple, zigzag
+  pattern dotted   [37 21] lift 0.24   37 marks it alone: True   21 marks it alone: False   37 also marks: white   21 also marks: ring, yellow, horn
+  pattern wavy     [23 18] lift 0.31   23 marks it alone: False   18 marks it alone: True   23 also marks: leaf   18 also marks: yellow, striped
+  pattern zigzag   [35 17] lift 0.68   35 marks it alone: True   17 marks it alone: True   35 also marks: blue   17 also marks: starred, checked, spike, purple
+  pattern starred  [21 17] lift 0.21   21 marks it alone: False   17 marks it alone: True   21 also marks: ring, yellow, horn   17 also marks: checked, spike, purple, zigzag

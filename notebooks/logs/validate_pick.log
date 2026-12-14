@@ -1,0 +1,36 @@
+block  ['horn', 'green', 'plain']
+ball   ['spike', 'blue', 'striped']
+cone   ['bare', 'yellow', 'spotted']
+ring   ['leaf', 'red', 'dotted']
+cup    ['cap', 'white', 'checked']
+bowl   ['spike', 'white', 'dotted']
+star   ['horn', 'yellow', 'checked']
+drum   ['leaf', 'green', 'striped']
+target: bowl +red | scene: ['bowl +red', 'bowl', 'block +red', 'drum +red', 'shape13 +green', 'bowl +blue', 'bowl +spotted', 'cup +red']
+target: drum +horn | scene: ['drum', 'cone +horn', 'shape12 +horn', 'drum +horn', 'bowl +green', 'drum +dotted', 'drum +spike', 'coin +horn']
+target: drum +dotted | scene: ['coin +bare', 'block +dotted', 'drum', 'bell +dotted', 'drum +plain', 'drum +cap', 'cup +dotted', 'drum +dotted']
+{"u": 25, "right": 0.127, "length": 6.83, "thought": 0.0, "s": 16}
+{"u": 50, "right": 0.147, "length": 6.8, "thought": 0.0, "s": 32}
+{"u": 75, "right": 0.164, "length": 6.8, "thought": 0.0, "s": 47}
+{"u": 100, "right": 0.176, "length": 6.83, "thought": 0.0, "s": 63}
+{"u": 125, "right": 0.162, "length": 6.85, "thought": 0.0, "s": 86}
+{"u": 150, "right": 0.168, "length": 6.88, "thought": 0.0, "s": 107}
+{"u": 175, "right": 0.169, "length": 6.91, "thought": 0.0, "s": 129}
+{"u": 200, "right": 0.172, "length": 6.98, "thought": 0.0, "s": 154}
+{"u": 225, "right": 0.172, "length": 7.05, "thought": 0.0, "s": 180}
+{"u": 250, "right": 0.172, "length": 7.07, "thought": 0.0, "s": 205}
+{"u": 275, "right": 0.172, "length": 7.12, "thought": 0.0, "s": 231}
+{"u": 300, "right": 0.173, "length": 7.13, "thought": 0.0, "s": 256}
+{"u": 325, "right": 0.17, "length": 7.14, "thought": 0.0, "s": 281}
+{"u": 350, "right": 0.172, "length": 7.17, "thought": 0.0, "s": 306}
+{"u": 375, "right": 0.172, "length": 7.19, "thought": 0.0, "s": 337}
+{"u": 400, "right": 0.169, "length": 7.23, "thought": 0.0, "s": 388}
+{"u": 425, "right": 0.17, "length": 7.25, "thought": 0.0, "s": 442}
+{"u": 450, "right": 0.171, "length": 7.24, "thought": 0.0, "s": 479}
+{"u": 475, "right": 0.17, "length": 7.29, "thought": 0.0, "s": 514}
+{"u": 500, "right": 0.168, "length": 7.32, "thought": 0.0, "s": 546}
+{"u": 525, "right": 0.166, "length": 7.32, "thought": 0.0, "s": 579}
+{"u": 550, "right": 0.169, "length": 7.34, "thought": 0.0, "s": 611}
+{"u": 575, "right": 0.171, "length": 7.36, "thought": 0.0, "s": 641}
+{"u": 600, "right": 0.169, "length": 7.34, "thought": 0.0, "s": 664}
+{"u": 625, "right": 0.167, "length": 7.36, "thought": 0.0, "s": 681}

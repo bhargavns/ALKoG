@@ -1,0 +1,564 @@
+adults 13 objects 537
+
+### shape 0 block  usual: knob red spotted
+  BARE red spotted           0 36 36              9/13   | 0 3 36 2
+  BARE red WAVY              18 36 36             3/13   | 18 18 36 36 2
+  BARE BLUE PLAIN            0 34 3               8/13   | 0 34 36 36 2
+  BARE GREEN spotted         0 36 36 12           4/13   | 0 12 36 36 4
+  BARE WHITE spotted         0 37 36 36           11/13   | 0 37 3 3 1
+  BARE WHITE DOTTED          0 37 3               10/13   | 0 37 3 3 1
+  BARE ORANGE STRIPED        0 18 12 3 19 19      2/13   | 0 36 19 19 1
+  CAP red STRIPED            3 12 35              3/13   | 12 3 8 21 2
+  CAP red spotted            3 3 8 8              3/13   | 36 36 8 21 1
+  CAP BLUE spotted           3 3 35 35            4/13   | 36 36 35 35 4
+  CAP BLUE DOTTED            3 21 35              5/13   | 3 21 35 35 3
+  CAP WHITE STRIPED          3 21 12              3/13   | 36 36 21 37 1
+  CAP WHITE CHECKED          3 37 19 17 8 21      3/13   | 37 3 21 19 17 1
+  CAP WHITE ZIGZAG           3 8 37               2/13   | 3 37 35 1
+  CAP BLACK spotted          3 3 34 8 8           4/13   | 36 36 34 8 8 2
+  CAP BLACK DOTTED           3 21 34              2/13   | 3 8 21 34 1
+  SPIKE red spotted          36 36 17 34          5/13   | 23 3 3 17 34 4
+  SPIKE GREEN WAVY           3 18 12 12 17        1/13   | 3 18 18 12 17 34 1
+  SPIKE WHITE ZIGZAG         3 37 35 17 34        4/13   | 37 36 35 1
+  LEAF red STRIPED           23 3 12              4/13   | 12 23 3 3
+  LEAF red spotted           23 36 36             9/13   | 36 36 18 3
+  LEAF GREEN STRIPED         23 12 12 3           2/13   | 3 18 12 12 23 1
+  HORN red spotted           36 36 19 19          10/13   | 3 36 19 1
+  HORN red WAVY              36 36 18 19 19       4/13   | 36 36 18 18 19 19 3
+  HORN PURPLE DOTTED         3 17 8 21 19 19      3/13   | 3 19 37 8 21 1
+  FIN red spotted            36 36 34 34          7/13   | 36 36 34 3
+  FIN YELLOW PLAIN           34 34 3 18           2/13   | 18 34 34 3 2
+  FIN GREEN CHECKED          12 36 36 34 34 19 17 2/13   | 36 12 19 34 34 1
+  FIN BLACK ZIGZAG           23 36 36 34 34       3/13   | 36 36 34 34 35 2
+  FIN PURPLE DOTTED          3 34 8 21            3/13   | 34 34 3 17 8 21 1
+  knob red PLAIN             3 3 34 8             8/13   | 23 3 3 34 8 2
+  knob red STRIPED           23 3 3 12            6/13   | 23 3 12 3
+  knob red spotted           23 3 3               8/13   | 3 36 36 3
+  knob red CHECKED           23 3 3 19 17         9/13   | 3 36 19 17 3
+  knob red DOTTED            23 3 3 21            4/13   | 3 8 21 1
+  knob red WAVY              23 3 3 18 18         6/13   | 18 18 3 3 3
+  knob red ZIGZAG            3 36 35              6/13   | 23 3 36 35 4
+  knob red STARRED           23 3 3 17 17         11/13   | 3 36 17 17 1
+  knob BLUE spotted          3 3 35 35            5/13   | 3 3 35 4
+  knob YELLOW spotted        18 3 3               6/13   | 3 36 18 3
+  knob YELLOW DOTTED         3 18 21              2/13   | 37 3 18 2
+  knob YELLOW WAVY           18 18 3 3            7/13   | 3 3 18 18 2
+  knob GREEN spotted         3 36 12              3/13   | 3 3 12 12 3
+  knob GREEN WAVY            18 18 3 3 12 12      3/13   | 18 18 12 3 3 2
+  knob WHITE spotted         3 3 37               7/13   | 3 36 37 2
+  knob BLACK spotted         3 3 34 34            4/13   | 3 3 34 4
+  knob ORANGE spotted        3 3 19 19            8/13   | 3 36 36 19 2
+  knob ORANGE CHECKED        3 3 19 19 17         9/13   | 3 36 19 19 17 2
+  knob ORANGE WAVY           3 18 19              2/13   | 23 23 3 3 19 19 2
+  knob PURPLE spotted        3 3 17 8             11/13   | 3 36 36 17 8 1
+  RING red spotted           36 36 12 12          4/13   | 12 36 36 4
+  RING red WAVY              18 18 12 36 36       3/13   | 36 36 18 18 12 3
+  RING GREEN PLAIN           12 12 36 36 34 8     2/13   | 12 12 34 3 3 2
+
+### shape 1 ball  usual: spike purple starred
+  BARE BLUE STRIPED          0 34 12 17 8         3/13   | 0 18 17 35 35 2
+  BARE BLACK starred         0 17 17 34           13/13
+  BARE ORANGE starred        0 19 17 17           7/13   | 0 37 19 17 17 2
+  BARE purple starred        0 17 17 8            11/13   | 0 17 17 2
+  CAP GREEN STRIPED          18 12 17 8 8         5/13   | 12 12 17 17 8 8 3
+  CAP GREEN SPOTTED          12 3 17 8 21         2/13   | 12 36 36 17 8 8 2
+  CAP purple PLAIN           17 17 34 8 8         7/13   | 34 17 17 8 8 8 1
+  CAP purple starred         17 17 8 8            13/13
+  spike RED starred          36 17 17             7/13   | 23 36 17 17 34 1
+  spike BLUE SPOTTED         36 36 17 17 35 35    3/13   | 36 36 17 17 35 3
+  spike BLUE DOTTED          17 17 21 35          2/13   | 17 21 35 2
+  spike BLUE starred         17 17 34 35          8/13   | 17 17 35 2
+  spike YELLOW SPOTTED       18 36 17 17 34       2/13   | 3 18 17 17 36 1
+  spike YELLOW starred       18 17 17 34          10/13   | 18 17 17 3
+  spike GREEN CHECKED        12 12 19 17 17 34    5/13   | 12 12 19 17 17 3
+  spike GREEN starred        12 17 17 34          7/13   | 12 12 17 17 34 5
+  spike WHITE starred        37 17 17             4/13   | 37 17 17 34 4
+  spike BLACK DOTTED         21 17 17 34          5/13   | 21 17 34 4
+  spike BLACK starred        17 17 34             13/13
+  spike ORANGE SPOTTED       36 36 19 19 17 17    5/13   | 3 17 19 2
+  spike ORANGE ZIGZAG        36 35 19 17 17 34    3/13   | 36 35 19 17 17 3
+  spike ORANGE starred       17 17 19 19          8/13   | 17 17 19 5
+  spike purple PLAIN         17 17 34 8           13/13
+  spike purple STRIPED       12 17 17 8           7/13   | 18 12 17 17 8 4
+  spike purple SPOTTED       36 36 17 17 8        6/13   | 3 17 17 8 3
+  spike purple CHECKED       19 17 17 8           13/13
+  spike purple DOTTED        17 17 8 21           8/13   | 17 17 8 37 5
+  spike purple WAVY          18 18 17 17 8        11/13   | 17 17 8 18 18 2
+  spike purple ZIGZAG        35 17 17 8           7/13   | 36 35 17 17 8 3
+  spike purple starred       17 17 8              13/13
+  LEAF BLACK starred         23 17 17 34          11/13   | 23 36 17 17 34 1
+  LEAF purple ZIGZAG         23 36 17 17 8        5/13   | 23 36 35 17 17 8 4
+  LEAF purple starred        23 17 17 8           10/13   | 23 23 17 17 8 1
+  HORN YELLOW WAVY           18 18 19 17 17       2/13   | 18 18 19 19 17 17 2
+  HORN purple starred        17 17 8 19 19        10/13   | 17 17 8 19 3
+  FIN YELLOW SPOTTED         18 36 36 17 34 34    2/13   | 3 18 17 34 34 2
+  FIN purple STRIPED         12 34 34 17 17 8     7/13   | 12 17 17 34 34 2
+  FIN purple starred         34 34 17 17 8        12/13   | 34 34 17 17 1
+  KNOB RED ZIGZAG            3 36 35 17           4/13   | 23 3 3 17 35 2
+  KNOB BLUE WAVY             12 18 3 17 34        1/13   | 36 23 17 1
+  KNOB GREEN WAVY            3 18 12 12 17 17     2/13   | 12 12 3 18 17 17 1
+  KNOB GREEN starred         12 12 3 17 17        5/13   | 12 3 17 17 3
+  KNOB WHITE DOTTED          0 37 3 17 17         2/13   | 3 21 34 37 17 1
+  KNOB purple starred        3 17 17 8            8/13   | 3 3 17 17 8 2
+  RING BLUE CHECKED          12 12 19 17 17 35    3/13   | 12 19 17 17 35 35 2
+  RING GREEN WAVY            18 18 12 12 17 17    5/13   | 12 12 18 18 17 17 3
+  RING ORANGE SPOTTED        12 36 36 19 17 17    4/13   | 12 36 36 19 17 8 1
+  RING purple starred        12 12 17 17 8        10/13   | 12 17 17 8 3
+
+### shape 2 cone  usual: horn orange checked
+  BARE RED ZIGZAG            0 36 35 19 19        3/13   | 0 36 35 19 2
+  BARE GREEN SPOTTED         0 12 36 36 19 19     4/13   | 0 12 12 36 36 19 19 2
+  BARE orange checked        0 19 19 17           9/13   | 0 19 19 3
+  BARE orange STARRED        0 19 19 17 17        12/13   | 0 19 17 17 1
+  CAP YELLOW SPOTTED         3 18 21 19 19        1/13   | 36 18 19 19 35 1
+  CAP YELLOW ZIGZAG          18 35 35 19          5/13   | 18 36 35 35 1
+  CAP GREEN STRIPED          12 12 8 19           3/13   | 12 12 8 19 19 2
+  CAP GREEN DOTTED           12 8 21 19 19        5/13   | 12 12 8 21 19 19 2
+  CAP WHITE ZIGZAG           19 37 35 35          3/13   | 8 21 35 19 2
+  CAP orange checked         19 19 17 8 8         10/13   | 19 19 17 35 1
+  CAP PURPLE ZIGZAG          19 35 17 8           2/13   | 36 35 19 17 8 1
+  SPIKE RED DOTTED           36 21 19 17 34       3/13   | 36 21 19 17 2
+  SPIKE GREEN checked        12 12 19 19 17 34    7/13   | 12 19 19 17 34 4
+  SPIKE BLACK checked        19 17 34             10/13   | 19 19 17 34 2
+  SPIKE orange STRIPED       12 19 19 17 34       5/13   | 19 19 12 17 34 4
+  SPIKE orange SPOTTED       36 36 19 19 17 34    10/13   | 3 19 19 17 34 1
+  SPIKE orange checked       19 19 17 17          5/13   | 17 19 17 4
+  SPIKE PURPLE checked       19 19 17 17 8        7/13   | 19 17 17 8 5
+  LEAF YELLOW WAVY           23 18 18 19 19       5/13   | 23 18 18 19 3
+  LEAF GREEN WAVY            18 18 12 12 19 19    2/13   | 23 23 12 12 19 19 2
+  LEAF orange checked        23 19 19 17          9/13   | 23 19 19 3
+  horn RED checked           36 19 19 17          10/13   | 36 36 19 19 17 1
+  horn RED STARRED           36 19 19 17 17       7/13   | 23 36 19 19 17 17 2
+  horn BLUE checked          19 19 17 35          4/13   | 19 19 17 35 35 3
+  horn YELLOW checked        18 19 19 17          13/13
+  horn YELLOW ZIGZAG         18 35 19 19          3/13   | 18 19 19 35 3
+  horn GREEN checked         12 12 19 19 17       9/13   | 12 19 19 17 2
+  horn GREEN DOTTED          12 21 19 19          3/13   | 19 19 12 21 2
+  horn GREEN WAVY            18 18 12 12 19 19    4/13   | 12 18 18 19 19 3
+  horn WHITE checked         37 19 19 17          12/13   | 37 37 19 19 17 1
+  horn BLACK checked         19 19 17 34          13/13
+  horn orange PLAIN          19 19 34 8           10/13   | 19 19 34 1
+  horn orange STRIPED        18 12 19 19          6/13   | 19 19 12 3
+  horn orange SPOTTED        36 36 19 19          12/13   | 19 19 36 36 1
+  horn orange checked        19 19 17             13/13
+  horn orange DOTTED         21 19 19             8/13   | 19 19 21 2
+  horn orange WAVY           18 18 19 19          13/13
+  horn orange ZIGZAG         36 35 19 19          11/13   | 35 19 19 1
+  horn orange STARRED        19 19 17 17          13/13
+  horn PURPLE checked        19 19 17 8           11/13   | 19 17 1
+  horn PURPLE WAVY           18 18 19 19 17 8     8/13   | 18 19 19 17 8 3
+  FIN BLUE checked           34 34 19 19 17 35    3/13   | 19 34 34 35 2
+  FIN orange STRIPED         18 12 34 34 19 19    5/13   | 12 34 34 19 19 3
+  FIN orange checked         34 34 19 19 17       9/13   | 19 19 17 34 34 2
+  KNOB RED checked           23 3 19 19 17        6/13   | 3 3 19 19 17 2
+  KNOB BLUE DOTTED           3 21 35 19 19        5/13   | 3 21 19 3
+  KNOB YELLOW checked        3 18 19 19 17        5/13   | 18 3 19 19 17 5
+  KNOB YELLOW ZIGZAG         3 18 19              3/13   | 3 18 19 19 2
+  KNOB WHITE DOTTED          3 37 37 19 19        2/13   | 0 37 3 3 19 19 1
+  KNOB orange checked        3 19 19 17           10/13   | 3 3 19 19 17 1
+  KNOB orange DOTTED         3 21 19 19           4/13   | 37 3 19 19 2
+  RING BLUE ZIGZAG           12 36 35 35 19       5/13   | 12 36 35 35 19 19 3
+  RING GREEN checked         12 12 19 19 17       12/13   | 19 12 12 1
+  RING GREEN DOTTED          12 12 21 19          4/13   | 12 12 8 21 19 19 1
+  RING orange checked        12 12 19 19 17       11/13   | 12 19 19 17 1
+  RING PURPLE checked        12 12 19 19 17 8     10/13   | 12 19 19 17 8 2
+
+### shape 3 ring  usual: cap blue zigzag
+  BARE blue zigzag           0 36 35 35           11/13   | 0 35 35 2
+  BARE YELLOW DOTTED         0 18 21 35           10/13   | 0 18 35 1
+  cap RED WAVY               36 18 35             3/13   | 36 18 35 35 2
+  cap RED zigzag             23 36 35 35          5/13   | 23 35 35 4
+  cap blue PLAIN             35 35 34 8 8         5/13   | 0 34 35 35 3
+  cap blue STRIPED           18 12 35 35          6/13   | 12 35 35 6
+  cap blue SPOTTED           36 36 35 35          7/13   | 36 36 35 35 35 2
+  cap blue CHECKED           19 35 35             4/13   | 35 35 19 4
+  cap blue DOTTED            21 35 35             12/13   | 8 21 35 35 1
+  cap blue WAVY              18 18 35 35          13/13
+  cap blue zigzag            36 35 35             11/13   | 23 35 35 1
+  cap blue STARRED           17 17 35 35          10/13   | 35 35 17 17 2
+  cap YELLOW PLAIN           18 35 35 34 8        4/13   | 34 18 35 35 2
+  cap YELLOW zigzag          18 36 35 35          10/13   | 18 21 35 2
+  cap GREEN zigzag           12 36 35 35          6/13   | 12 12 35 35 4
+  cap WHITE SPOTTED          3 37 35              4/13   | 37 36 36 35 35 2
+  cap WHITE zigzag           37 35 35             8/13   | 37 36 35 35 5
+  cap WHITE STARRED          23 37 17 8 21        1/13   | 17 8 37 1
+  cap BLACK WAVY             18 18 35 35 34       4/13   | 18 18 35 35 34 34 4
+  cap BLACK zigzag           35 35 17 34          8/13   | 36 35 35 17 34 4
+  cap ORANGE zigzag          36 35 35 19 19       8/13   | 36 35 35 19 2
+  cap PURPLE zigzag          35 35 17 8 8         6/13   | 35 35 17 8 3
+  cap PURPLE STARRED         17 17 8 8            4/13   | 17 17 8 8 35 3
+  SPIKE RED zigzag           35 36 17             2/13   | 23 36 35 35 17 34 2
+  SPIKE blue SPOTTED         3 35 17              3/13   | 36 36 17 34 35 35 2
+  SPIKE blue WAVY            18 18 17 34 35 35    9/13   | 18 18 35 35 17 34 4
+  SPIKE blue zigzag          36 35 35 17 34       6/13   | 35 35 17 34 4
+  SPIKE WHITE STRIPED        12 37 35             2/13   | 0 12 17 8 1
+  LEAF RED zigzag            23 36 35 35          11/13   | 23 36 35 2
+  LEAF blue zigzag           23 36 35 35          13/13
+  LEAF YELLOW zigzag         23 18 35 35          3/13   | 23 18 35 3
+  LEAF GREEN zigzag          12 23 36 35 35       8/13   | 12 12 23 36 35 35 2
+  LEAF WHITE zigzag          23 37 35             4/13   | 23 36 35 37 3
+  LEAF BLACK PLAIN           34 34 23 35          2/13   | 36 35 34 34 8 1
+  LEAF ORANGE zigzag         23 36 35 35 19 19    10/13   | 23 36 35 35 19 2
+  HORN blue zigzag           36 35 35 19 19       10/13   | 36 35 35 19 1
+  HORN GREEN PLAIN           0 34 12 35 35 19 19  2/13   | 0 34 12 19 19 35 1
+  HORN WHITE WAVY            23 37 19             3/13   | 23 37 36 1
+  HORN ORANGE STRIPED        19 19 12 35          2/13   | 12 19 19 35 2
+  FIN blue zigzag            36 35 35 34 34       11/13   | 34 34 35 35 2
+  FIN YELLOW STRIPED         18 12 34 34 35       2/13   | 18 18 12 35 34 34 2
+  FIN WHITE SPOTTED          3 34 35              2/13   | 36 36 34 8 37 37 1
+  FIN ORANGE CHECKED         19 19 17 34 34 35 35 2/13   | 34 34 35 19 19 17 2
+  KNOB blue PLAIN            0 34 3 35 35         3/13   | 3 34 35 2
+  KNOB blue SPOTTED          3 3 35 35            9/13   | 3 35 1
+  KNOB blue zigzag           3 35 35              8/13   | 3 36 35 35 5
+  KNOB YELLOW STARRED        23 36 17 17 35       2/13   | 0 36 36 17 17 8 8 1
+  KNOB GREEN WAVY            23 12 36             2/13   | 12 3 23 35 1
+  KNOB WHITE STRIPED         3 37 12              1/13   | 3 37 37 8 1
+  RING blue CHECKED          12 12 19 17 35 35    7/13   | 12 35 35 19 17 3
+  RING blue zigzag           12 12 35 35          5/13   | 12 35 34 2
+  RING blue STARRED          12 12 17 17 35 35    6/13   | 12 17 17 35 35 5
+  RING WHITE zigzag          37 12 35             2/13   | 3 35 35 1
+  RING BLACK STRIPED         12 12 35 34          2/13   | 18 12 12 34 35 35 1
+  RING ORANGE PLAIN          12 12 19 34 35 35    2/13   | 12 12 34 19 35 35 1
+  RING ORANGE CHECKED        12 19 19 17 35 35    5/13   | 12 12 19 19 17 35 35 3
+  RING PURPLE STRIPED        12 12 17 8 35        3/13   | 12 12 35 17 8 2
+
+### shape 4 cup  usual: ring green striped
+  BARE BLUE striped          0 18 12 12 35        3/13   | 0 12 12 35 35 3
+  BARE YELLOW striped        0 18 12              7/13   | 0 18 12 12 6
+  BARE green striped         0 18 12 12           7/13   | 0 12 12 6
+  BARE WHITE SPOTTED         0 37 12 36 36        4/13   | 0 37 36 36 12 3
+  BARE PURPLE SPOTTED        0 12 3 3 17 8        2/13   | 0 36 36 12 12 17 8 2
+  CAP YELLOW DOTTED          18 21 12 8           2/13   | 18 21 12 2
+  CAP YELLOW WAVY            18 18 12 8           5/13   | 12 18 18 8 2
+  CAP green striped          18 12 12 8 8         9/13   | 12 12 8 8 2
+  SPIKE YELLOW striped       18 12 12 17 34       8/13   | 0 18 12 12 17 34 3
+  SPIKE green PLAIN          12 12 17 34 8        13/13
+  SPIKE green striped        18 12 12 17 34       12/13   | 12 12 17 34 1
+  SPIKE green DOTTED         12 12 17 8 37        2/13   | 12 12 17 8 21 2
+  SPIKE WHITE WAVY           37 37 12 18 18 17 34 2/13   | 3 18 12 37 17 34 1
+  SPIKE ORANGE PLAIN         12 19 17 34 8        6/13   | 12 12 19 17 34 8 3
+  SPIKE ORANGE DOTTED        12 21 19 17 34       1/13   | 12 12 37 17 19 1
+  LEAF green striped         23 18 12 12          6/13   | 18 12 12 23 3
+  LEAF WHITE CHECKED         23 37 12 19 17       2/13   | 23 37 19 12 12 2
+  LEAF WHITE DOTTED          23 37 12             3/13   | 23 37 37 12 2
+  LEAF ORANGE ZIGZAG         12 23 36 35 19 19    6/13   | 23 36 12 19 19 2
+  HORN BLUE WAVY             18 18 12 19 19 35    3/13   | 18 18 19 12 35 2
+  HORN green striped         18 12 12 19 19       9/13   | 19 12 12 2
+  HORN WHITE striped         37 12 12 19 19       3/13   | 18 12 12 37 19 1
+  HORN WHITE CHECKED         12 37 19 19 17       4/13   | 37 12 19 19 17 4
+  HORN WHITE ZIGZAG          12 37 36 35 19       1/13   | 36 35 12 19 37 1
+  HORN ORANGE STARRED        12 19 19 17 17       5/13   | 12 12 19 19 17 17 4
+  HORN PURPLE striped        18 12 12 19 19 17 8  5/13   | 12 12 17 8 19 19 2
+  FIN green striped          18 12 12 34 34       11/13   | 12 12 34 34 1
+  FIN green CHECKED          12 12 34 34 19 17    9/13   | 12 12 19 17 34 34 3
+  FIN WHITE striped          37 37 12 12 34 34    2/13   | 34 12 37 1
+  FIN ORANGE STARRED         12 12 34 34 19 17 17 4/13   | 12 34 17 2
+  KNOB BLUE striped          3 12 35              2/13   | 12 3 35 2
+  KNOB green PLAIN           12 12 3 34 8         4/13   | 12 12 34 8 3 2
+  KNOB green striped         18 12 12 3           7/13   | 18 12 12 3 3 2
+  KNOB green WAVY            18 18 12 12 3        5/13   | 12 12 18 18 3 3 2
+  KNOB WHITE CHECKED         12 37 3 19 17        1/13   | 12 12 3 37 19 17 1
+  KNOB BLACK SPOTTED         12 3 3 34            2/13   | 3 3 12 34 2
+  KNOB ORANGE PLAIN          0 12 12 19 34 3      1/13   | 12 12 34 8 19 3 3 1
+  ring RED striped           18 12 12 36          6/13   | 36 12 12 3
+  ring BLUE PLAIN            0 34 12 12 35        3/13   | 12 12 35 34 8 2
+  ring BLUE striped          18 12 12 35 35       5/13   | 18 12 12 35 4
+  ring BLUE CHECKED          12 12 19 17 35 35    7/13   | 12 12 19 17 35 4
+  ring YELLOW striped        0 18 12 12           8/13   | 18 18 12 12 5
+  ring YELLOW SPOTTED        18 12 12 36 36       5/13   | 12 36 36 18 1
+  ring YELLOW STARRED        12 12 18 17 17       8/13   | 18 12 12 17 17 2
+  ring green PLAIN           12 12 34 8           13/13
+  ring green striped         18 12 12             12/13   | 12 12 1
+  ring green SPOTTED         12 12 36 36          12/13   | 3 12 12 1
+  ring green CHECKED         12 12 19 17          13/13
+  ring green DOTTED          12 12 21             10/13   | 21 12 12 3
+  ring green WAVY            18 18 12 12          10/13   | 12 12 18 18 2
+  ring green ZIGZAG          12 12 36 35          11/13   | 12 12 35 2
+  ring green STARRED         12 12 17 17          13/13
+  ring WHITE PLAIN           12 12 34 37          2/13   | 34 37 12 12 2
+  ring WHITE striped         18 12 12 37          8/13   | 37 18 12 12 2
+  ring WHITE CHECKED         12 12 37 19 17       9/13   | 37 12 12 19 17 2
+  ring BLACK striped         18 12 12 34 34       8/13   | 18 12 12 34 2
+  ring ORANGE striped        18 12 12 19 19       10/13   | 12 12 19 19 1
+  ring ORANGE CHECKED        12 12 19 19 17       12/13   | 19 12 12 1
+  ring ORANGE STARRED        12 12 19 19 17 17    7/13   | 12 12 19 17 17 4
+  ring PURPLE striped        18 12 12 17 8        11/13   | 12 12 17 8 2
+
+### shape 5 bowl  usual: leaf yellow wavy
+  BARE yellow wavy           0 18 18              12/13   | 18 18 37 1
+  BARE GREEN PLAIN           34 18 12             4/13   | 0 18 12 34 8 3
+  BARE WHITE SPOTTED         0 37 36 36 18        2/13   | 0 18 3 37 2
+  BARE BLACK DOTTED          34 37 18             2/13   | 18 37 34 2
+  CAP yellow SPOTTED         36 36 18 21          1/13   | 36 18 18 8 1
+  CAP yellow DOTTED          18 18 8 21           7/13   | 18 18 21 2
+  CAP yellow wavy            18 18 8 8            6/13   | 18 18 8 6
+  CAP yellow STARRED         18 18 17 17 8 8      6/13   | 18 18 17 17 8 3
+  CAP GREEN STRIPED          18 18 12 12 8 8      4/13   | 18 18 12 12 23 35 1
+  CAP GREEN STARRED          18 12 17 17 8 8      3/13   | 12 18 17 17 8 8 2
+  CAP WHITE STRIPED          37 18 12 8           2/13   | 0 18 12 21 1
+  CAP PURPLE wavy            18 18 17 8 8         12/13   | 18 18 8 21 1
+  SPIKE RED wavy             23 36 18 18 17 34    2/13   | 36 18 17 34 1
+  SPIKE yellow wavy          18 18 17 34          11/13   | 18 18 17 1
+  SPIKE ORANGE ZIGZAG        18 35 19 17 34       2/13   | 18 19 17 35 35 1
+  SPIKE PURPLE CHECKED       18 19 17 17 8        6/13   | 18 17 19 17 8 3
+  leaf RED STRIPED           36 18 18 12          4/13   | 23 36 18 12 4
+  leaf RED wavy              23 36 18 18          6/13   | 36 18 18 2
+  leaf BLUE wavy             18 18 35 35          5/13   | 23 18 18 35 35 5
+  leaf yellow PLAIN          23 18 34 8           7/13   | 18 18 34 8 3
+  leaf yellow STRIPED        23 18 12             6/13   | 0 18 18 2
+  leaf yellow SPOTTED        23 18 36 36          3/13   | 36 36 18 18 3
+  leaf yellow CHECKED        23 18 19 17          7/13   | 18 18 19 17 3
+  leaf yellow DOTTED         23 18 21             8/13   | 18 18 21 2
+  leaf yellow wavy           23 18 18             7/13   | 18 18 3
+  leaf yellow ZIGZAG         23 18 35             5/13   | 23 18 36 35 4
+  leaf yellow STARRED        23 18 17 17          6/13   | 18 18 17 17 3
+  leaf GREEN wavy            12 18 18             6/13   | 12 23 18 3
+  leaf WHITE wavy            23 18 18 37          4/13   | 18 18 37 3
+  leaf BLACK wavy            18 18 17 34          4/13   | 18 18 34 3
+  leaf ORANGE DOTTED         23 18 21 19 19       6/13   | 23 23 21 19 19 2
+  leaf ORANGE wavy           23 18 18 19 19       5/13   | 18 18 18 19 1
+  leaf PURPLE wavy           23 18 18 17 8        6/13   | 18 18 17 8 4
+  HORN BLUE wavy             18 18 19 19 35 35    7/13   | 18 18 19 35 2
+  HORN yellow STRIPED        18 18 12 19 19       12/13   | 23 18 12 19 19 1
+  HORN yellow wavy           18 18 19 19          11/13   | 0 18 18 19 19 1
+  HORN WHITE DOTTED          0 37 18 19           2/13   | 18 37 19 2
+  HORN BLACK wavy            18 18 19 19 17 34    8/13   | 18 18 19 19 34 3
+  HORN BLACK ZIGZAG          18 19 19 35 34       1/13   | 23 23 19 35 34 1
+  FIN RED DOTTED             23 18 34 37 36       1/13   | 23 23 36 34 37 1
+  FIN yellow wavy            18 18 34 34          10/13   | 18 18 34 2
+  FIN BLACK wavy             18 18 34 34          10/13   | 34 34 18 18 2
+  FIN BLACK STARRED          18 18 17 34 34       4/13   | 18 17 17 34 34 4
+  KNOB RED ZIGZAG            3 23 36              4/13   | 3 18 35 3
+  KNOB yellow wavy           3 18 18              8/13   | 18 18 3 4
+  KNOB GREEN CHECKED         12 23 3 18 19        1/13   | 12 3 18 19 19 1
+  KNOB GREEN wavy            18 18 12 3           3/13   | 18 18 12 3 3 2
+  KNOB WHITE CHECKED         3 18 37 19           1/13   | 37 3 18 19 17 1
+  RING yellow DOTTED         23 18 12 37          1/13   | 18 18 8 12 17 1
+  RING yellow wavy           18 18 12 12          10/13   | 23 18 12 12 1
+  RING WHITE CHECKED         37 18 19 12          2/13   | 12 37 18 19 17 2
+  RING WHITE DOTTED          0 37 18 12           2/13   | 18 37 12 2
+  RING PURPLE PLAIN          18 12 17 34 8 21     2/13   | 12 18 34 8 21 1
+
+### shape 6 star  usual: bare white dotted
+  bare RED SPOTTED           0 37 36 36           6/13   | 37 36 36 2
+  bare RED dotted            0 37 36              10/13   | 0 37 36 21 2
+  bare BLUE dotted           0 37 35 35           11/13   | 0 37 35 2
+  bare BLUE WAVY             0 37 18 35           4/13   | 37 18 35 2
+  bare YELLOW dotted         0 37 18              13/13
+  bare GREEN CHECKED         0 37 12 12 19 17     6/13   | 0 37 12 19 17 3
+  bare GREEN dotted          0 37 12 12           9/13   | 0 37 12 4
+  bare white PLAIN           0 37 34 8            11/13   | 0 37 34 37 1
+  bare white STRIPED         0 37 18 12           7/13   | 0 37 12 6
+  bare white SPOTTED         0 37 36 36           11/13   | 0 37 3 1
+  bare white CHECKED         0 37 19 17           11/13   | 0 37 19 17 34 1
+  bare white dotted          0 37                 12/13   | 0 37 37 1
+  bare white WAVY            0 37 18 18           12/13   | 0 37 37 18 18 1
+  bare white ZIGZAG          0 37 36 35           9/13   | 0 37 35 35 2
+  bare white STARRED         0 37 17 17           12/13   | 0 37 37 17 17 1
+  bare BLACK dotted          0 37 34 34           10/13   | 0 37 17 34 3
+  bare ORANGE STRIPED        0 37 12 19 19        7/13   | 0 37 19 19 12 2
+  bare ORANGE dotted         0 37 19 19           13/13
+  bare PURPLE dotted         0 37 17 8            13/13
+  CAP YELLOW WAVY            18 18 8 37           3/13   | 37 18 18 8 2
+  CAP YELLOW STARRED         0 18 17 8 21         5/13   | 0 18 17 8 1
+  CAP GREEN SPOTTED          0 36 12 12 8         1/13   | 3 12 12 37 8 1
+  CAP GREEN dotted           0 37 12 8 8          3/13   | 0 37 12 8 2
+  CAP white dotted           0 37 8 8             9/13   | 0 37 8 3
+  CAP BLACK dotted           21 21 34             3/13   | 0 37 8 21 34 2
+  SPIKE GREEN SPOTTED        3 37 12 19 17        1/13   | 3 37 17 12 12 1
+  SPIKE white SPOTTED        0 37 3 3 17 34       3/13   | 3 37 17 2
+  SPIKE white CHECKED        0 37 19 17 34        8/13   | 37 37 19 17 34 4
+  SPIKE white dotted         0 37 17 34           6/13   | 0 37 17 3
+  SPIKE white STARRED        0 37 17 17 34        6/13   | 37 37 17 17 4
+  LEAF BLUE dotted           23 37 35             7/13   | 37 23 35 1
+  LEAF white STRIPED         23 37 37 12          3/13   | 23 37 12 3
+  LEAF white dotted          0 37 23              6/13   | 23 37 37 5
+  LEAF white STARRED         23 37 37 17 17       6/13   | 0 37 23 17 17 3
+  LEAF BLACK dotted          0 37 18 18 34        2/13   | 23 37 37 17 34 2
+  LEAF PURPLE STARRED        23 37 17 17 8        5/13   | 23 17 17 8 37 2
+  HORN YELLOW STARRED        37 18 19 17 17       4/13   | 37 37 18 19 17 17 3
+  HORN GREEN CHECKED         12 37 19 19 17       8/13   | 37 12 19 19 17 3
+  HORN white CHECKED         0 37 19 19 17        6/13   | 37 37 19 19 17 2
+  HORN white dotted          0 37 19 19           10/13   | 19 37 37 1
+  HORN ORANGE dotted         0 37 19 19           6/13   | 37 37 19 19 4
+  HORN PURPLE STARRED        17 17 8 37 19 19     3/13   | 37 37 19 17 17 8 2
+  FIN RED STRIPED            0 37 36 18           1/13   | 36 36 34 34 12 37 1
+  FIN BLUE PLAIN             0 34 37              8/13   | 0 34 34 8 37 2
+  FIN YELLOW CHECKED         18 37 34             2/13   | 37 18 34 23 19 1
+  FIN GREEN CHECKED          12 37 34 34 19 17    2/13   | 0 34 37 12 19 19 1
+  FIN white CHECKED          0 37 34 34 19 17     3/13   | 0 37 19 34 34 2
+  FIN white dotted           0 37 34 34           10/13   | 0 37 34 2
+  FIN ORANGE CHECKED         19 34 37             2/13   | 0 37 19 34 34 1
+  KNOB RED dotted            23 3 37              4/13   | 3 37 36 2
+  KNOB BLUE WAVY             23 37 36             3/13   | 0 36 18 2
+  KNOB GREEN STARRED         3 37 12 17 17        3/13   | 37 3 3 17 17 12 12 1
+  KNOB white dotted          0 37 3               9/13   | 0 37 3 3 3
+  KNOB PURPLE PLAIN          0 34 3 17 8          1/13   | 0 34 3 17 8 37 1
+  KNOB PURPLE ZIGZAG         3 8 37               10/13   | 23 36 36 35 21 1
+  RING white CHECKED         37 37 12 12 19 17    2/13   | 0 37 12 19 17 2
+  RING white dotted          0 37 12 12           7/13   | 37 37 12 12 2
+  RING PURPLE STRIPED        0 37 12 12 17 8      3/13   | 37 12 12 8 21 2
+
+### shape 7 drum  usual: fin black plain
+  BARE BLUE CHECKED          0 34 19              3/13   | 0 34 19 17 34 2
+  BARE black plain           0 34 34              9/13   | 0 34 34 8 4
+  BARE ORANGE SPOTTED        0 36 36 34 19 19     3/13   | 0 36 36 19 34 34 3
+  BARE ORANGE DOTTED         21 34 19             3/13   | 0 34 8 37 19 19 2
+  CAP black plain            34 34 8 8            12/13   | 34 34 8 21 1
+  SPIKE BLUE STARRED         17 17 34 34 35 35    3/13   | 17 17 34 34 35 2
+  SPIKE GREEN ZIGZAG         12 35 17 34 34       3/13   | 12 36 35 17 34 34 3
+  SPIKE WHITE ZIGZAG         36 35 34 8 19 17     1/13   | 0 34 35 19 1
+  SPIKE black plain          17 34 34 8           12/13   | 17 34 8 1
+  LEAF YELLOW plain          18 18 34 34 8        4/13   | 34 34 23 18 2
+  LEAF black plain           23 34 34 8           8/13   | 34 34 23 4
+  LEAF PURPLE STRIPED        23 12 34 34 17 8     2/13   | 18 18 12 34 34 8 2
+  HORN WHITE STARRED         0 37 19 17 17 34     2/13   | 37 34 19 17 17 2
+  HORN black plain           34 34 8 19 19        5/13   | 19 34 34 8 3
+  HORN ORANGE DOTTED         21 19 34             6/13   | 19 37 34 2
+  HORN ORANGE WAVY           18 18 19 19 34 34    2/13   | 18 18 19 19 34 2
+  fin RED plain              36 34 34 8           11/13   | 34 34 8 36 2
+  fin RED DOTTED             3 21 34 34           2/13   | 34 34 36 8 1
+  fin BLUE plain             0 34 34              5/13   | 34 34 35 4
+  fin BLUE SPOTTED           36 36 34 34 35       8/13   | 36 34 34 35 1
+  fin BLUE DOTTED            0 34 34 8 21         4/13   | 21 34 34 3
+  fin BLUE ZIGZAG            36 35 35 34 34       7/13   | 36 35 34 34 2
+  fin YELLOW plain           18 34 34 8           10/13   | 34 34 8 18 3
+  fin YELLOW STARRED         18 34 34 17 17       3/13   | 34 34 18 17 17 3
+  fin GREEN plain            12 34 34 8           7/13   | 12 12 34 34 8 4
+  fin GREEN STARRED          12 12 34 34 17 17    9/13   | 12 34 34 17 17 3
+  fin WHITE plain            34 34 8 37           7/13   | 34 34 37 3
+  fin black plain            34 34 8              13/13
+  fin black STRIPED          18 12 34 34          12/13   | 12 34 34 1
+  fin black SPOTTED          36 36 34 34          12/13   | 34 34 3 36 1
+  fin black CHECKED          19 17 34 34          10/13   | 34 34 19 17 3
+  fin black DOTTED           21 34 34             12/13   | 34 8 3 1
+  fin black WAVY             18 18 34 34          11/13   | 34 34 18 18 2
+  fin black ZIGZAG           36 35 34 34          12/13   | 35 34 34 1
+  fin black STARRED          34 34 17 17          12/13   | 17 17 34 34 1
+  fin ORANGE plain           19 34 34 8           6/13   | 34 34 8 19 19 4
+  fin PURPLE plain           34 34 8 17 8         11/13   | 34 34 8 21 1
+  fin PURPLE SPOTTED         36 36 34 34 17 8     7/13   | 34 34 3 17 8 2
+  fin PURPLE CHECKED         34 34 19 17 8        12/13   | 34 34 17 17 34 1
+  KNOB BLUE plain            0 34 3               3/13   | 0 34 3 3 35 1
+  KNOB GREEN plain           12 3 34 34 8         3/13   | 34 34 8 3 12 2
+  KNOB GREEN CHECKED         12 3 19 17 34 34     2/13   | 3 12 34 1
+  KNOB GREEN ZIGZAG          3 12 34 34 36 35     1/13   | 3 34 12 35 1
+  KNOB black plain           3 34 34 8            7/13   | 34 34 8 3 5
+  KNOB PURPLE SPOTTED        3 3 34 8             2/13   | 3 3 34 3 17 8 1
+  RING BLUE plain            0 34 34 12 12 35     2/13   | 34 34 8 35 12 12 1
+  RING black plain           12 12 34 34 8        8/13   | 34 34 8 12 12 5
+
+### shape 8 bell  usual: spike black checked
+  BARE black checked         0 19 17 34           12/13   | 0 19 17 1
+  CAP black checked          19 17 34 8 8         12/13   | 35 19 17 34 1
+  spike RED checked          36 19 17 34          13/13
+  spike BLUE checked         19 17 34 35          7/13   | 19 17 34 35 35 6
+  spike YELLOW checked       18 19 17 34          13/13
+  spike GREEN checked        12 12 19 17 34       10/13   | 12 19 17 34 3
+  spike WHITE checked        37 19 17 34          12/13   | 37 37 19 17 34 1
+  spike black PLAIN          17 34 8              13/13
+  spike black STRIPED        18 12 17 34          7/13   | 12 17 34 34 3
+  spike black SPOTTED        36 36 17 34          8/13   | 17 34 36 36 3
+  spike black DOTTED         21 17 34             13/13
+  spike black WAVY           18 18 17 34          13/13
+  spike black ZIGZAG         35 17 34             10/13   | 36 35 17 34 3
+  spike black STARRED        17 17 34             13/13
+  spike ORANGE checked       19 19 17 34          13/13
+  spike PURPLE checked       19 17 8              4/13   | 19 17 17 34 4
+  LEAF black checked         23 19 17 34          13/13
+  HORN black checked         19 19 17 34          13/13
+  FIN black checked          19 17 34 34          11/13   | 34 34 19 17 34 1
+  KNOB black checked         3 19 17 34           10/13   | 3 3 19 17 34 3
+  RING black checked         12 12 19 17 34       6/13   | 12 17 34 2
+
+### shape 9 box  usual: bare blue plain
+  bare RED plain             0 34 36              11/13   | 0 34 23 3 2
+  bare blue STRIPED          0 34 12              8/13   | 0 34 18 12 4
+  bare blue SPOTTED          0 34 36 36           11/13   | 0 34 3 2
+  bare blue CHECKED          0 34 19 17           12/13   | 0 34 19 17 35 1
+  bare blue DOTTED           0 34 37              3/13   | 0 34 21 3
+  bare blue WAVY             0 34 18 18           11/13   | 0 34 18 2
+  bare blue ZIGZAG           0 34 36 35           10/13   | 0 34 35 35 2
+  bare blue STARRED          0 34 17 17           12/13   | 0 34 17 17 35 1
+  bare YELLOW plain          0 34 18              11/13   | 0 34 8 18 1
+  bare GREEN plain           0 34 12 12           8/13   | 0 34 12 3
+  bare WHITE plain           0 34 37              11/13   | 0 34 8 37 1
+  bare BLACK plain           0 34 34              11/13   | 0 34 34 8 2
+  bare ORANGE plain          0 34 19 19           11/13   | 0 34 8 19 19 2
+  bare PURPLE plain          0 34 17 8            11/13   | 0 34 8 17 8 1
+  CAP blue plain             0 34 8 8             4/13   | 0 34 35 35 4
+  SPIKE blue plain           0 34 17 34           10/13   | 0 34 17 34 8 2
+  LEAF blue plain            0 34 23              11/13   | 0 34 23 36 1
+  HORN blue plain            0 34 19 19           9/13   | 0 34 8 19 19 2
+  FIN blue plain             0 34 34              9/13   | 0 34 34 8 3
+  KNOB blue plain            0 34 3               5/13   | 0 34 8 3 4
+  RING blue plain            0 34 12 12           11/13   | 0 34 8 12 12 2
+
+### shape 10 vase  usual: cap purple dotted
+  BARE purple dotted         0 17 8 21            12/13   | 0 8 21 1
+  cap RED dotted             3 8 21               5/13   | 36 8 21 3
+  cap BLUE dotted            8 21 35              9/13   | 8 21 35 35 2
+  cap YELLOW dotted          18 8 21              9/13   | 18 21 8 21 2
+  cap GREEN dotted           12 8 21              9/13   | 8 21 12 1
+  cap WHITE dotted           37 8 21              10/13   | 0 37 8 21 1
+  cap BLACK dotted           8 21 34 34           10/13   | 8 21 17 34 1
+  cap ORANGE dotted          8 21 19 19           8/13   | 8 21 19 3
+  cap purple PLAIN           34 8 21              9/13   | 34 8 8 21 3
+  cap purple STRIPED         12 17 8 21           6/13   | 18 12 17 8 21 3
+  cap purple SPOTTED         17 8 21 36 36        6/13   | 3 17 8 21 4
+  cap purple CHECKED         19 17 8 21           9/13   | 19 17 8 8 21 4
+  cap purple WAVY            18 18 17 8 8 21      5/13   | 17 8 21 18 18 3
+  cap purple ZIGZAG          35 17 8 21           5/13   | 36 35 17 8 21 3
+  cap purple STARRED         17 17 8 21           9/13   | 17 17 8 8 21 4
+  SPIKE purple dotted        17 17 8 21           13/13
+  LEAF purple dotted         23 17 8 21           13/13
+  HORN purple dotted         17 8 21 19 19        11/13   | 17 8 21 19 2
+  FIN purple dotted          17 8 21 34 34        9/13   | 34 34 8 21 1
+  KNOB purple dotted         17 8 21 3            6/13   | 3 17 8 21 5
+  RING purple dotted         17 8 21 12 12        6/13   | 12 17 8 21 4
+
+### shape 11 coin  usual: leaf red zigzag
+  BARE red zigzag            0 23 36 35           9/13   | 0 36 35 4
+  CAP red zigzag             23 36 35 35          11/13   | 23 36 35 8 8 1
+  SPIKE red zigzag           23 36 35 17 34       10/13   | 23 36 35 17 3
+  leaf red PLAIN             23 36 34 8           6/13   | 34 23 36 3
+  leaf red STRIPED           23 36 18 12          11/13   | 23 36 12 2
+  leaf red SPOTTED           23 36 36             13/13
+  leaf red CHECKED           23 36 19 17          12/13   | 23 36 19 1
+  leaf red DOTTED            23 36 21             12/13   | 23 36 8 21 1
+  leaf red WAVY              23 36 18 18          11/13   | 23 36 18 1
+  leaf red STARRED           23 36 17 17          12/13   | 23 36 36 17 17 1
+  leaf BLUE zigzag           23 36 35 35          13/13
+  leaf YELLOW zigzag         18 23 36             5/13   | 23 36 35 18 5
+  leaf GREEN zigzag          12 23 36 35          10/13   | 12 12 23 36 35 1
+  leaf WHITE zigzag          23 36 37             10/13   | 23 36 35 37 2
+  leaf BLACK zigzag          23 36 35 34 34       7/13   | 23 36 35 34 4
+  leaf ORANGE zigzag         23 36 35 19 19       12/13   | 23 36 35 19 1
+  leaf PURPLE zigzag         23 36 35 17 8        12/13   | 23 36 17 8 1
+  HORN red zigzag            23 36 35 19 19       10/13   | 23 36 19 19 2
+  FIN red zigzag             23 36 35 34 34       7/13   | 23 36 34 34 4
+  KNOB red zigzag            23 3 36 35           5/13   | 3 23 36 35 3
+  RING red zigzag            12 23 36 35          7/13   | 12 12 23 36 35 4
+
+### shape 12 shape12  usual: bare yellow striped
+  bare RED striped           0 18 36              6/13   | 0 18 12 36 6
+  bare BLUE striped          0 18 12 35 35        6/13   | 0 18 12 35 5
+  bare yellow PLAIN          0 18 34 8            13/13
+  bare yellow SPOTTED        0 18 36 36           11/13   | 0 18 3 2
+  bare yellow CHECKED        0 18 19 17           13/13
+  bare yellow DOTTED         0 18 21              13/13
+  bare yellow WAVY           0 18 18              13/13
+  bare yellow ZIGZAG         0 18 36 35           10/13   | 0 18 35 2
+  bare yellow STARRED        0 18 17 17           13/13
+  bare GREEN striped         0 18 12 12           12/13   | 0 18 12 1
+  bare WHITE striped         0 18 12 37           7/13   | 0 18 37 5
+  bare BLACK striped         0 18 12 34 34        9/13   | 0 18 12 17 34 2
+  bare ORANGE striped        0 18 12 19 19        9/13   | 0 18 19 19 3
+  bare PURPLE striped        0 18 12 17 8         9/13   | 0 18 17 8 4
+  CAP yellow striped         0 18 8               7/13   | 0 18 12 8 8 5
+  SPIKE yellow striped       0 18 12 17 34        11/13   | 0 18 17 34 2
+  LEAF yellow striped        0 18 23              9/13   | 0 18 18 2
+  HORN yellow striped        0 18 12 19 19        9/13   | 0 18 19 19 3
+  FIN yellow striped         0 18 12 34 34        9/13   | 0 18 34 34 3
+  KNOB yellow striped        0 18 12 3            7/13   | 0 18 3 5
+  RING yellow striped        0 18 12 12           13/13
